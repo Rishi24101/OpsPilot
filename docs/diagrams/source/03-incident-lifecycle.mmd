@@ -1,0 +1,57 @@
+stateDiagram-v2
+    %% Incident Lifecycle State Machine (v1.1 - Reviewed & Corrected)
+    [*] --> DETECTED: Anomaly Trigger / Prometheus Alert
+
+    state DETECTED {
+        [*] --> Deduplicating
+        Deduplicating --> SeverityScoring
+        SeverityScoring --> Assigned
+    }
+
+    DETECTED --> INVESTIGATING: LangGraph Investigation Run Dispatched
+    DETECTED --> CLOSED: False Positive / Discarded
+
+    state INVESTIGATING {
+        [*] --> ParallelTelemetryFanOut
+        ParallelTelemetryFanOut --> BarrierSynchronization
+        BarrierSynchronization --> DeploymentCorrelation
+        DeploymentCorrelation --> HypothesisSynthesis
+    }
+
+    INVESTIGATING --> DIAGNOSED: RCA Complete (Provisional or Verified Cause)
+    INVESTIGATING --> ESCALATED: Max Iterations Exceeded / Inconclusive Evidence
+
+    state DIAGNOSED {
+        [*] --> RunbookRetrieval
+        RunbookRetrieval --> TypedRemediationPlanning
+        TypedRemediationPlanning --> ComputePlanHash
+    }
+
+    DIAGNOSED --> REMEDIATION_PENDING: Remediation Plan Generated (100% HITL Gate)
+    DIAGNOSED --> ESCALATED: No Safe Allowlisted Action Found / Inconclusive
+
+    REMEDIATION_PENDING --> REMEDIATING: SRE Lead Approves Action (Token + Matching Plan Hash)
+    REMEDIATION_PENDING --> ESCALATED: SRE Operator Rejects / Token Expired / Hash Mismatch
+
+    state REMEDIATING {
+        [*] --> DockerSandboxLaunch
+        DockerSandboxLaunch --> ExecuteAllowlistedAction
+        ExecuteAllowlistedAction --> CaptureOutputAndAudit
+    }
+
+    REMEDIATING --> VERIFYING: Execution Succeeded (Exit Code 0)
+    REMEDIATING --> ESCALATED: Execution Failed (Non-Zero Exit Code)
+
+    state VERIFYING {
+        [*] --> ObservationWait
+        ObservationWait --> SampleFreshTelemetry
+        SampleFreshTelemetry --> CompareBaseline
+    }
+
+    VERIFYING --> RESOLVED: Golden Signals Recovered & Healthcheck OK
+    VERIFYING --> ESCALATED: Outage Persists Post-Remediation
+
+    RESOLVED --> CLOSED: Operator Signs Off Post-Mortem
+    ESCALATED --> INVESTIGATING: Operator Initiates Re-Investigation
+    ESCALATED --> CLOSED: Manual Resolution & Archived
+    CLOSED --> [*]

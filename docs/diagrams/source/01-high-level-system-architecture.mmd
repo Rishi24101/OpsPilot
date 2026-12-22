@@ -1,0 +1,108 @@
+graph TB
+    %% High-Level System Architecture (v1.1 - Reviewed & Corrected)
+    subgraph TargetApp["Module 1: Sample E-Commerce Target App (Planned)"]
+        UserSvc["User Service"]
+        ProdSvc["Product Service"]
+        OrderSvc["Order Service"]
+        PaySvc["Payment Service"]
+        AppDB[("E-Commerce DB (PostgreSQL)")]
+        AppCache[("Redis Cache")]
+        UserSvc --> OrderSvc
+        ProdSvc --> OrderSvc
+        OrderSvc --> PaySvc
+        OrderSvc --> AppDB
+        ProdSvc --> AppCache
+    end
+
+    subgraph ObsStack["Module 2: Observability & Telemetry Stack (Planned)"]
+        OTel["OpenTelemetry Collector"]
+        Prom["Prometheus (Metrics)"]
+        Loki["Grafana Loki (Logs)"]
+        Tempo["Grafana Tempo (Traces)"]
+        UserSvc -.->|OTLP| OTel
+        ProdSvc -.->|OTLP| OTel
+        OrderSvc -.->|OTLP| OTel
+        PaySvc -.->|OTLP| OTel
+        OTel --> Prom
+        OTel --> Loki
+        OTel --> Tempo
+    end
+
+    subgraph DataPipeline["Module 3 & 4: Ingestion & ML Anomaly Detection (Planned)"]
+        IngestAPI["FastAPI Telemetry Ingest"]
+        RedisStream[("Redis Stream (telemetry_stream)")]
+        PIIFilter["PII Sanitizer & Normalizer"]
+        MLDetect["Hybrid Anomaly Detector<br/>(Rules + Z-Score + Uncalibrated Isolation Forest)"]
+
+        Prom -.->|Scrape / Query| IngestAPI
+        Loki -.->|Tail Errors| IngestAPI
+        IngestAPI --> RedisStream
+        RedisStream --> PIIFilter
+        PIIFilter --> MLDetect
+    end
+
+    subgraph CorePlatform["OpsPilot Core Platform (Modular Monolith) (Planned)"]
+        IncidentMgr["Module 5: Incident Management<br/>(Deduplication, Scoring, State Machine)"]
+        PostgresDB[("PostgreSQL 16<br/>(Composite Tenant Keys & Safe RLS)")]
+        RedisBroker[("Redis 7<br/>(Celery Broker & SSE PubSub)")]
+        CeleryWorker["Celery Background Workers<br/>(telemetry, anomaly, investigation, remediation)"]
+
+        MLDetect -->|Trigger Anomaly| IncidentMgr
+        IncidentMgr <--> PostgresDB
+        IncidentMgr -->|Dispatch Investigation| RedisBroker
+        RedisBroker --> CeleryWorker
+    end
+
+    subgraph RAGKnowledge["Module 6: RAG Knowledge Base (Planned)"]
+        Runbooks["Runbooks & SOPs"]
+        PostMortems["Historical Post-Mortems"]
+        QdrantDB[("Qdrant Vector DB<br/>(Dense text-embedding-3-small: 1536 dim)")]
+        Runbooks --> QdrantDB
+        PostMortems --> QdrantDB
+    end
+
+    subgraph AgenticWorkflow["Module 7 & 8: LangGraph Multi-Agent Investigation & RCA (Planned)"]
+        Supervisor["Supervisor Agent"]
+        Triage["Triage Agent"]
+        LogAgent["Log Analysis Agent"]
+        MetricAgent["Metric Analysis Agent"]
+        TraceAgent["Trace Analysis Agent"]
+        SyncJoin["Sync Telemetry (Barrier Join)"]
+        DeployAgent["Deployment Analysis Agent"]
+        RCA["RCA Synthesis Agent (Provisional/Verified)"]
+
+        CeleryWorker --> Supervisor
+        Supervisor --> Triage
+        Triage --> LogAgent
+        Triage --> MetricAgent
+        Triage --> TraceAgent
+        LogAgent --> SyncJoin
+        MetricAgent --> SyncJoin
+        TraceAgent --> SyncJoin
+        SyncJoin --> DeployAgent
+        DeployAgent --> RCA
+        QdrantDB -.->|Context Citations| RCA
+        LogAgent -.->|LogQL| Loki
+        MetricAgent -.->|PromQL| Prom
+        TraceAgent -.->|TraceQL| Tempo
+    end
+
+    subgraph RemediationEngine["Module 9 & 10: Controlled Remediation & Verification (Planned)"]
+        RemedAgent["Remediation Recommendation Agent<br/>(Typed Allowlist Actions)"]
+        HITL["100% Human Approval Gate (HITL)<br/>(One-Time Token & Plan Hash Binding)"]
+        Sandbox["Ephemeral Docker Sandbox<br/>(CAP_DROP_ALL, Read-Only Root)"]
+        Verify["Recovery Verification Agent"]
+
+        RCA --> RemedAgent
+        RemedAgent --> HITL
+        HITL -->|Approved by SRE Lead| Sandbox
+        Sandbox -->|Action Executed| TargetApp
+        Sandbox --> Verify
+        Verify -.->|Verify Golden Signals| Prom
+    end
+
+    subgraph FrontendApp["Module 11: Web Console (React / TS / Vite) (Planned)"]
+        UI["React Dashboard & Incident Command Center"]
+        UI <-->|REST API & SSE Auditable Stream| IncidentMgr
+        HITL <-->|Approval Decision (Token + Plan Hash)| UI
+    end

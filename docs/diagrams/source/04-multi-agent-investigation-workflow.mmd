@@ -1,0 +1,49 @@
+graph TD
+    %% Multi-Agent Investigation Workflow (LangGraph v1.1 - Reviewed & Corrected)
+    StartNode([Start Investigation]) --> SupervisorNode[Supervisor Node]
+
+    subgraph Phase1["Triage Phase"]
+        SupervisorNode --> TriageNode[Triage Node]
+        TriageNode -->|Set Time Window & Target Services| FanOutBranch{Parallel Fan-Out}
+    end
+
+    subgraph Phase2["Parallel Telemetry Fan-Out"]
+        FanOutBranch --> LogAgent[Log Analysis Agent<br/>Query Loki LogQL]
+        FanOutBranch --> MetricAgent[Metric Analysis Agent<br/>Query Prometheus PromQL]
+        FanOutBranch --> TraceAgent[Trace Analysis Agent<br/>Query Tempo TraceQL]
+    end
+
+    subgraph Phase3["Barrier Synchronization & Correlation"]
+        LogAgent --> SyncBarrier[Sync Telemetry<br/>Barrier Join Node]
+        MetricAgent --> SyncBarrier
+        TraceAgent --> SyncBarrier
+        SyncBarrier --> DeployAgent[Deployment Analysis Agent<br/>Query Git, CI/CD, K8s Revisions]
+    end
+
+    subgraph Phase4["RCA Synthesis & Conditional Routing"]
+        DeployAgent --> RCANode[Root Cause Analysis Agent<br/>Provisional / Verified / Inconclusive]
+        RAGStore[(Qdrant Knowledge Base<br/>Dense text-embedding-3-small: 1536 dim)] -.->|Metadata Filtered Citations| RCANode
+        RCANode --> ConditionalRCA{Evaluate RCA Findings}
+
+        ConditionalRCA -->|Inconclusive & Iteration < 3| RefineScope[Refine Scope & Retry]
+        RefineScope --> SupervisorNode
+        ConditionalRCA -->|Inconclusive & Iteration >= 3| EscalateNode[Escalation Node<br/>Page SRE Lead on Call]
+        ConditionalRCA -->|Strong Hypothesis / Verified| RemediationAgent[Remediation Recommendation Agent<br/>Select Typed Allowlisted Action & Compute Plan Hash]
+    end
+
+    subgraph Phase5["100% HITL Approval & Execution"]
+        RemediationAgent --> InterruptNode[LangGraph Interrupt Breakpoint<br/>Persist State in Redis Checkpointer<br/>Await SRE Cryptographic Approval Token]
+
+        InterruptNode --> DecisionCheck{Operator Decision}
+        DecisionCheck -->|Approved & Hash Valid| ExecNode[Sandbox Execution Node<br/>Ephemeral Docker Container<br/>CAP_DROP_ALL & Read-Only Root]
+        DecisionCheck -->|Rejected / Expired / Modified| EscalateNode
+
+        ExecNode --> VerifyNode[Verification Agent<br/>Deterministic 5-Min Telemetry Probe]
+    end
+
+    subgraph Phase6["Completion & Verification"]
+        VerifyNode --> RecoveryCheck{Recovery Verified?}
+        RecoveryCheck -->|Yes: Recovered| FinishNode([Incident Resolved])
+        RecoveryCheck -->|No: Failed| EscalateNode
+        EscalateNode --> FinishNode
+    end

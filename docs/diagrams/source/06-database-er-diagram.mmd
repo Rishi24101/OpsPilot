@@ -1,0 +1,193 @@
+erDiagram
+    %% OpsPilot Relational Database ER Diagram (PostgreSQL 16 v1.1 - Reviewed & Corrected)
+    %% All relations enforce composite tenant foreign keys: (organization_id, parent_id)
+
+    ORGANIZATIONS ||--o{ USERS : "employs"
+    ORGANIZATIONS ||--o{ SERVICES : "owns"
+    ORGANIZATIONS ||--o{ INCIDENTS : "experiences"
+    ORGANIZATIONS ||--o{ AUDIT_LOGS : "records"
+
+    USERS ||--o{ INCIDENTS : "assigned_to"
+    USERS ||--o{ APPROVAL_REQUESTS : "decided_by"
+    USERS ||--o{ AUDIT_LOGS : "initiated"
+    USERS ||--o{ USER_SESSIONS : "authenticates"
+
+    SERVICES ||--o{ INCIDENTS : "affected_in"
+    SERVICES ||--o{ REMEDIATION_PLANS : "targeted_by"
+
+    INCIDENTS ||--o{ INVESTIGATION_RUNS : "initiates"
+    INCIDENTS ||--o| ROOT_CAUSE_REPORTS : "synthesizes"
+    INCIDENTS ||--o{ REMEDIATION_PLANS : "remediated_via"
+
+    INVESTIGATION_RUNS ||--o{ AGENT_FINDINGS : "produces"
+    INVESTIGATION_RUNS ||--o{ EVIDENCE_RECORDS : "indexes"
+    INVESTIGATION_RUNS ||--o| ROOT_CAUSE_REPORTS : "leads_to"
+
+    REMEDIATION_PLANS ||--|| APPROVAL_REQUESTS : "governed_by"
+    REMEDIATION_PLANS ||--o| REMEDIATION_EXECUTIONS : "executes"
+
+    REMEDIATION_EXECUTIONS ||--|| VERIFICATION_RESULTS : "verified_in"
+
+    ORGANIZATIONS {
+        uuid id PK
+        varchar name
+        varchar slug UK
+        varchar plan_tier
+        jsonb settings
+        timestamptz created_at
+    }
+
+    USERS {
+        uuid id PK
+        uuid organization_id FK "Composite UK(org_id, id)"
+        varchar email
+        varchar password_hash "Argon2id format"
+        varchar full_name
+        varchar role "ADMIN, SRE_LEAD, OPERATOR, VIEWER"
+        boolean is_active
+        timestamptz created_at
+    }
+
+    USER_SESSIONS {
+        uuid organization_id PK, FK "Composite FK with user_id"
+        varchar token_digest PK "SHA-256 digest"
+        uuid user_id FK
+        timestamptz expires_at
+    }
+
+    SERVICES {
+        uuid id PK
+        uuid organization_id FK "Composite UK(org_id, id)"
+        varchar name
+        varchar display_name
+        varchar tier
+        varchar repository_url
+        varchar health_endpoint
+        jsonb dependencies
+        numeric sla_availability_pct
+    }
+
+    INCIDENTS {
+        uuid id PK
+        uuid organization_id FK "Composite UK(org_id, id)"
+        uuid service_id FK "Composite FK(org_id, service_id)"
+        varchar title
+        varchar severity "P1, P2, P3, P4"
+        varchar status "DETECTED...RESOLVED"
+        varchar trigger_source
+        jsonb trigger_payload
+        timestamptz started_at
+        timestamptz resolved_at
+        uuid assigned_user_id FK "Composite FK(org_id, user_id)"
+    }
+
+    INVESTIGATION_RUNS {
+        uuid id PK
+        uuid organization_id FK "Composite UK(org_id, id)"
+        uuid incident_id FK "Composite FK(org_id, incident_id)"
+        varchar graph_run_id UK "LangGraph thread_id"
+        varchar status "RUNNING, COMPLETED, FAILED"
+        int iteration_count
+        timestamptz telemetry_window_start
+        timestamptz telemetry_window_end
+        jsonb execution_trace "Sanitized activity (no CoT)"
+    }
+
+    AGENT_FINDINGS {
+        uuid id PK
+        uuid organization_id FK
+        uuid investigation_run_id FK "Composite FK"
+        varchar agent_name
+        varchar finding_type
+        text summary
+        jsonb details
+        numeric confidence
+    }
+
+    EVIDENCE_RECORDS {
+        uuid id PK
+        uuid organization_id FK
+        uuid investigation_run_id FK "Composite FK"
+        varchar source_system "LOKI, PROM, TEMPO"
+        varchar external_ref_id
+        varchar epistemic_type "OBSERVED_FACT, CORRELATION"
+        text description
+        jsonb raw_snippet
+        timestamptz observed_at
+    }
+
+    ROOT_CAUSE_REPORTS {
+        uuid id PK
+        uuid organization_id FK
+        uuid incident_id FK "Composite FK, UK"
+        uuid investigation_run_id FK "Composite FK"
+        text primary_root_cause
+        numeric confidence_score
+        varchar status "PROVISIONAL, VERIFIED, INCONCLUSIVE"
+        varchar epistemic_classification
+        jsonb contributing_factors
+        jsonb competing_hypotheses
+    }
+
+    REMEDIATION_PLANS {
+        uuid id PK
+        uuid organization_id FK "Composite UK(org_id, id)"
+        uuid incident_id FK "Composite FK"
+        uuid target_service_id FK "Composite FK"
+        varchar action_type
+        jsonb parameters
+        varchar plan_hash "SHA-256 of parameters"
+        varchar risk_level
+        boolean requires_approval "Always TRUE in v1"
+        text runbook_citation
+    }
+
+    APPROVAL_REQUESTS {
+        uuid id PK
+        uuid organization_id FK "Composite UK(org_id, id)"
+        uuid remediation_plan_id FK "Composite FK, UK"
+        varchar status "PENDING, APPROVED, REJECTED, INVALIDATED"
+        uuid decision_by_user_id FK "Composite FK"
+        text decision_reason
+        varchar approval_token UK
+        varchar plan_hash "Verified against plan.plan_hash"
+        timestamptz expires_at
+    }
+
+    REMEDIATION_EXECUTIONS {
+        uuid id PK
+        uuid organization_id FK "Composite UK(org_id, id)"
+        uuid remediation_plan_id FK "Composite FK"
+        varchar plan_hash
+        varchar status "EXECUTING, SUCCESS, FAILED"
+        text execution_logs
+        int exit_code
+        jsonb pre_execution_snapshot
+        jsonb post_execution_snapshot
+        boolean executed_in_sandbox
+    }
+
+    VERIFICATION_RESULTS {
+        uuid id PK
+        uuid organization_id FK
+        uuid remediation_execution_id FK "Composite FK, UK"
+        varchar recovery_status "RECOVERED, PARTIAL, FAILED"
+        jsonb metrics_evaluated
+        jsonb baseline_comparison
+        timestamptz verified_at
+    }
+
+    AUDIT_LOGS {
+        uuid id PK
+        uuid organization_id FK
+        uuid actor_id FK "Composite FK"
+        varchar actor_email
+        varchar actor_type "USER, AGENT, SYSTEM"
+        varchar action
+        varchar target_entity
+        uuid target_id
+        varchar plan_hash
+        varchar ip_address
+        jsonb details
+        timestamptz created_at
+    }

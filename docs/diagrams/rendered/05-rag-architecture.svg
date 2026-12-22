@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 850" width="100%" height="100%" style="background-color: #0b0f19; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;">
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+    </marker>
+  </defs>
+
+  <text x="650" y="45" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="bold">OpsPilot – RAG Knowledge Base Architecture (v1.1)</text>
+  <text x="650" y="70" text-anchor="middle" fill="#94a3b8" font-size="13">Reviewed &amp; Corrected: OpenAI text-embedding-3-small (1536 dim) | Mandatory Tenant Pre-Filter [Planned Blueprint]</text>
+
+  <rect x="50" y="110" width="260" height="680" rx="10" fill="#1e293b" fill-opacity="0.6" stroke="#334155" stroke-width="1.5" />
+  <text x="180" y="140" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="bold">1. Operational Sources</text>
+
+  <rect x="70" y="170" width="220" height="90" rx="6" fill="#0f172a" stroke="#38bdf8" />
+  <text x="180" y="200" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="bold">Runbooks &amp; SOPs</text>
+  <text x="180" y="225" text-anchor="middle" fill="#94a3b8" font-size="10">Markdown procedures</text>
+  <text x="180" y="242" text-anchor="middle" fill="#64748b" font-size="9">Typed action definitions</text>
+
+  <rect x="70" y="290" width="220" height="90" rx="6" fill="#0f172a" stroke="#a78bfa" />
+  <text x="180" y="320" text-anchor="middle" fill="#c4b5fd" font-size="12" font-weight="bold">Post-Mortem PIRs</text>
+  <text x="180" y="345" text-anchor="middle" fill="#94a3b8" font-size="10">Historical failure modes</text>
+  <text x="180" y="362" text-anchor="middle" fill="#64748b" font-size="9">Verified root causes</text>
+
+  <rect x="70" y="410" width="220" height="90" rx="6" fill="#0f172a" stroke="#34d399" />
+  <text x="180" y="440" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold">Architecture Specs</text>
+  <text x="180" y="465" text-anchor="middle" fill="#94a3b8" font-size="10">Service topology &amp; SLAs</text>
+  <text x="180" y="482" text-anchor="middle" fill="#64748b" font-size="9">DB pool limits &amp; queues</text>
+
+  <rect x="70" y="530" width="220" height="90" rx="6" fill="#0f172a" stroke="#f59e0b" />
+  <text x="180" y="560" text-anchor="middle" fill="#fde047" font-size="12" font-weight="bold">Rollback Guides</text>
+  <text x="180" y="585" text-anchor="middle" fill="#94a3b8" font-size="10">Schema safety checklists</text>
+  <text x="180" y="602" text-anchor="middle" fill="#64748b" font-size="9">Canary abort triggers</text>
+
+  <line x1="310" y1="450" x2="360" y2="450" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+
+  <rect x="360" y="110" width="280" height="680" rx="10" fill="#1e293b" fill-opacity="0.6" stroke="#334155" stroke-width="1.5" />
+  <text x="500" y="140" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="bold">2. Chunking &amp; Indexing</text>
+
+  <rect x="380" y="200" width="240" height="80" rx="6" fill="#0f172a" stroke="#a78bfa" />
+  <text x="500" y="230" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="bold">Header &amp; Semantic Chunking</text>
+  <text x="500" y="250" text-anchor="middle" fill="#94a3b8" font-size="9">512 - 1024 tokens (15% overlap)</text>
+  <text x="500" y="265" text-anchor="middle" fill="#94a3b8" font-size="9">doc_id &amp; section metadata</text>
+
+  <rect x="380" y="310" width="240" height="80" rx="6" fill="#0f172a" stroke="#38bdf8" />
+  <text x="500" y="340" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="bold">Dense Embeddings (1536 dim)</text>
+  <text x="500" y="360" text-anchor="middle" fill="#94a3b8" font-size="9">OpenAI text-embedding-3-small</text>
+  <text x="500" y="375" text-anchor="middle" fill="#94a3b8" font-size="9">Unified single embedding model</text>
+
+  <rect x="380" y="420" width="240" height="180" rx="8" fill="#0b0f19" stroke="#38bdf8" stroke-width="2" />
+  <text x="500" y="455" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="bold">Qdrant Vector DB</text>
+  <text x="500" y="480" text-anchor="middle" fill="#e2e8f0" font-size="10">Collection: opspilot_knowledge</text>
+  <text x="500" y="505" text-anchor="middle" fill="#94a3b8" font-size="9">- Vectors: 1536 dim (Cosine)</text>
+  <text x="500" y="525" text-anchor="middle" fill="#94a3b8" font-size="9">- Payload Index: organization_id</text>
+  <text x="500" y="545" text-anchor="middle" fill="#94a3b8" font-size="9">- Payload Index: service_names</text>
+  <text x="500" y="565" text-anchor="middle" fill="#94a3b8" font-size="9">- Payload Index: doc_type</text>
+
+  <line x1="640" y1="450" x2="690" y2="450" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrowPurple)" />
+
+  <rect x="690" y="110" width="280" height="680" rx="10" fill="#1e293b" fill-opacity="0.6" stroke="#334155" stroke-width="1.5" />
+  <text x="830" y="140" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="bold">3. Dense Retrieval</text>
+
+  <rect x="710" y="200" width="240" height="100" rx="6" fill="#0f172a" stroke="#f59e0b" />
+  <text x="830" y="230" text-anchor="middle" fill="#fde047" font-size="11" font-weight="bold">Mandatory Metadata Pre-Filter</text>
+  <text x="830" y="250" text-anchor="middle" fill="#94a3b8" font-size="9">organization_id == current_tenant</text>
+  <text x="830" y="266" text-anchor="middle" fill="#94a3b8" font-size="9">service_name == order-service</text>
+  <text x="830" y="282" text-anchor="middle" fill="#94a3b8" font-size="9">doc_type IN [runbook, post_mortem]</text>
+
+  <rect x="710" y="330" width="240" height="100" rx="6" fill="#0f172a" stroke="#38bdf8" />
+  <text x="830" y="360" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="bold">Dense Cosine Search</text>
+  <text x="830" y="380" text-anchor="middle" fill="#94a3b8" font-size="9">Query embedding vs stored vectors</text>
+  <text x="830" y="396" text-anchor="middle" fill="#94a3b8" font-size="9">Returns Top-3 most relevant chunks</text>
+
+  <rect x="710" y="460" width="240" height="100" rx="6" fill="#0f172a" stroke="#64748b" stroke-dasharray="4" />
+  <text x="830" y="490" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="bold">Optional Phase 06 Scope</text>
+  <text x="830" y="510" text-anchor="middle" fill="#64748b" font-size="9">- Sparse BM25 / SPLADE index</text>
+  <text x="830" y="526" text-anchor="middle" fill="#64748b" font-size="9">- Cross-Encoder Reranker</text>
+
+  <line x1="970" y1="450" x2="1020" y2="450" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmber)" />
+
+  <rect x="1020" y="110" width="230" height="680" rx="10" fill="#1e293b" fill-opacity="0.6" stroke="#334155" stroke-width="1.5" />
+  <text x="1135" y="140" text-anchor="middle" fill="#34d399" font-size="14" font-weight="bold">4. Grounding &amp; Provenance</text>
+
+  <rect x="1035" y="240" width="200" height="140" rx="6" fill="#0f172a" stroke="#34d399" />
+  <text x="1135" y="275" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold">Context Assembler</text>
+  <text x="1135" y="300" text-anchor="middle" fill="#94a3b8" font-size="9">- doc_id &amp; source_file</text>
+  <text x="1135" y="320" text-anchor="middle" fill="#94a3b8" font-size="9">- section_header &amp; version</text>
+  <text x="1135" y="340" text-anchor="middle" fill="#94a3b8" font-size="9">- allowlisted_actions</text>
+
+  <rect x="1035" y="420" width="200" height="90" rx="6" fill="#0f172a" stroke="#ec4899" />
+  <text x="1135" y="455" text-anchor="middle" fill="#f472b6" font-size="12" font-weight="bold">RCA Agent</text>
+  <text x="1135" y="480" text-anchor="middle" fill="#94a3b8" font-size="9">Cites historical post-mortems</text>
+
+  <rect x="1035" y="540" width="200" height="90" rx="6" fill="#0f172a" stroke="#fbbf24" />
+  <text x="1135" y="575" text-anchor="middle" fill="#fde047" font-size="12" font-weight="bold">Remediation Agent</text>
+  <text x="1135" y="600" text-anchor="middle" fill="#94a3b8" font-size="9">Extracts runbook action</text>
+</svg>

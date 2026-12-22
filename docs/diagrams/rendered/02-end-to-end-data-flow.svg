@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 950" width="100%" height="100%" style="background-color: #0b0f19; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;">
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+    </marker>
+  </defs>
+
+  <text x="700" y="45" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="bold">OpsPilot – End-to-End Incident Data Flow Sequence (v1.1)</text>
+  <text x="700" y="70" text-anchor="middle" fill="#94a3b8" font-size="13">Reviewed &amp; Corrected: Barrier Join | 100% HITL Approval | Plan Hash Verification [Planned Blueprint]</text>
+
+  <!-- Participants Header -->
+  <rect x="50" y="100" width="150" height="50" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="125" y="130" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="bold">Target App</text>
+  <line x1="125" y1="150" x2="125" y2="880" stroke="#334155" stroke-dasharray="4" />
+
+  <rect x="230" y="100" width="160" height="50" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.5" />
+  <text x="310" y="125" text-anchor="middle" fill="#34d399" font-size="12" font-weight="bold">OTel / Prom / Loki</text>
+  <text x="310" y="142" text-anchor="middle" fill="#94a3b8" font-size="10">Telemetry Store</text>
+  <line x1="310" y1="150" x2="310" y2="880" stroke="#334155" stroke-dasharray="4" />
+
+  <rect x="420" y="100" width="160" height="50" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="500" y="125" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">Redis Stream &amp; ML</text>
+  <text x="500" y="142" text-anchor="middle" fill="#94a3b8" font-size="10">Buffer + Celery Anomaly</text>
+  <line x1="500" y1="150" x2="500" y2="880" stroke="#334155" stroke-dasharray="4" />
+
+  <rect x="610" y="100" width="160" height="50" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5" />
+  <text x="690" y="125" text-anchor="middle" fill="#c4b5fd" font-size="12" font-weight="bold">Incident Manager</text>
+  <text x="690" y="142" text-anchor="middle" fill="#94a3b8" font-size="10">PostgreSQL (Composite FK)</text>
+  <line x1="690" y1="150" x2="690" y2="880" stroke="#334155" stroke-dasharray="4" />
+
+  <rect x="800" y="100" width="170" height="50" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.5" />
+  <text x="885" y="125" text-anchor="middle" fill="#f472b6" font-size="12" font-weight="bold">LangGraph Multi-Agent</text>
+  <text x="885" y="142" text-anchor="middle" fill="#94a3b8" font-size="10">Fan-Out / Barrier / RCA</text>
+  <line x1="885" y1="150" x2="885" y2="880" stroke="#334155" stroke-dasharray="4" />
+
+  <rect x="1000" y="100" width="150" height="50" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="1075" y="125" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="bold">RAG Knowledge</text>
+  <text x="1075" y="142" text-anchor="middle" fill="#94a3b8" font-size="10">Qdrant (1536 dim)</text>
+  <line x1="1075" y1="150" x2="1075" y2="880" stroke="#334155" stroke-dasharray="4" />
+
+  <rect x="1180" y="100" width="170" height="50" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.5" />
+  <text x="1265" y="125" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold">SRE UI &amp; Sandbox</text>
+  <text x="1265" y="142" text-anchor="middle" fill="#94a3b8" font-size="10">100% HITL Approval Gate</text>
+  <line x1="1265" y1="150" x2="1265" y2="880" stroke="#334155" stroke-dasharray="4" />
+
+  <!-- Flow 1 -->
+  <rect x="70" y="170" width="280" height="36" rx="6" fill="#0f172a" stroke="#38bdf8" />
+  <text x="210" y="193" text-anchor="middle" fill="#e2e8f0" font-size="11">1. DB Connection Pool Exhaustion Injected</text>
+  <line x1="125" y1="215" x2="310" y2="215" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Flow 2 -->
+  <line x1="310" y1="245" x2="500" y2="245" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+  <text x="405" y="240" text-anchor="middle" fill="#34d399" font-size="10">Batch Ingest -> Redis Stream</text>
+
+  <rect x="450" y="265" width="240" height="36" rx="6" fill="#0f172a" stroke="#fbbf24" />
+  <text x="570" y="287" text-anchor="middle" fill="#fbbf24" font-size="10">2. PII Scrub + Isolation Forest Rank Score</text>
+  <line x1="500" y1="315" x2="690" y2="315" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrowAmber)" />
+  <text x="595" y="310" text-anchor="middle" fill="#fbbf24" font-size="10">Corroborated Anomaly Dispatched</text>
+
+  <!-- Flow 3 -->
+  <rect x="640" y="335" width="230" height="36" rx="6" fill="#0f172a" stroke="#a78bfa" />
+  <text x="755" y="357" text-anchor="middle" fill="#c4b5fd" font-size="10">3. Deduplication (P1 Incident Created)</text>
+  <line x1="690" y1="385" x2="885" y2="385" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowPurple)" />
+  <text x="787" y="380" text-anchor="middle" fill="#c4b5fd" font-size="10">Dispatch LangGraph Celery Task</text>
+
+  <line x1="690" y1="415" x2="1265" y2="415" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#arrow)" />
+  <text x="977" y="410" text-anchor="middle" fill="#38bdf8" font-size="10">Auditable SSE Stream to SRE Console (Bearer Auth)</text>
+
+  <!-- Flow 4 -->
+  <line x1="885" y1="450" x2="310" y2="450" stroke="#ec4899" stroke-width="1.5" marker-end="url(#arrowRose)" />
+  <text x="597" y="445" text-anchor="middle" fill="#f472b6" font-size="10">4a. Parallel LogQL, PromQL &amp; TraceQL Queries</text>
+
+  <line x1="310" y1="480" x2="885" y2="480" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+  <text x="597" y="475" text-anchor="middle" fill="#34d399" font-size="10">Return Stack Traces, Latency &amp; Spans -> Sync Barrier</text>
+
+  <!-- Flow 5 -->
+  <line x1="885" y1="515" x2="1075" y2="515" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="980" y="510" text-anchor="middle" fill="#38bdf8" font-size="10">4b. Query Qdrant (organization_id filtered)</text>
+
+  <line x1="1075" y1="545" x2="885" y2="545" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="980" y="540" text-anchor="middle" fill="#38bdf8" font-size="10">Return Runbook Chunks with Source Citations</text>
+
+  <rect x="740" y="565" width="290" height="36" rx="6" fill="#0f172a" stroke="#ec4899" />
+  <text x="885" y="587" text-anchor="middle" fill="#f472b6" font-size="10">4c. RCA Synthesis &amp; Compute plan_hash</text>
+
+  <!-- Flow 6: 100% HITL Gate -->
+  <line x1="885" y1="620" x2="1265" y2="620" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrowAmber)" />
+  <text x="1075" y="615" text-anchor="middle" fill="#fbbf24" font-size="10">5. LangGraph Interrupt: 100% HITL Approval Required</text>
+
+  <rect x="1130" y="640" width="220" height="36" rx="6" fill="#0f172a" stroke="#fbbf24" />
+  <text x="1240" y="662" text-anchor="middle" fill="#fbbf24" font-size="10">SRE Reviews plan_hash &amp; Approves</text>
+
+  <line x1="1265" y1="695" x2="690" y2="695" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+  <text x="977" y="690" text-anchor="middle" fill="#34d399" font-size="10">Token + plan_hash Submitted -> Verified</text>
+
+  <!-- Flow 7 -->
+  <line x1="690" y1="730" x2="1265" y2="730" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+  <text x="977" y="725" text-anchor="middle" fill="#34d399" font-size="10">6a. Launch Ephemeral Docker Sandbox (CAP_DROP_ALL)</text>
+
+  <line x1="1265" y1="765" x2="125" y2="765" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+  <text x="695" y="760" text-anchor="middle" fill="#34d399" font-size="10">Execute Typed Action (RollbackDeploymentAction)</text>
+
+  <!-- Flow 8 -->
+  <line x1="885" y1="800" x2="310" y2="800" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="597" y="795" text-anchor="middle" fill="#38bdf8" font-size="10">6b. Verification Agent: 5-Min Golden Signals Check</text>
+
+  <line x1="885" y1="835" x2="690" y2="835" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)" />
+  <text x="787" y="830" text-anchor="middle" fill="#6ee7b7" font-size="10">Transition Incident to RESOLVED &amp; Log Audit</text>
+</svg>
