@@ -1,0 +1,54 @@
+flowchart TD
+    %% Remediation Approval and Execution Workflow (v1.1 - Reviewed & Corrected)
+    %% Enforces 100% Human-in-the-Loop policy and Plan Hash parameter integrity
+
+    Start([RCA Completed: Provisional or Verified Cause]) --> ActionValidation[Validate Action Against Allowlist Registry]
+
+    ActionValidation --> CheckAllowlist{Action in Allowlist?}
+    CheckAllowlist -->|No| RejectIllegalAction[Block Action & Alert SRE:<br/>Illegal/Unallowlisted Action]
+    CheckAllowlist -->|Yes| ParamValidation[Validate Parameters with Pydantic Schema]
+
+    ParamValidation --> CheckParams{Parameters Valid?}
+    CheckParams -->|No: Malformed or Injected| RejectBadParams[Reject Action:<br/>Schema Violation]
+    CheckParams -->|Yes| ComputeHash[Compute Canonical Plan Hash:<br/>plan_hash = SHA256 action + params]
+
+    ComputeHash --> GenerateApprovalRequest[Create Approval Request in PostgreSQL<br/>Generate Cryptographic Token bound to plan_hash]
+
+    GenerateApprovalRequest --> PauseGraph[LangGraph Interrupt Breakpoint<br/>Persist State to Redis Checkpointer]
+
+    PauseGraph --> NotifyOperator[Dispatch Auditable SSE Event & Webhook]
+    NotifyOperator --> AwaitDecision[Await SRE Lead Operator Review in Console]
+
+    AwaitDecision --> OperatorDecision{Operator Decision?}
+    OperatorDecision -->|Reject| MarkRejected[Mark Request REJECTED<br/>Log Reason in Audit Table]
+    MarkRejected --> EscalateManual[Escalate to Manual On-Call Protocol]
+
+    OperatorDecision -->|Timeout > 30m| MarkExpired[Mark Request EXPIRED]
+    MarkExpired --> EscalateManual
+
+    OperatorDecision -->|Approve| CheckPlanIntegrity{Verify plan_hash Integrity}
+    CheckPlanIntegrity -->|Parameters Altered| MarkInvalidated[Mark INVALIDATED (HTTP 409)<br/>Reject Execution]
+    MarkInvalidated --> EscalateManual
+
+    CheckPlanIntegrity -->|Hash Matches & Token Valid| ResumeGraph[Resume LangGraph Checkpoint<br/>ainvoke None, thread_id]
+
+    ResumeGraph --> ProvisionSandbox[Provision Ephemeral Docker Runner Container<br/>- Dropped Capabilities CAP_DROP_ALL<br/>- Read-Only Root Filesystem<br/>- Zero Host Mounts & 120s Timeout]
+
+    ProvisionSandbox --> CapturePreSnapshot[Capture Pre-Remediation Telemetry Snapshot]
+    CapturePreSnapshot --> ExecuteAction[Execute Typed Action Binary]
+
+    ExecuteAction --> CapturePostSnapshot[Capture Post-Remediation Output & Logs]
+    CapturePostSnapshot --> DestroySandbox[Destroy Ephemeral Runner Container]
+
+    DestroySandbox --> CheckExitCode{Exit Code == 0?}
+    CheckExitCode -->|No: Failure| LogFailure[Record Failure in PostgreSQL<br/>Append to Immutable Audit Log]
+    LogFailure --> RollbackOption[Trigger Automatic Rollback Action]
+
+    CheckExitCode -->|Yes: Success| LogSuccess[Record Success in PostgreSQL<br/>Append to Immutable Audit Log]
+    LogSuccess --> TriggerVerification[Handoff to Recovery Verification Agent]
+
+    RejectIllegalAction --> EndState([End / Escalated])
+    RejectBadParams --> EndState
+    EscalateManual --> EndState
+    RollbackOption --> EndState
+    TriggerVerification --> EndState

@@ -1,0 +1,77 @@
+graph TB
+    %% Deployment Architecture: Resource-Aware Local Profiles & AWS Multi-AZ (v1.1 - Reviewed & Corrected)
+
+    subgraph ClientTier["Client & Access Tier (Planned)"]
+        Browser["SRE Web Browser (React 18 SPA)"]
+        AlertSources["Prometheus Alertmanager / Ingestion Webhooks"]
+    end
+
+    subgraph LocalDev["Local Development Environment (Resource-Aware Docker Compose)"]
+        DockerHost["Local Workstation"]
+
+        subgraph CoreProfile["Profile: core (~2.5 GB RAM) [Daily Development]"]
+            LocalFrontend["opspilot-frontend :5173<br/>(React / Vite)"]
+            LocalAPI["opspilot-api :8000<br/>(FastAPI Uvicorn)"]
+            LocalWorker["opspilot-worker<br/>(Celery Worker / LangGraph)"]
+            LocalPG[("postgres:16 :5432<br/>(Relational Store & RLS)")]
+            LocalRedis[("redis:7 :6379<br/>(Streams, Broker, SSE)")]
+            LocalQdrant[("qdrant :6333<br/>(Vectors: 1536 dim)")]
+
+            LocalFrontend <--> LocalAPI
+            LocalAPI --> LocalPG
+            LocalAPI --> LocalRedis
+            LocalWorker --> LocalRedis
+            LocalWorker --> LocalPG
+            LocalWorker --> LocalQdrant
+        end
+
+        subgraph ObsProfile["Profile: observability (~2.0 GB RAM) [Optional Incremental]"]
+            LocalOTel["otel-collector :4317/:4318"]
+            LocalProm["prometheus :9090"]
+            LocalLoki["loki :3100"]
+            LocalTempo["tempo :3200"]
+            LocalGrafana["grafana :3001"]
+            LocalWorker -.->|Query| LocalProm
+            LocalWorker -.->|Query| LocalLoki
+            LocalWorker -.->|Query| LocalTempo
+        end
+
+        subgraph TargetProfile["Profile: target-app (~1.5 GB RAM) [Optional Chaos Testbed]"]
+            TargetSvc["User, Product, Order, Payment Services"]
+            TargetDB[("ecommerce-db :5433")]
+            TargetSvc -.->|OTLP| LocalOTel
+            TargetSvc --> TargetDB
+        end
+
+        DockerHost --> LocalFrontend
+        DockerHost --> LocalAPI
+    end
+
+    subgraph AWSCloud["AWS Production Environment (Multi-AZ VPC) [Target Phase 10]"]
+        subgraph EdgeLayer["Edge & Ingress (Public Subnet)"]
+            CloudFront["AWS CloudFront (CDN) + S3 (React Assets)"]
+            WAF["AWS WAF"]
+            ALB["Application Load Balancer (Public Subnet / TLS 1.3)"]
+            Browser --> CloudFront
+            Browser --> ALB
+            AlertSources --> ALB
+        end
+
+        subgraph PrivateAppTier["Private Application Subnet (Multi-AZ)"]
+            ECS_API["Amazon ECS Fargate: opspilot-api (Auto-Scaled)"]
+            ECS_Workers["Amazon ECS Fargate: opspilot-worker (Celery)"]
+            ALB --> ECS_API
+            ECS_API -.->|Async Tasks via Redis| ECS_Workers
+        end
+
+        subgraph IsolatedDataTier["Isolated Data Subnet (No Internet)"]
+            AuroraPG[("Amazon Aurora PostgreSQL (Multi-AZ)")]
+            ElastiCache[("Amazon ElastiCache Redis (Cluster Mode)")]
+            QdrantECS[("Qdrant Dedicated Cluster (EBS gp3)")]
+            ECS_API --> AuroraPG
+            ECS_API --> ElastiCache
+            ECS_Workers --> AuroraPG
+            ECS_Workers --> ElastiCache
+            ECS_Workers --> QdrantECS
+        end
+    end

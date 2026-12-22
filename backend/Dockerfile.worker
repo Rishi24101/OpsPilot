@@ -1,0 +1,50 @@
+# OpsPilot – Celery Worker Dockerfile
+# ======================================
+# Multi-stage build matching the backend API runtime environment while running
+# the Celery worker process as non-root user 'opspilot' (UID 1001).
+
+FROM python:3.11-slim AS builder
+
+WORKDIR /build
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends gcc libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt
+
+
+FROM python:3.11-slim AS runtime
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libpq5 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /opt/venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+RUN groupadd -r -g 1001 opspilot \
+    && useradd -r -u 1001 -g opspilot -s /sbin/nologin opspilot
+
+COPY --chown=opspilot:opspilot app/ ./app/
+
+USER opspilot
+
+HEALTHCHECK \
+    --interval=30s \
+    --timeout=10s \
+    --start-period=20s \
+    --retries=3 \
+    CMD celery -A app.workers.celery_app inspect ping -d celery@$HOSTNAME --timeout=5 || exit 1
+
+CMD ["celery", "-A", "app.workers.celery_app", "worker", \
+     "--loglevel=info", \
+     "--queues=default,telemetry_ingest,anomaly_queue,investigation_high,investigation_default,remediation_exec", \
+     "--concurrency=2"]

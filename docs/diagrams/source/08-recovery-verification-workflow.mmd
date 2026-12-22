@@ -1,0 +1,43 @@
+flowchart TD
+    %% Recovery Verification Workflow (v1.1 - Reviewed & Corrected)
+    StartVerification([Start Recovery Verification]) --> InitWindow[Initialize Verification Window<br/>T0 = Execution Timestamp]
+
+    InitWindow --> HealthProbe[Check HTTP /health Endpoint of Target Service]
+    HealthProbe --> CheckHealthProbe{Status == 200 OK?}
+    CheckHealthProbe -->|No: Service Down| ImmediateFail[Record Verification Failed:<br/>Healthcheck Failure]
+
+    CheckHealthProbe -->|Yes: Alive| WaitObservationPeriod[Wait for 3-5 Minute Telemetry Stabilization Window]
+
+    WaitObservationPeriod --> QueryMetrics[Query Fresh Golden Signals from Prometheus]
+
+    QueryMetrics --> EvalErrorRate[Evaluate HTTP 5xx Error Rate]
+    EvalErrorRate --> CheckErrorRate{Error Rate < 0.1%?}
+    CheckErrorRate -->|No: Errors Persist| MarkVerificationFailed[Mark Verification FAILED]
+
+    CheckErrorRate -->|Yes: Clean| EvalLatency[Evaluate P95 & P99 Latency]
+    EvalLatency --> CheckLatency{P95 Latency <= 1.2x SLA Baseline?}
+    CheckLatency -->|No: Degraded| MarkVerificationPartial[Mark Verification PARTIALLY_RECOVERED]
+
+    CheckLatency -->|Yes: Normal| EvalResources[Evaluate CPU, Memory & DB Connections]
+    EvalResources --> CheckResources{Resource Utilization < 75%?}
+    CheckResources -->|No: High Load| MarkVerificationPartial
+
+    CheckResources -->|Yes: Stable| CheckTraceErrors[Query Tempo for Active Error Spans]
+    CheckTraceErrors --> CheckTraces{Recent Downstream Error Spans == 0?}
+    CheckTraces -->|No| MarkVerificationPartial
+
+    CheckTraces -->|Yes: All 4 Met| MarkVerificationSuccess[Mark Verification RECOVERED]
+
+    MarkVerificationSuccess --> PersistResult[Store Verification Result in PostgreSQL]
+    MarkVerificationPartial --> PersistResult
+    MarkVerificationFailed --> PersistResult
+    ImmediateFail --> PersistResult
+
+    PersistResult --> DecisionRouter{Final Status?}
+    DecisionRouter -->|RECOVERED| AutoResolveIncident[Transition Incident Status to RESOLVED<br/>Emit Auditable SSE Resolution Event]
+    DecisionRouter -->|PARTIALLY_RECOVERED| EscalateReview[Flag Incident for SRE Review<br/>Keep Incident in VERIFYING Status]
+    DecisionRouter -->|FAILED| AutoEscalateIncident[Transition Incident to ESCALATED<br/>Page SRE Lead on Call]
+
+    AutoResolveIncident --> EndNode([Workflow Complete])
+    EscalateReview --> EndNode
+    AutoEscalateIncident --> EndNode

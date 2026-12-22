@@ -1,0 +1,16 @@
+"""
+OpsPilot – API v1 Router Aggregator
+=====================================
+Assembles all versioned API endpoint routers under ``API_V1_PREFIX`` (``/api/v1``).
+"""
+
+from __future__ import annotations
+
+from fastapi import APIRouter
+
+from app.api.v1.endpoints.auth import router as auth_router
+
+api_v1_router = APIRouter()
+
+# ── Authentication & Identity (Phase 01) ──────────────────────────────────────
+api_v1_router.include_router(auth_router, prefix="/auth", tags=["Authentication"])

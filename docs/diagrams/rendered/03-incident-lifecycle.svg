@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 850" width="100%" height="100%" style="background-color: #0b0f19; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;">
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+    </marker>
+  </defs>
+
+  <text x="650" y="45" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="bold">OpsPilot – Incident Lifecycle State Machine (v1.1)</text>
+  <text x="650" y="70" text-anchor="middle" fill="#94a3b8" font-size="13">Reviewed &amp; Corrected: 100% HITL Policy (Zero Autonomous Remediation) [Planned Blueprint]</text>
+
+  <circle cx="100" cy="200" r="18" fill="#38bdf8" />
+  <line x1="118" y1="200" x2="180" y2="200" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="149" y="190" text-anchor="middle" fill="#94a3b8" font-size="10">Anomaly Trigger</text>
+
+  <rect x="180" y="160" width="180" height="80" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" filter="url(#shadow)" />
+  <text x="270" y="195" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="bold">DETECTED</text>
+  <text x="270" y="215" text-anchor="middle" fill="#94a3b8" font-size="10">5-Min Sliding Deduplication</text>
+
+  <line x1="360" y1="200" x2="430" y2="200" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="395" y="190" text-anchor="middle" fill="#94a3b8" font-size="10">Trigger Run</text>
+
+  <rect x="430" y="160" width="200" height="80" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2" filter="url(#shadow)" />
+  <text x="530" y="195" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="bold">INVESTIGATING</text>
+  <text x="530" y="215" text-anchor="middle" fill="#94a3b8" font-size="10">Parallel Fan-Out &amp; Join</text>
+
+  <line x1="630" y1="200" x2="710" y2="200" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrowPurple)" />
+  <text x="670" y="190" text-anchor="middle" fill="#94a3b8" font-size="10">RCA Complete</text>
+
+  <rect x="710" y="160" width="200" height="80" rx="10" fill="#1e293b" stroke="#ec4899" stroke-width="2" filter="url(#shadow)" />
+  <text x="810" y="195" text-anchor="middle" fill="#f472b6" font-size="14" font-weight="bold">DIAGNOSED</text>
+  <text x="810" y="215" text-anchor="middle" fill="#94a3b8" font-size="10">Provisional / Verified Cause</text>
+
+  <line x1="910" y1="200" x2="980" y2="200" stroke="#ec4899" stroke-width="2" marker-end="url(#arrowRose)" />
+  <text x="945" y="190" text-anchor="middle" fill="#fbbf24" font-size="10">Plan &amp; Hash</text>
+
+  <rect x="980" y="160" width="220" height="80" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2" filter="url(#shadow)" />
+  <text x="1090" y="195" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="bold">REMEDIATION_PENDING</text>
+  <text x="1090" y="215" text-anchor="middle" fill="#94a3b8" font-size="10">100% HITL Approval Gate</text>
+
+  <path d="M 1090 240 L 1090 380 L 930 380" stroke="#34d399" stroke-width="2" fill="none" marker-end="url(#arrowGreen)" />
+  <text x="1095" y="320" fill="#34d399" font-size="10">SRE Lead Approves (Token + Hash Match)</text>
+
+  <rect x="710" y="340" width="220" height="80" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" filter="url(#shadow)" />
+  <text x="820" y="375" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="bold">REMEDIATING</text>
+  <text x="820" y="395" text-anchor="middle" fill="#94a3b8" font-size="10">Ephemeral Docker Sandbox</text>
+
+  <line x1="710" y1="380" x2="630" y2="380" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="670" y="370" text-anchor="middle" fill="#94a3b8" font-size="10">Exit Code 0</text>
+
+  <rect x="430" y="340" width="200" height="80" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" filter="url(#shadow)" />
+  <text x="530" y="375" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="bold">VERIFYING</text>
+  <text x="530" y="395" text-anchor="middle" fill="#94a3b8" font-size="10">5-Min Golden Signals Probe</text>
+
+  <line x1="430" y1="380" x2="330" y2="380" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)" />
+  <text x="380" y="370" text-anchor="middle" fill="#34d399" font-size="10">All 4 Criteria Met</text>
+
+  <rect x="150" y="340" width="180" height="80" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2" filter="url(#shadow)" />
+  <text x="240" y="375" text-anchor="middle" fill="#34d399" font-size="14" font-weight="bold">RESOLVED</text>
+  <text x="240" y="395" text-anchor="middle" fill="#94a3b8" font-size="10">Recovery Verified</text>
+
+  <line x1="240" y1="420" x2="240" y2="520" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="245" y="470" fill="#94a3b8" font-size="10">Post-Mortem Signed</text>
+
+  <rect x="150" y="520" width="180" height="70" rx="10" fill="#0f172a" stroke="#64748b" stroke-width="1.5" />
+  <text x="240" y="555" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="bold">CLOSED</text>
+  <text x="240" y="575" text-anchor="middle" fill="#64748b" font-size="10">Archived to PIR</text>
+
+  <rect x="650" y="520" width="220" height="80" rx="10" fill="#1e293b" stroke="#f43f5e" stroke-width="2" filter="url(#shadow)" />
+  <text x="760" y="555" text-anchor="middle" fill="#f43f5e" font-size="14" font-weight="bold">ESCALATED</text>
+  <text x="760" y="575" text-anchor="middle" fill="#fda4af" font-size="10">Page SRE Lead on Call</text>
+
+  <path d="M 530 420 L 530 560 L 650 560" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4" fill="none" marker-end="url(#arrowRose)" />
+  <text x="535" y="490" fill="#f43f5e" font-size="10">Recovery Failed</text>
+
+  <path d="M 820 420 L 820 520" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4" fill="none" marker-end="url(#arrowRose)" />
+  <text x="825" y="470" fill="#f43f5e" font-size="10">Execution Failed</text>
+
+  <path d="M 1190 240 L 1190 560 L 870 560" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4" fill="none" marker-end="url(#arrowRose)" />
+  <text x="1195" y="400" fill="#f43f5e" font-size="10">Operator Rejects / Expired / Hash Mismatch</text>
+</svg>

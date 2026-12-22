@@ -1,0 +1,57 @@
+sequenceDiagram
+    autonumber
+    %% End-to-End Data Flow Sequence (v1.1 - Reviewed & Corrected)
+    participant Target as Target Microservices
+    participant Obs as OTel / Prom / Loki / Tempo
+    participant Ingest as Telemetry Ingestion (FastAPI & Redis Stream)
+    participant ML as ML Anomaly Detector (Celery)
+    participant IncMgr as Incident Manager (Postgres RLS)
+    participant LG as LangGraph Multi-Agent Engine
+    participant RAG as RAG Knowledge Base (Qdrant 1536 dim)
+    participant SRE as SRE Operator (React UI)
+    participant Sandbox as Ephemeral Docker Sandbox
+
+    Note over Target,Obs: 1. Continuous Telemetry Generation
+    Target->>Obs: Emit Logs, Metrics, and Distributed Traces
+    Target->>Obs: Inject Failure (e.g. DB connection leak)
+
+    Note over Obs,ML: 2. Anomaly Detection & Stream Buffering
+    Obs->>Ingest: Stream metrics and log error spikes
+    Ingest->>Ingest: Buffer into Redis Stream (telemetry_stream)
+    Ingest->>ML: Background Worker strips PII & normalizes
+    ML->>ML: Evaluate rolling Z-scores & Isolation Forest rank
+    ML->>IncMgr: Trigger Anomaly Alert (Corroborated)
+
+    Note over IncMgr,LG: 3. Incident Creation & Investigation Dispatch
+    IncMgr->>IncMgr: Deduplicate against 5-min sliding window (P1 Created)
+    IncMgr->>LG: Dispatch Investigation Run (Celery Task)
+    IncMgr->>SRE: Stream Auditable Activity via SSE (Bearer Auth)
+
+    Note over LG,RAG: 4. Multi-Agent Reasoning & RAG Retrieval
+    LG->>LG: Triage scopes blast radius & window
+    par Parallel Telemetry Fan-Out
+        LG->>Obs: Log Agent queries Loki (LogQL)
+        LG->>Obs: Metric Agent queries Prometheus (PromQL)
+        LG->>Obs: Trace Agent queries Tempo (TraceQL)
+    end
+    LG->>LG: Sync Telemetry barrier joins all 3 branches
+    LG->>Obs: Deployment Agent checks Git commits & K8s rollouts
+    LG->>RAG: Query runbooks & post-mortems (organization_id filtered)
+    RAG-->>LG: Return matched runbook chunks with source attribution
+    LG->>LG: RCA Agent synthesizes Observed Facts, Correlations & Provisional Cause
+    LG->>LG: Remediation Agent selects allowlisted action & computes plan_hash
+
+    Note over LG,SRE: 5. 100% Human-in-the-Loop Approval Gate
+    LG->>SRE: LangGraph interrupts at breakpoint; displays Approval Request in UI
+    SRE->>SRE: Review RCA evidence, parameter diff, and plan_hash
+    SRE->>IncMgr: Submit Cryptographic Token & Matching plan_hash
+
+    Note over IncMgr,Target: 6. Sandbox Execution & Recovery Verification
+    IncMgr->>IncMgr: Verify plan_hash integrity & resume LangGraph checkpoint
+    IncMgr->>Sandbox: Launch isolated Docker runner (CAP_DROP_ALL)
+    Sandbox->>Target: Apply typed action (RollbackDeploymentAction)
+    Sandbox-->>LG: Execution success (exit code 0) & capture logs
+    LG->>Obs: Verification Agent samples fresh 5-min Golden Signals
+    Obs-->>LG: Error rate < 0.1%, P95 latency normal
+    LG->>IncMgr: Transition Incident to RESOLVED
+    IncMgr->>SRE: Stream Incident Resolved & Audit Ledger Record

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 850" width="100%" height="100%" style="background-color: #0b0f19; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;">
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+    </marker>
+  </defs>
+
+  <text x="650" y="45" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="bold">OpsPilot – Deterministic Recovery Verification Workflow (v1.1)</text>
+  <text x="650" y="70" text-anchor="middle" fill="#94a3b8" font-size="13">Reviewed &amp; Corrected: Multi-Metric Baseline Comparison &amp; Auto-Escalation [Planned Blueprint]</text>
+
+  <circle cx="100" cy="200" r="18" fill="#38bdf8" />
+  <text x="100" y="205" text-anchor="middle" fill="#0b0f19" font-size="9" font-weight="bold">START</text>
+  <line x1="118" y1="200" x2="170" y2="200" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+
+  <rect x="170" y="160" width="220" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="280" y="195" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="bold">HTTP /health Probe</text>
+  <text x="280" y="215" text-anchor="middle" fill="#94a3b8" font-size="10">Target Service Liveness Check</text>
+
+  <line x1="390" y1="200" x2="450" y2="200" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+
+  <rect x="450" y="160" width="220" height="80" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5" />
+  <text x="560" y="195" text-anchor="middle" fill="#c4b5fd" font-size="12" font-weight="bold">Wait Observation Window</text>
+  <text x="560" y="215" text-anchor="middle" fill="#94a3b8" font-size="10">3 to 5 minutes stabilization</text>
+
+  <line x1="670" y1="200" x2="730" y2="200" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrowPurple)" />
+
+  <rect x="730" y="160" width="220" height="80" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5" />
+  <text x="840" y="195" text-anchor="middle" fill="#fde047" font-size="12" font-weight="bold">Query Prometheus</text>
+  <text x="840" y="215" text-anchor="middle" fill="#94a3b8" font-size="10">Sample Post-Fix Telemetry</text>
+
+  <path d="M 840 240 L 840 330" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)" />
+
+  <rect x="250" y="330" width="800" height="230" rx="10" fill="#1e293b" fill-opacity="0.8" stroke="#334155" stroke-width="2" />
+  <text x="650" y="360" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="bold">Deterministic Metric Recovery Criteria</text>
+
+  <rect x="280" y="380" width="350" height="60" rx="6" fill="#0f172a" stroke="#34d399" />
+  <text x="455" y="405" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="bold">1. Error Rate Verification</text>
+  <text x="455" y="425" text-anchor="middle" fill="#94a3b8" font-size="9">HTTP 5xx rate &lt; 0.1% for 5 consecutive minutes</text>
+
+  <rect x="660" y="380" width="350" height="60" rx="6" fill="#0f172a" stroke="#38bdf8" />
+  <text x="835" y="405" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="bold">2. Latency Verification</text>
+  <text x="835" y="425" text-anchor="middle" fill="#94a3b8" font-size="9">P95 latency returns within 1.2x pre-incident baseline</text>
+
+  <rect x="280" y="460" width="350" height="60" rx="6" fill="#0f172a" stroke="#a78bfa" />
+  <text x="455" y="485" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="bold">3. Resource Utilization Check</text>
+  <text x="455" y="505" text-anchor="middle" fill="#94a3b8" font-size="9">CPU &lt; 75%, Memory leak plateaued, DB pool &lt; 70%</text>
+
+  <rect x="660" y="460" width="350" height="60" rx="6" fill="#0f172a" stroke="#f43f5e" />
+  <text x="835" y="485" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="bold">4. Distributed Trace Error Check</text>
+  <text x="835" y="505" text-anchor="middle" fill="#94a3b8" font-size="9">Tempo confirms zero downstream root error spans</text>
+
+  <path d="M 650 560 L 650 640" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)" />
+  <path d="M 450 560 L 450 640" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)" />
+  <path d="M 850 560 L 850 640" stroke="#f43f5e" stroke-width="2" marker-end="url(#arrowRose)" />
+
+  <rect x="340" y="640" width="220" height="90" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2" />
+  <text x="450" y="670" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">PARTIALLY_RECOVERED</text>
+  <text x="450" y="690" text-anchor="middle" fill="#cbd5e1" font-size="10">Errors low, latency high</text>
+  <text x="450" y="710" text-anchor="middle" fill="#94a3b8" font-size="9">Flag for SRE review</text>
+
+  <rect x="540" y="640" width="220" height="90" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2" />
+  <text x="650" y="670" text-anchor="middle" fill="#34d399" font-size="13" font-weight="bold">RECOVERED</text>
+  <text x="650" y="690" text-anchor="middle" fill="#6ee7b7" font-size="10">All 4 criteria met</text>
+  <text x="650" y="710" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Auto-Transition to RESOLVED</text>
+
+  <rect x="740" y="640" width="220" height="90" rx="8" fill="#1e293b" stroke="#f43f5e" stroke-width="2" />
+  <text x="850" y="670" text-anchor="middle" fill="#f43f5e" font-size="12" font-weight="bold">FAILED</text>
+  <text x="850" y="690" text-anchor="middle" fill="#cbd5e1" font-size="10">Errors continue to fire</text>
+  <text x="850" y="710" text-anchor="middle" fill="#f43f5e" font-size="10" font-weight="bold">Auto-Escalate &amp; Page SRE Lead</text>
+</svg>

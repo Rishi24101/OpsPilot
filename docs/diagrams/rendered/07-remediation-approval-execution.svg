@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 850" width="100%" height="100%" style="background-color: #0b0f19; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;">
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+    </marker>
+  </defs>
+
+  <text x="650" y="45" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="bold">OpsPilot – Controlled Remediation &amp; 100% HITL Approval Flow (v1.1)</text>
+  <text x="650" y="70" text-anchor="middle" fill="#94a3b8" font-size="13">Reviewed &amp; Corrected: Plan Hash Integrity Binding &amp; Ephemeral Local Docker Sandbox [Planned Blueprint]</text>
+
+  <rect x="50" y="110" width="220" height="60" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.5" />
+  <text x="160" y="135" text-anchor="middle" fill="#f472b6" font-size="12" font-weight="bold">Provisional / Verified RCA</text>
+  <text x="160" y="152" text-anchor="middle" fill="#94a3b8" font-size="10">RCA Agent output</text>
+
+  <line x1="270" y1="140" x2="330" y2="140" stroke="#ec4899" stroke-width="2" marker-end="url(#arrowRose)" />
+
+  <rect x="330" y="110" width="240" height="60" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="450" y="135" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="bold">Allowlist Action Registry</text>
+  <text x="450" y="152" text-anchor="middle" fill="#94a3b8" font-size="10">RestartPod, RollbackDeployment...</text>
+
+  <line x1="570" y1="140" x2="630" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+
+  <rect x="630" y="110" width="240" height="60" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.5" />
+  <text x="750" y="135" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold">Parameter Schema Check</text>
+  <text x="750" y="152" text-anchor="middle" fill="#94a3b8" font-size="10">Strict regex &amp; type validation</text>
+
+  <line x1="870" y1="140" x2="930" y2="140" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)" />
+
+  <rect x="930" y="110" width="230" height="60" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5" />
+  <text x="1045" y="135" text-anchor="middle" fill="#fde047" font-size="12" font-weight="bold">Compute Plan Hash</text>
+  <text x="1045" y="152" text-anchor="middle" fill="#94a3b8" font-size="10">SHA256(action + params)</text>
+
+  <path d="M 1045 170 L 1045 240" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)" />
+
+  <rect x="850" y="240" width="390" height="240" rx="10" fill="#1e293b" fill-opacity="0.8" stroke="#fbbf24" stroke-width="2" />
+  <text x="1045" y="270" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="bold">100% Human Approval Gate (HITL)</text>
+  <text x="1045" y="290" text-anchor="middle" fill="#94a3b8" font-size="10">Mandatory for ALL Actions | Zero Autonomous Remediation</text>
+
+  <rect x="880" y="310" width="330" height="40" rx="6" fill="#0f172a" stroke="#fbbf24" />
+  <text x="1045" y="335" text-anchor="middle" fill="#fde047" font-size="11">Generate Cryptographic Token Bound to plan_hash</text>
+
+  <rect x="880" y="365" width="330" height="40" rx="6" fill="#0f172a" stroke="#38bdf8" />
+  <text x="1045" y="390" text-anchor="middle" fill="#7dd3fc" font-size="11">Dispatch Auditable SSE Event to SRE UI</text>
+
+  <rect x="880" y="420" width="155" height="40" rx="6" fill="#065f46" stroke="#34d399" />
+  <text x="957" y="445" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">APPROVE (SRE LEAD)</text>
+
+  <rect x="1055" y="420" width="155" height="40" rx="6" fill="#881337" stroke="#f43f5e" />
+  <text x="1132" y="445" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">REJECT</text>
+
+  <path d="M 957 460 L 957 540 L 750 540" stroke="#34d399" stroke-width="2" fill="none" marker-end="url(#arrowGreen)" />
+  <text x="860" y="530" text-anchor="middle" fill="#34d399" font-size="10">plan_hash Verified -> Resume Checkpoint</text>
+
+  <path d="M 1132 460 L 1132 600 L 900 600" stroke="#f43f5e" stroke-width="2" fill="none" marker-end="url(#arrowRose)" />
+  <text x="1040" y="590" text-anchor="middle" fill="#f43f5e" font-size="10">Rejected / Hash Mismatch (409 Conflict)</text>
+  <rect x="740" y="580" width="160" height="40" rx="6" fill="#1e293b" stroke="#f43f5e" />
+  <text x="820" y="605" text-anchor="middle" fill="#fda4af" font-size="11">Escalate to Manual SRE</text>
+
+  <rect x="350" y="490" width="400" height="230" rx="10" fill="#1e293b" fill-opacity="0.9" stroke="#38bdf8" stroke-width="2" />
+  <text x="550" y="520" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="bold">Ephemeral Docker Sandbox Runner</text>
+  <text x="550" y="540" text-anchor="middle" fill="#94a3b8" font-size="10">CAP_DROP_ALL | Read-Only Root | No Host Mounts | 120s Timeout</text>
+
+  <rect x="380" y="555" width="340" height="35" rx="4" fill="#0f172a" stroke="#38bdf8" />
+  <text x="550" y="577" text-anchor="middle" fill="#7dd3fc" font-size="10">1. Capture Pre-Execution Telemetry Snapshot</text>
+
+  <rect x="380" y="600" width="340" height="35" rx="4" fill="#0f172a" stroke="#34d399" />
+  <text x="550" y="622" text-anchor="middle" fill="#6ee7b7" font-size="10">2. Execute Typed Action Binary (e.g. Rollback)</text>
+
+  <rect x="380" y="645" width="340" height="35" rx="4" fill="#0f172a" stroke="#fbbf24" />
+  <text x="550" y="667" text-anchor="middle" fill="#fde047" font-size="10">3. Capture Post-Execution Logs &amp; Terminate Container</text>
+
+  <line x1="350" y1="605" x2="270" y2="605" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+
+  <rect x="50" y="560" width="220" height="90" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2" />
+  <text x="160" y="590" text-anchor="middle" fill="#34d399" font-size="13" font-weight="bold">Verification Engine</text>
+  <text x="160" y="612" text-anchor="middle" fill="#e2e8f0" font-size="10">Evaluate Golden Signals</text>
+  <text x="160" y="630" text-anchor="middle" fill="#94a3b8" font-size="9">Append to Audit Log</text>
+</svg>

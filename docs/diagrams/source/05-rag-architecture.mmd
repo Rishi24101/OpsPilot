@@ -1,0 +1,51 @@
+graph LR
+    %% RAG Knowledge Base Architecture (v1.1 - Reviewed & Corrected)
+    subgraph Ingestion["1. Operational Ingestion & Indexing Pipeline"]
+        Doc1["Operational Runbooks (Markdown)"]
+        Doc2["Historical Post-Mortems (PIR)"]
+        Doc3["Architecture Specs & SLAs"]
+        Doc4["Rollback SOPs"]
+
+        Parser["Document Loader & Frontmatter Parser<br/>Extract organization_id & service tags"]
+        Splitter["Header & Semantic Chunking<br/>(512-1024 Tokens, 15% Overlap)"]
+        DenseModel["Dense Embedding Generator<br/>OpenAI text-embedding-3-small (1536 dim)"]
+
+        Doc1 --> Parser
+        Doc2 --> Parser
+        Doc3 --> Parser
+        Doc4 --> Parser
+        Parser --> Splitter
+        Splitter --> DenseModel
+    end
+
+    subgraph Qdrant["2. Dense Vector Storage (Qdrant)"]
+        Collection[("Collection: opspilot_knowledge_base<br/>- Vectors: 1536 dim (Cosine)<br/>- Mandatory Payload Indexes:<br/>  organization_id (Tenant Isolation)<br/>  service_names, doc_type")]
+        DenseModel --> Collection
+    end
+
+    subgraph Retrieval["3. Initial Dense Retrieval Pipeline"]
+        IncidentContext["Incident Context Query<br/>Tenant: org_123<br/>Service: order-service<br/>Symptoms: DB pool exhaustion"]
+        PreFilter["Mandatory Metadata Pre-Filter<br/>organization_id == org_123<br/>AND service_name == order-service<br/>AND doc_type IN [runbook, post_mortem]"]
+        DenseSearch["Dense Cosine Similarity Search<br/>Retrieve Top-3 Relevant Chunks"]
+
+        IncidentContext --> PreFilter
+        PreFilter --> Collection
+        Collection --> DenseSearch
+    end
+
+    subgraph FutureScope["Optional Future Enhancements (Phase 06)"]
+        HybridOpt["Optional: Sparse BM25 / SPLADE Vectors"]
+        RerankOpt["Optional: Cross-Encoder Reranker"]
+        DenseSearch -.->|Optional Enhancement| HybridOpt
+        HybridOpt -.->|Optional Enhancement| RerankOpt
+    end
+
+    subgraph Consumption["4. Agent Grounding with Source Attribution"]
+        ContextAssembler["Context Assembler<br/>- doc_id & source_file Provenance<br/>- section_header & version tags<br/>- allowlisted_actions Extraction"]
+        RCAAgent["RCA Synthesis Agent"]
+        RemedAgent["Remediation Agent"]
+
+        DenseSearch --> ContextAssembler
+        ContextAssembler --> RCAAgent
+        ContextAssembler --> RemedAgent
+    end

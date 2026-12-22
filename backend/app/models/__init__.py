@@ -1,0 +1,19 @@
+"""
+OpsPilot – SQLAlchemy ORM Models Registry
+==========================================
+Importing this package registers all active ORM models onto ``Base.metadata``
+for Alembic migration discovery in Step 4 without circular imports.
+"""
+
+from __future__ import annotations
+
+from app.models.organization import Organization
+from app.models.user import User, UserRole
+from app.models.user_session import UserSession
+
+__all__ = [
+    "Organization",
+    "User",
+    "UserRole",
+    "UserSession",
+]
