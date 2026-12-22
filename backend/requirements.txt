@@ -1,0 +1,38 @@
+# OpsPilot – Production Dependencies
+# Python 3.11+ required.
+# Pin every dependency to an exact version for reproducible builds.
+# Run: pip install -r requirements.txt
+
+# ── Web Framework ─────────────────────────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+
+# ── Data Validation & Configuration ───────────────────────────────────────────
+pydantic==2.9.2
+pydantic-settings==2.6.1
+
+# ── Database (Async ORM + Drivers + Migrations) ───────────────────────────────
+sqlalchemy==2.0.36
+asyncpg==0.30.0
+alembic==1.14.0
+# Synchronous PostgreSQL driver used exclusively by Alembic migrations
+# (runtime FastAPI application access remains 100% async via asyncpg).
+psycopg2-binary==2.9.10
+
+# ── Authentication ─────────────────────────────────────────────────────────────
+# argon2-cffi: Argon2id password hashing (OWASP recommended, ADR-010)
+argon2-cffi==23.1.0
+# PyJWT: JWT creation and verification (HS256, ADR-010)
+# Note: PyJWT 2.x chosen over python-jose for active maintenance and simpler API.
+# This is a minor positive deviation from the planning doc's python-jose reference.
+PyJWT==2.9.0
+cryptography==43.0.3
+
+# ── Task Queue & Cache ─────────────────────────────────────────────────────────
+# Redis 7 + Celery 5.x exclusively (ADR-001; RabbitMQ excluded from scope)
+celery[redis]==5.4.0
+kombu==5.5.4
+redis==5.2.1
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+structlog==24.4.0
