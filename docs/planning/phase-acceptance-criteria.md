@@ -50,12 +50,12 @@ For any phase deliverable to be certified as complete, it must satisfy the follo
 ---
 
 ### Phase 02 – Sample E-Commerce Target Application
-- [ ] User, Product, Order, and Payment microservices run cleanly in Docker Compose.
-- [ ] Synthetic traffic generator drives continuous realistic transactions (10–50 requests/sec).
-- [ ] Order checkout transactionally commits across order and payment tables.
-- [ ] Fault injection endpoints (`POST /chaos/db-pool-exhaust`, `POST /chaos/latency`, `POST /chaos/memory-leak`) reliably trigger failure states on demand.
-- [ ] Healthcheck endpoints accurately report `DEGRADED` or `UNHEALTHY` during chaos injection.
-- [ ] Test Requirements: Automated test suite validates baseline traffic and confirms chaos endpoints induce expected HTTP status codes.
+- [x] User, Product, Order and Payment microservices run in the isolated target Compose stack.
+- [x] The synthetic generator supports seeded scenarios, configurable concurrency and rates of 10–50 requests per second.
+- [x] Order checkout persists state across independent databases, retries idempotently, and compensates inventory after a confirmed payment decline or cancellation.
+- [x] Authenticated development fault controls set bounded, expiring scenarios with observable failure symptoms.
+- [x] Liveness and readiness distinguish healthy, degraded and unavailable states.
+- [x] In-process and live integration tests verify baseline operations, fault behavior, concurrent checkout, lost payment responses, and recovery after restart.
 
 ---
 

@@ -126,7 +126,7 @@ To run the Phase 01 backend, copy `.env.example` to `.env`, fill in the database
 | :---: | :--- | :--- | :---: |
 | **Phase 00** | Architecture & Blueprint | Architecture specifications, Mermaid diagrams, SVGs, planning docs | **COMPLETED & CORRECTED** |
 | **Phase 01** | Backend Foundation & Auth | FastAPI, PostgreSQL 16, Alembic, Redis 7, Celery, Argon2id & RBAC | Implemented |
-| **Phase 02** | Target E-Commerce App | User, Product, Order, Payment services, traffic & chaos harness | Planned |
+| **Phase 02** | [Target E-Commerce App](docs/phase-02-target-app.md) | User, Product, Order and Payment services, synthetic traffic and bounded failure scenarios | Implemented |
 | **Phase 03** | Observability & Telemetry | OpenTelemetry Collector, Prometheus, Grafana Loki, Tempo | Planned |
 | **Phase 04** | ML Anomaly Detection | Redis stream buffer, PII scrubber, Z-score/IQR, Isolation Forest | Planned |
 | **Phase 05** | Incident Management Core | Service registry, composite tenant keys, 5-min deduplication | Planned |

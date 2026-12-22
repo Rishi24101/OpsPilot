@@ -1,0 +1,134 @@
+name: opspilot-target
+
+x-database: &database
+  image: postgres:16-alpine
+  restart: unless-stopped
+  environment: &database-environment
+    POSTGRES_USER: shop
+    POSTGRES_PASSWORD: ${TARGET_DB_PASSWORD:?Set TARGET_DB_PASSWORD for the target stack}
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U shop -d \"$$POSTGRES_DB\""]
+    interval: 3s
+    timeout: 2s
+    retries: 12
+  mem_limit: 160m
+  cpus: 0.35
+  pids_limit: 64
+
+x-api: &api
+  build: ./target_app
+  image: opspilot-target-app:phase02
+  restart: unless-stopped
+  environment: &api-environment
+    TARGET_DB_USER: shop
+    TARGET_DB_PASSWORD: ${TARGET_DB_PASSWORD:?Set TARGET_DB_PASSWORD for the target stack}
+    TARGET_INTERNAL_TOKEN: ${TARGET_INTERNAL_TOKEN:?Set a token for target service communication}
+    TARGET_ENV: ${TARGET_ENV:-development}
+    TARGET_VERSION: ${TARGET_VERSION:-0.2.0}
+    TARGET_FAULTS_ENABLED: ${TARGET_FAULTS_ENABLED:-false}
+    TARGET_FAULT_TOKEN: ${TARGET_FAULT_TOKEN:-}
+  healthcheck:
+    test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/health/ready',timeout=2).close()"]
+    interval: 5s
+    timeout: 3s
+    retries: 10
+  mem_limit: 160m
+  cpus: 0.5
+  pids_limit: 64
+  read_only: true
+  tmpfs: ["/tmp:size=16m"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  user-db:
+    <<: *database
+    environment:
+      <<: *database-environment
+      POSTGRES_DB: customers
+    networks: [user-db]
+    volumes: ["user-data:/var/lib/postgresql/data"]
+  product-db:
+    <<: *database
+    environment:
+      <<: *database-environment
+      POSTGRES_DB: catalogue
+    networks: [product-db]
+    volumes: ["product-data:/var/lib/postgresql/data"]
+  payment-db:
+    <<: *database
+    environment:
+      <<: *database-environment
+      POSTGRES_DB: payments
+    networks: [payment-db]
+    volumes: ["payment-data:/var/lib/postgresql/data"]
+  order-db:
+    <<: *database
+    environment:
+      <<: *database-environment
+      POSTGRES_DB: orders
+    networks: [order-db]
+    volumes: ["order-data:/var/lib/postgresql/data"]
+
+  user:
+    <<: *api
+    command: ["uvicorn", "target_app.user:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log", "--limit-concurrency", "80"]
+    environment:
+      <<: *api-environment
+      TARGET_DB_HOST: user-db
+      TARGET_DB_NAME: customers
+    networks: [shop, user-db]
+    ports: ["127.0.0.1:${TARGET_USER_PORT:-8080}:8080"]
+    depends_on:
+      user-db: {condition: service_healthy}
+  product:
+    <<: *api
+    command: ["uvicorn", "target_app.product:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log", "--limit-concurrency", "80"]
+    environment:
+      <<: *api-environment
+      TARGET_DB_HOST: product-db
+      TARGET_DB_NAME: catalogue
+    networks: [shop, product-db]
+    ports: ["127.0.0.1:${TARGET_PRODUCT_PORT:-8081}:8080"]
+    depends_on:
+      product-db: {condition: service_healthy}
+  order:
+    <<: *api
+    command: ["uvicorn", "target_app.order:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log", "--limit-concurrency", "80"]
+    environment:
+      <<: *api-environment
+      TARGET_DB_HOST: order-db
+      TARGET_DB_NAME: orders
+      TARGET_ORDER_TIMEOUT_SECONDS: ${TARGET_ORDER_TIMEOUT_SECONDS:-45}
+      TARGET_HTTP_READ_TIMEOUT: ${TARGET_HTTP_READ_TIMEOUT:-1.2}
+    networks: [shop, order-db]
+    ports: ["127.0.0.1:${TARGET_ORDER_PORT:-8082}:8080"]
+    depends_on:
+      order-db: {condition: service_healthy}
+      user: {condition: service_healthy}
+      product: {condition: service_healthy}
+      payment: {condition: service_healthy}
+  payment:
+    <<: *api
+    command: ["uvicorn", "target_app.payment:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log", "--limit-concurrency", "80"]
+    environment:
+      <<: *api-environment
+      TARGET_DB_HOST: payment-db
+      TARGET_DB_NAME: payments
+    networks: [shop, payment-db]
+    ports: ["127.0.0.1:${TARGET_PAYMENT_PORT:-8083}:8080"]
+    depends_on:
+      payment-db: {condition: service_healthy}
+
+networks:
+  shop:
+  user-db: {internal: true}
+  product-db: {internal: true}
+  order-db: {internal: true}
+  payment-db: {internal: true}
+
+volumes:
+  user-data:
+  product-data:
+  order-data:
+  payment-data:

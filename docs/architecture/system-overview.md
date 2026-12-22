@@ -64,10 +64,10 @@ The OpsPilot platform is architected around eleven cohesive modules:
 A realistic, distributed multi-tier microservice workload serving as the observation target and failure-injection testbed:
 - **User Service:** Authentication, profile management, JWT validation.
 - **Product Catalog Service:** Search, inventory lookup, cached read queries.
-- **Order Service:** Transactional checkout, order state machine.
+- **Order Service:** Durable checkout workflow across independent databases, with retry and inventory compensation.
 - **Payment Service:** Third-party gateway simulation, circuit breaker, retry queues.
 - **Shared Infrastructure:** PostgreSQL relational database, Redis cache. (RabbitMQ is excluded from the initial implementation to minimize operational footprint).
-- **Fault Injection Harness:** Controlled chaos triggers (CPU saturation, memory leaks, connection pool starvation, downstream timeout injection, bad deployments/misconfigurations).
+- **Fault Injection Harness:** Authenticated, expiring development scenarios for bounded CPU and memory pressure, simulated timeouts and configuration regressions. See the [Phase 02 target guide](../phase-02-target-app.md).
 
 ### Module 2: Observability and Telemetry Stack
 Unified telemetry extraction layer adhering to OpenTelemetry standards:
