@@ -1,0 +1,169 @@
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+  bearertokenauth/user:
+    token: "${env:OTLP_USER_TOKEN}"
+  bearertokenauth/product:
+    token: "${env:OTLP_PRODUCT_TOKEN}"
+  bearertokenauth/order:
+    token: "${env:OTLP_ORDER_TOKEN}"
+  bearertokenauth/payment:
+    token: "${env:OTLP_PAYMENT_TOKEN}"
+receivers:
+  otlp/user:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+        max_request_body_size: 1048576
+        auth:
+          authenticator: bearertokenauth/user
+  otlp/product:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4319
+        max_request_body_size: 1048576
+        auth:
+          authenticator: bearertokenauth/product
+  otlp/order:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4320
+        max_request_body_size: 1048576
+        auth:
+          authenticator: bearertokenauth/order
+  otlp/payment:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4321
+        max_request_body_size: 1048576
+        auth:
+          authenticator: bearertokenauth/payment
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 224
+    spike_limit_mib: 48
+  transform/minimize:
+    error_mode: ignore
+    trace_statements:
+      - context: resource
+        statements:
+          - keep_keys(attributes, ["service.version"])
+          - truncate_all(attributes, 64)
+      - context: span
+        statements:
+          - keep_keys(attributes, ["http.route", "http.request.method", "http.response.status_code", "server.address", "db.system.name"])
+          - truncate_all(attributes, 120)
+    metric_statements:
+      - context: resource
+        statements:
+          - keep_keys(attributes, [])
+      - context: datapoint
+        statements:
+          - keep_keys(attributes, ["method", "route", "status_class", "dependency", "outcome"])
+          - truncate_all(attributes, 120)
+    log_statements:
+      - context: resource
+        statements:
+          - keep_keys(attributes, ["service.version"])
+          - truncate_all(attributes, 64)
+      - context: log
+        statements:
+          - keep_keys(attributes, [])
+          - 'replace_pattern(body, "(?i)bearer [a-z0-9._-]+", "[REDACTED]") where IsString(body)'
+          - 'replace_pattern(body, "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}", "[REDACTED]") where IsString(body)'
+  batch:
+    timeout: 1s
+    send_batch_size: 256
+    send_batch_max_size: 512
+  resource/user:
+    attributes:
+      - {key: service.name, action: upsert, value: user}
+      - {key: deployment.environment.name, action: upsert, value: development}
+      - {key: opspilot.org_id, action: upsert, value: "${env:TELEMETRY_ORGANIZATION_ID}"}
+  resource/product:
+    attributes:
+      - {key: service.name, action: upsert, value: product}
+      - {key: deployment.environment.name, action: upsert, value: development}
+      - {key: opspilot.org_id, action: upsert, value: "${env:TELEMETRY_ORGANIZATION_ID}"}
+  resource/order:
+    attributes:
+      - {key: service.name, action: upsert, value: order}
+      - {key: deployment.environment.name, action: upsert, value: development}
+      - {key: opspilot.org_id, action: upsert, value: "${env:TELEMETRY_ORGANIZATION_ID}"}
+  resource/payment:
+    attributes:
+      - {key: service.name, action: upsert, value: payment}
+      - {key: deployment.environment.name, action: upsert, value: development}
+      - {key: opspilot.org_id, action: upsert, value: "${env:TELEMETRY_ORGANIZATION_ID}"}
+exporters:
+  otlphttp/loki:
+    endpoint: http://loki:3100/otlp
+    timeout: 3s
+    sending_queue: {enabled: true, queue_size: 64, num_consumers: 2}
+    retry_on_failure: {enabled: true, initial_interval: 1s, max_interval: 5s, max_elapsed_time: 20s}
+  otlphttp/tempo:
+    endpoint: http://tempo:4318
+    timeout: 3s
+    sending_queue: {enabled: true, queue_size: 64, num_consumers: 2}
+    retry_on_failure: {enabled: true, initial_interval: 1s, max_interval: 5s, max_elapsed_time: 20s}
+  prometheus:
+    endpoint: 0.0.0.0:8889
+    metric_expiration: 2m
+    resource_to_telemetry_conversion:
+      enabled: true
+
+service:
+  extensions: [health_check, bearertokenauth/user, bearertokenauth/product, bearertokenauth/order, bearertokenauth/payment]
+  telemetry:
+    metrics:
+      address: 0.0.0.0:8888
+  pipelines:
+    logs/user:
+      receivers: [otlp/user]
+      processors: [memory_limiter, transform/minimize, resource/user, batch]
+      exporters: [otlphttp/loki]
+    logs/product:
+      receivers: [otlp/product]
+      processors: [memory_limiter, transform/minimize, resource/product, batch]
+      exporters: [otlphttp/loki]
+    logs/order:
+      receivers: [otlp/order]
+      processors: [memory_limiter, transform/minimize, resource/order, batch]
+      exporters: [otlphttp/loki]
+    logs/payment:
+      receivers: [otlp/payment]
+      processors: [memory_limiter, transform/minimize, resource/payment, batch]
+      exporters: [otlphttp/loki]
+    metrics/user:
+      receivers: [otlp/user]
+      processors: [memory_limiter, transform/minimize, resource/user, batch]
+      exporters: [prometheus]
+    metrics/product:
+      receivers: [otlp/product]
+      processors: [memory_limiter, transform/minimize, resource/product, batch]
+      exporters: [prometheus]
+    metrics/order:
+      receivers: [otlp/order]
+      processors: [memory_limiter, transform/minimize, resource/order, batch]
+      exporters: [prometheus]
+    metrics/payment:
+      receivers: [otlp/payment]
+      processors: [memory_limiter, transform/minimize, resource/payment, batch]
+      exporters: [prometheus]
+    traces/user:
+      receivers: [otlp/user]
+      processors: [memory_limiter, transform/minimize, resource/user, batch]
+      exporters: [otlphttp/tempo]
+    traces/product:
+      receivers: [otlp/product]
+      processors: [memory_limiter, transform/minimize, resource/product, batch]
+      exporters: [otlphttp/tempo]
+    traces/order:
+      receivers: [otlp/order]
+      processors: [memory_limiter, transform/minimize, resource/order, batch]
+      exporters: [otlphttp/tempo]
+    traces/payment:
+      receivers: [otlp/payment]
+      processors: [memory_limiter, transform/minimize, resource/payment, batch]
+      exporters: [otlphttp/tempo]

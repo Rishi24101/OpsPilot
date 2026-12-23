@@ -11,9 +11,18 @@ from uuid import UUID
 
 import asyncpg  # type: ignore[import-untyped]
 from fastapi import FastAPI, Header, HTTPException, Response
+from opentelemetry.trace import SpanKind, StatusCode
 from pydantic import ValidationError
 
-from target_app.common import DependencyError, Trace, create_app, current_trace, dependency, log
+from target_app.common import (
+    DependencyError,
+    Trace,
+    create_app,
+    current_signals,
+    current_trace,
+    dependency,
+    log,
+)
 from target_app.faults import FaultKind
 from target_app.schemas import Order, OrderCreate, Payment, Reservation
 
@@ -39,16 +48,21 @@ async def transition(
     total: int | None = None,
     items: list[dict[str, Any]] | None = None,
 ) -> None:
-    await db.execute(
-        """UPDATE orders SET state = $2, error_code = $3, total_cents = coalesce($4, total_cents),
-           priced_items = coalesce($5, priced_items), attempts = 0,
-           next_attempt_at = now(), updated_at = now() WHERE id = $1""",
-        order_id,
-        state,
-        error,
-        total,
-        items,
-    )
+    telemetry = current_signals.get()
+    with telemetry.span("persist order state", SpanKind.CLIENT, {"db.system.name": "postgresql"}):
+        await db.execute(
+            """UPDATE orders SET state = $2, error_code = $3, total_cents = coalesce($4, total_cents),
+               priced_items = coalesce($5, priced_items), attempts = 0,
+               next_attempt_at = now(), updated_at = now() WHERE id = $1""",
+            order_id,
+            state,
+            error,
+            total,
+            items,
+        )
+    if state == "REJECTED" and error:
+        telemetry.order_failures.add(1, {"outcome": error})
+        log("order", "workflow/rejected", 200, error, 0, operation="order_rejected")
 
 
 async def advance(app: FastAPI, db: asyncpg.Connection, row: asyncpg.Record) -> None:
@@ -143,32 +157,59 @@ async def process_order(app: FastAPI, db: asyncpg.Connection, order_id: UUID) ->
         )
         if row is None or row["state"] in TERMINAL:
             return
-        context = current_trace.set(
-            Trace.incoming(row["request_id"], row["traceparent"], row["tracestate"])
-        )
-        started = perf_counter()
+        telemetry = app.state.telemetry
         route = f"workflow/{row['state'].lower()}"
-        try:
-            await advance(app, db, row)
-            log("order", route, 200, None, (perf_counter() - started) * 1000)
-        except (DependencyError, ValidationError, ValueError) as exc:
-            # A capped delay with stable per-order jitter avoids lockstep retry bursts.
-            delay = min(5.0, 0.2 * 2 ** min(row["attempts"], 5)) + (order_id.int % 13) / 100
-            await db.execute(
-                """UPDATE orders SET attempts = least(attempts + 1, 100),
-                   next_attempt_at = now() + $2::double precision * interval '1 second',
-                   updated_at = now() WHERE id = $1""",
-                order_id,
-                delay,
+        parent = {"traceparent": row["traceparent"]}
+        if row["tracestate"]:
+            parent["tracestate"] = row["tracestate"]
+        with telemetry.span(route, SpanKind.INTERNAL, {}, parent=parent) as span:
+            context = current_trace.set(
+                Trace.incoming(row["request_id"], row["traceparent"], row["tracestate"]).with_span(
+                    span
+                )
             )
-            code = exc.code if isinstance(exc, DependencyError) else "invalid_dependency_response"
-            log("order", route, 503, code, (perf_counter() - started) * 1000)
-            return
-        finally:
-            current_trace.reset(context)
+            signal_context = current_signals.set(telemetry)
+            started = perf_counter()
+            try:
+                await advance(app, db, row)
+                log(
+                    "order",
+                    route,
+                    200,
+                    None,
+                    (perf_counter() - started) * 1000,
+                    operation="workflow",
+                )
+            except (DependencyError, ValidationError, ValueError) as exc:
+                # A capped delay with stable per-order jitter avoids lockstep retry bursts.
+                delay = min(5.0, 0.2 * 2 ** min(row["attempts"], 5)) + (order_id.int % 13) / 100
+                await db.execute(
+                    """UPDATE orders SET attempts = least(attempts + 1, 100),
+                       next_attempt_at = now() + $2::double precision * interval '1 second',
+                       updated_at = now() WHERE id = $1""",
+                    order_id,
+                    delay,
+                )
+                code = (
+                    exc.code if isinstance(exc, DependencyError) else "invalid_dependency_response"
+                )
+                span.set_status(StatusCode.ERROR)
+                log(
+                    "order",
+                    route,
+                    503,
+                    code,
+                    (perf_counter() - started) * 1000,
+                    operation="workflow",
+                )
+                return
+            finally:
+                current_signals.reset(signal_context)
+                current_trace.reset(context)
 
 
 async def recover(app: FastAPI) -> None:
+    current_signals.set(app.state.telemetry)
     while True:
         try:
             faults = app.state.faults

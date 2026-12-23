@@ -72,9 +72,9 @@ A realistic, distributed multi-tier microservice workload serving as the observa
 ### Module 2: Observability and Telemetry Stack
 Unified telemetry extraction layer adhering to OpenTelemetry standards:
 - **Structured Application Logs:** JSON-formatted logs with embedded `trace_id`, `span_id`, `service_name`, and severity level shipped to Grafana Loki.
-- **Golden Signal Metrics:** Request rate, error rate, average/P95/P99 latency, CPU, memory, thread counts, and DB connection utilization scraped by Prometheus.
+- **Golden Signal Metrics:** Request rate, error rate, P50/P95/P99 latency, CPU, memory, and database pool utilization scraped by Prometheus.
 - **Distributed Traces:** OpenTelemetry SDK instrumentation propagating W3C Trace Context across HTTP boundaries, stored in Grafana Tempo.
-- **Deployment & Infra Events:** Kubernetes/Docker deployment events, configuration revisions, and autoscaling trigger records.
+- **Deployment Events:** Tenant-scoped startup events imported from Loki into PostgreSQL through Celery. See the [Phase 03 observability guide](../phase-03-observability.md).
 
 ### Module 3: Data Ingestion and Normalization Pipeline
 High-throughput ingestion layer decoupling raw telemetry from internal processing:

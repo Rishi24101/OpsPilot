@@ -1,0 +1,18 @@
+x-telemetry: &telemetry
+  TELEMETRY_ORGANIZATION_ID: ${TELEMETRY_ORGANIZATION_ID:?Set the OpsPilot organization UUID}
+  TELEMETRY_PROMETHEUS_URL: http://prometheus:9090
+  TELEMETRY_LOKI_URL: http://loki:3100
+  TELEMETRY_TEMPO_URL: http://tempo:3200
+
+services:
+  opspilot-api:
+    networks: [default, telemetry]
+    environment: *telemetry
+  opspilot-worker:
+    networks: [default, telemetry]
+    environment: *telemetry
+
+networks:
+  telemetry:
+    name: ${OBS_NETWORK_PREFIX:-opspilot-telemetry}-query
+    external: true

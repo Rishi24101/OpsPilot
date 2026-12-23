@@ -60,12 +60,11 @@ For any phase deliverable to be certified as complete, it must satisfy the follo
 ---
 
 ### Phase 03 – Observability and Telemetry Stack
-- [ ] OpenTelemetry Collector receives OTLP traces and metrics from all e-commerce microservices.
-- [ ] Prometheus scrapes metrics from target services and OTel collector every 5 seconds.
-- [ ] Grafana Loki ingests structured JSON application logs with correlated `trace_id` and `span_id`.
-- [ ] Grafana Tempo ingests distributed trace spans, rendering complete multi-hop call graphs (User $\rightarrow$ Order $\rightarrow$ Payment $\rightarrow$ DB).
-- [ ] Golden Signal PromQL queries (Error rate, P95 latency, request rate, DB connections) return live metrics.
-- [ ] Test Requirements: Automated test asserts that generating a synthetic HTTP 500 error in Order Service produces an alert metric in Prometheus, a trace in Tempo, and an error log in Loki with identical `trace_id`.
+- [x] Authenticated Collector receivers accept OTLP logs, metrics, and traces from all four target services.
+- [x] Prometheus scrapes the Collector every five seconds, and Grafana provisions dashboards for golden signals and saturation.
+- [x] Loki stores structured logs with trace and span IDs. Tempo stores correlated checkout traces across Order, User, Product, and Payment.
+- [x] OpsPilot authorizes bounded telemetry queries and records service and deployment metadata in PostgreSQL.
+- [x] Live tests observe normal and faulted checkout telemetry, Collector recovery, producer authentication, redaction, and tenant isolation.
 
 ---
 

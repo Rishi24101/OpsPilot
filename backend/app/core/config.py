@@ -28,6 +28,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from typing import Literal
+from uuid import UUID
 
 from pydantic import AliasChoices, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -88,6 +89,17 @@ class Settings(BaseSettings):
     # Redis (ADR-001: Redis 7 for cache, broker, pub/sub, and stream buffering)
     # -------------------------------------------------------------------------
     REDIS_URL: str = "redis://localhost:6379/0"
+
+    # A Phase 03 local Collector is provisioned for one trusted organization.
+    TELEMETRY_ORGANIZATION_ID: UUID | None = None
+    TELEMETRY_PROMETHEUS_URL: str = "http://prometheus:9090"
+    TELEMETRY_LOKI_URL: str = "http://loki:3100"
+    TELEMETRY_TEMPO_URL: str = "http://tempo:3200"
+
+    @field_validator("TELEMETRY_ORGANIZATION_ID", mode="before")
+    @classmethod
+    def _empty_telemetry_organization(cls, value: object) -> object:
+        return None if value == "" else value
 
     # -------------------------------------------------------------------------
     # JWT Authentication

@@ -30,7 +30,7 @@ def create_celery_app() -> Celery:
         "opspilot_workers",
         broker=settings.REDIS_URL,
         backend=settings.REDIS_URL,
-        include=["app.workers.tasks_demo"],
+        include=["app.workers.tasks_demo", "app.workers.tasks_telemetry"],
     )
 
     app.conf.update(

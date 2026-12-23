@@ -1,0 +1,204 @@
+{
+  "uid": "opspilot-signals",
+  "title": "OpsPilot Target Golden Signals",
+  "schemaVersion": 39,
+  "version": 1,
+  "timezone": "utc",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Request throughput",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "opspilot-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (service_name) (rate(opspilot_http_requests_total{service_name=~\"$service\"}[1m]))",
+          "legendFormat": "{{service_name}} {{dependency}} {{outcome}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "HTTP 5xx rate",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "opspilot-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(sum by (service_name) (rate(opspilot_http_request_errors_total{service_name=~\"$service\"}[1m])) or on(service_name) 0 * sum by (service_name) (rate(opspilot_http_requests_total{service_name=~\"$service\"}[1m]))) / sum by (service_name) (rate(opspilot_http_requests_total{service_name=~\"$service\"}[1m]))",
+          "legendFormat": "{{service_name}} {{dependency}} {{outcome}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "P50 request latency",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "opspilot-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.5, sum by (service_name, le) (rate(opspilot_http_request_duration_seconds_bucket{service_name=~\"$service\"}[1m])))",
+          "legendFormat": "{{service_name}} {{dependency}} {{outcome}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "P95 request latency",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "opspilot-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (service_name, le) (rate(opspilot_http_request_duration_seconds_bucket{service_name=~\"$service\"}[1m])))",
+          "legendFormat": "{{service_name}} {{dependency}} {{outcome}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "P99 request latency",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "opspilot-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.99, sum by (service_name, le) (rate(opspilot_http_request_duration_seconds_bucket{service_name=~\"$service\"}[1m])))",
+          "legendFormat": "{{service_name}} {{dependency}} {{outcome}}"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Rejected orders and payment failures",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "opspilot-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (service_name, outcome) (rate({__name__=~\"opspilot_(order|payment)_failures_total\",service_name=~\"$service\"}[1m]))",
+          "legendFormat": "{{service_name}} {{dependency}} {{outcome}}"
+        }
+      ]
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "service",
+        "label": "Service",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "opspilot-prom"
+        },
+        "query": "label_values(opspilot_http_requests_total,service_name)",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "refresh": 1
+      }
+    ]
+  }
+}

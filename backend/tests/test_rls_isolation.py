@@ -91,6 +91,7 @@ class TestLivePostgreSQLRLSEnforcement:
             cfg.set_main_option("script_location", str(ALEMBIC_DIR))
 
             with sync_engine.begin() as conn:
+                conn.execute(text("DROP TABLE IF EXISTS telemetry_deployments, telemetry_services"))
                 conn.execute(text("DROP TABLE IF EXISTS user_sessions"))
                 conn.execute(text("DROP TABLE IF EXISTS users CASCADE"))
                 conn.execute(text("DROP TABLE IF EXISTS organizations CASCADE"))

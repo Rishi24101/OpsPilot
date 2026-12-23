@@ -1,6 +1,6 @@
 # Phase 02 sample e-commerce target
 
-The sample application provides four FastAPI services backed by four isolated PostgreSQL 16 databases. It uses synthetic customer profiles, a seeded catalogue, integer USD cents and simulated payment decisions. Phase 03 can attach observability infrastructure to the target. Phase 02 already emits JSON request logs and propagates W3C trace context.
+The sample application provides four FastAPI services backed by four isolated PostgreSQL 16 databases. It uses synthetic customer profiles, a seeded catalogue, integer USD cents and simulated payment decisions. The standalone target emits JSON request logs and propagates W3C trace context. The [Phase 03 guide](phase-03-observability.md) explains how to enable OTLP export and query the resulting telemetry.
 
 ## Start the stack
 

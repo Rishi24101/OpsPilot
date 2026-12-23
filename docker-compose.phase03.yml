@@ -1,0 +1,93 @@
+name: opspilot-observability
+
+services:
+  collector:
+    build: ./observability/collector
+    environment:
+      TELEMETRY_ORGANIZATION_ID: ${TELEMETRY_ORGANIZATION_ID:?Set the OpsPilot organization UUID}
+      OTLP_USER_TOKEN: ${OTLP_USER_TOKEN:?Set the User OTLP token}
+      OTLP_PRODUCT_TOKEN: ${OTLP_PRODUCT_TOKEN:?Set the Product OTLP token}
+      OTLP_ORDER_TOKEN: ${OTLP_ORDER_TOKEN:?Set the Order OTLP token}
+      OTLP_PAYMENT_TOKEN: ${OTLP_PAYMENT_TOKEN:?Set the Payment OTLP token}
+    volumes:
+      - ./observability/collector/config.yml:/etc/otelcol-contrib/config.yaml:ro
+    networks: [ingest, query]
+    healthcheck:
+      test: ["CMD", "/busybox", "wget", "-qO-", "http://127.0.0.1:13133/"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+    mem_limit: 320m
+    cpus: 0.75
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=72h
+      - --storage.tsdb.retention.size=512MB
+      - --query.timeout=10s
+      - --query.max-concurrency=8
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks: [query]
+    restart: unless-stopped
+    mem_limit: 320m
+    cpus: 0.6
+
+  loki:
+    image: grafana/loki:3.4.2
+    command: ["-config.file=/etc/loki/opspilot.yml"]
+    volumes:
+      - ./observability/loki.yml:/etc/loki/opspilot.yml:ro
+      - loki-data:/loki
+    networks: [query]
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 0.75
+
+  tempo:
+    image: grafana/tempo:2.7.1
+    command: ["-config.file=/etc/tempo/opspilot.yml"]
+    volumes:
+      - ./observability/tempo.yml:/etc/tempo/opspilot.yml:ro
+      - tempo-data:/var/tempo
+    networks: [query]
+    restart: unless-stopped
+    mem_limit: 384m
+    cpus: 0.6
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${OBS_GRAFANA_PASSWORD:?Set the Grafana administrator password}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    ports:
+      - "127.0.0.1:${OBS_GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/etc/grafana/opspilot-dashboards:ro
+    networks: [query]
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
+
+networks:
+  ingest:
+    name: ${OBS_NETWORK_PREFIX:-opspilot-telemetry}-ingest
+    internal: true
+  query:
+    name: ${OBS_NETWORK_PREFIX:-opspilot-telemetry}-query
+
+volumes:
+  prometheus-data:
+  loki-data:
+  tempo-data:
+  grafana-data:
