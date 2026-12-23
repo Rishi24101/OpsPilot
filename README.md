@@ -129,6 +129,7 @@ To run the Phase 01 backend, copy `.env.example` to `.env`, fill in the database
 | **Phase 02** | [Target E-Commerce App](docs/target-app.md) | User, Product, Order and Payment services, synthetic traffic and bounded failure scenarios | Implemented |
 | **Phase 03** | [Observability & Telemetry](docs/observability.md) | OTLP, Prometheus, Loki, Tempo, Grafana and tenant-scoped queries | Implemented |
 | **Phase 04** | [ML Anomaly Detection](docs/anomaly-detection.md) | Prometheus features, rolling statistics, Isolation Forest and anomaly episodes | Implemented |
+| **Phase 05** | [Incident Management](docs/incident-management.md) | Service registry, incident lifecycle, anomaly correlation, audit history and notifications | Implemented |
 | **Phase 05** | Incident Management Core | Service registry, composite tenant keys, 5-min deduplication | Planned |
 | **Phase 06** | RAG Knowledge Base | Qdrant dense vectors (1536 dim), runbook chunker, tenant isolation | Planned |
 | **Phase 07** | LangGraph Multi-Agent Engine| Supervisor, parallel telemetry fan-out, barrier join, RCA, SSE | Planned |

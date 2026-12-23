@@ -4,11 +4,13 @@ from datetime import datetime
 from uuid import UUID, uuid4
 
 from sqlalchemy import (
+    Boolean,
     DateTime,
     ForeignKey,
     ForeignKeyConstraint,
     Index,
     String,
+    Text,
     UniqueConstraint,
     func,
 )
@@ -32,6 +34,12 @@ class TelemetryService(Base):
     )
     name: Mapped[str] = mapped_column(String(32))
     environment: Mapped[str] = mapped_column(String(32))
+    description: Mapped[str] = mapped_column(Text, default="")
+    criticality: Mapped[str] = mapped_column(String(16), default="medium")
+    owner: Mapped[str | None] = mapped_column(String(120))
+    health: Mapped[str] = mapped_column(String(16), default="unknown")
+    deployment_version: Mapped[str | None] = mapped_column(String(64))
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 

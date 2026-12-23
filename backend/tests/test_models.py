@@ -59,6 +59,13 @@ class TestModelMetadataAndSchema:
             "anomaly_events",
             "anomaly_models",
             "anomaly_monitors",
+            "service_dependencies",
+            "incidents",
+            "incident_events",
+            "incident_history",
+            "incident_comments",
+            "incident_correlations",
+            "incident_notifications",
         }
 
     def test_organization_table_columns_and_indexes(self) -> None:

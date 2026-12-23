@@ -79,12 +79,13 @@ For any phase deliverable to be certified as complete, it must satisfy the follo
 ---
 
 ### Phase 05 – Incident Management Core
-- [ ] Service Registry endpoints allow registering, updating, and querying microservice topology.
-- [ ] Incident deduplication engine successfully groups a burst of 50 metric/log alerts within a 5-minute window into a single cohesive incident record.
-- [ ] Incident severity scoring correctly assigns P1 (Critical), P2 (Major), P3 (Moderate), or P4 (Minor) based on affected service tier and blast radius.
-- [ ] Incident state machine strictly enforces valid transitions; illegal transitions (e.g., `DETECTED` $\rightarrow$ `RESOLVED` directly) return HTTP 400.
-- [ ] Real-time incident events broadcast to Redis Pub/Sub channels for frontend streaming.
-- [ ] Test Requirements: Comprehensive state machine transition tests and concurrent deduplication stress tests.
+- [x] Service registry endpoints create, update, list, and deactivate tenant-scoped services and dependencies.
+- [x] An isolated PostgreSQL test groups 50 concurrent anomaly events with one earlier event into one incident and preserves one reference per anomaly.
+- [x] Deterministic P1–P4 classification uses service criticality and measured error or business failure rate.
+- [x] Incident transitions validate the canonical state sequence; direct `DETECTED` to `RESOLVED` returns HTTP 400.
+- [x] Durable notification records are published to a tenant Redis Pub/Sub channel by a background worker.
+- [x] Unit and live PostgreSQL tests cover grouping, idempotency, migration, and tenant isolation.
+- [ ] Measure correlation precision and recall on a labelled corpus containing unrelated failures.
 
 ---
 

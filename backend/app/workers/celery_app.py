@@ -34,6 +34,7 @@ def create_celery_app() -> Celery:
             "app.workers.tasks_demo",
             "app.workers.tasks_telemetry",
             "app.workers.tasks_anomaly",
+            "app.workers.tasks_incident",
         ],
     )
 
@@ -62,12 +63,23 @@ def create_celery_app() -> Celery:
                 "schedule": 20.0,
                 "options": {"expires": 18},
             },
+            "schedule-incident-ingestion": {
+                "task": "app.workers.tasks_incident.schedule",
+                "schedule": 20.0,
+                "options": {"expires": 18},
+            },
+            "deliver-incident-notifications": {
+                "task": "app.workers.tasks_incident.deliver_notifications",
+                "schedule": 10.0,
+                "options": {"expires": 9},
+            },
         },
         task_routes={
             "app.workers.tasks_demo.*": {"queue": "default"},
             "app.workers.tasks_telemetry.*": {"queue": "telemetry_ingest"},
             "app.workers.tasks_anomaly.train_model": {"queue": "anomaly_training"},
             "app.workers.tasks_anomaly.*": {"queue": "anomaly_queue"},
+            "app.workers.tasks_incident.*": {"queue": "default"},
             "app.workers.tasks_investigation.high_priority": {"queue": "investigation_high"},
             "app.workers.tasks_investigation.*": {"queue": "investigation_default"},
             "app.workers.tasks_remediation.*": {"queue": "remediation_exec"},

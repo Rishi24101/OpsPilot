@@ -74,7 +74,7 @@ class TestAlembicConfigurationAndDiscovery:
         script = ScriptDirectory.from_config(cfg)
 
         heads = script.get_heads()
-        assert heads == ["0005"]
+        assert heads == ["0006"]
 
         rev1 = script.get_revision("0001")
         assert rev1 is not None
@@ -118,6 +118,13 @@ class TestAlembicConfigurationAndDiscovery:
             "anomaly_events",
             "anomaly_models",
             "anomaly_monitors",
+            "service_dependencies",
+            "incidents",
+            "incident_events",
+            "incident_history",
+            "incident_comments",
+            "incident_correlations",
+            "incident_notifications",
         }
 
 
@@ -242,6 +249,7 @@ class TestLiveAlembicMigrationLifecycle:
 
             # Ensure clean starting slate in isolated test DB
             with engine.begin() as conn:
+                conn.execute(text("DROP TABLE IF EXISTS incident_notifications, incident_correlations, incident_comments, incident_history, incident_events, incidents, service_dependencies CASCADE"))
                 conn.execute(
                     text("DROP TABLE IF EXISTS anomaly_events, anomaly_models, anomaly_monitors")
                 )
@@ -267,11 +275,18 @@ class TestLiveAlembicMigrationLifecycle:
                     "anomaly_events",
                     "anomaly_models",
                     "anomaly_monitors",
+                    "service_dependencies",
+                    "incidents",
+                    "incident_events",
+                    "incident_history",
+                    "incident_comments",
+                    "incident_correlations",
+                    "incident_notifications",
                     "alembic_version",
                 } <= tables
 
                 version = conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
-                assert version == "0005"
+                assert version == "0006"
 
                 enums = {e["name"]: e["labels"] for e in inspector.get_enums()}
                 assert enums.get("user_role") == ["ADMIN", "SRE_LEAD", "OPERATOR", "VIEWER"]

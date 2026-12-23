@@ -92,6 +92,13 @@ class TestDatabaseFoundationStructure:
             "anomaly_events",
             "anomaly_models",
             "anomaly_monitors",
+            "service_dependencies",
+            "incidents",
+            "incident_events",
+            "incident_history",
+            "incident_comments",
+            "incident_correlations",
+            "incident_notifications",
         }
         assert hasattr(db_base, "Base")
         assert hasattr(db_base, "TimestampMixin")

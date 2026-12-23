@@ -14,6 +14,7 @@ Verifies:
 from __future__ import annotations
 
 import os
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from unittest.mock import AsyncMock
 from uuid import UUID, uuid4
@@ -35,9 +36,11 @@ from app.db.session import (
     set_tenant_context,
 )
 from app.models.anomaly import AnomalyEvent, AnomalyMonitor
+from app.models.incident import Incident, IncidentEvent, IncidentHistory
 from app.models.telemetry import TelemetryService
 from app.schemas.anomaly import SIGNALS, DetectionConfig, FeatureWindow
 from app.workers.tasks_anomaly import apply_windows
+from app.workers.tasks_incident import ingest
 from tests.test_migrations import ALEMBIC_DIR, ALEMBIC_INI_PATH
 
 
@@ -79,10 +82,50 @@ def verify_anomaly_isolation_and_lifecycle(engine: Engine, org_a: UUID, org_b: U
             "recovered",
         ]
         assert events[1].transition == "repeated"
+        first_anomaly_id = events[0].id
+    incident_id = ingest(str(org_a), str(first_anomaly_id))
+    assert incident_id == ingest(str(org_a), str(first_anomaly_id))
+    with Session(engine) as db, db.begin():
+        db.execute(text("SET LOCAL ROLE opspilot_app"))
+        db.execute(text("SELECT set_config('app.current_org_id', :org, true)"), {"org": str(org_a)})
+        burst = []
+        for _ in range(50):
+            event = AnomalyEvent(
+                organization_id=org_a,
+                service_id=service_a,
+                minutes=1,
+                fingerprint=uuid4(),
+                detected_at=datetime.now(UTC),
+                window_start=start + timedelta(minutes=1),
+                window_end=start + timedelta(minutes=2),
+                last_seen_at=start + timedelta(minutes=2),
+                recovered_at=start + timedelta(minutes=3),
+                severity="critical",
+                transition="recovered",
+                method="rule",
+                occurrences=1,
+                snapshot={"values": {"error_rate": 0.3}},
+                violations=[],
+                evidence={},
+            )
+            db.add(event)
+            burst.append(event)
+        db.flush()
+        burst_ids = [event.id for event in burst]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(lambda event_id: ingest(str(org_a), str(event_id)), burst_ids))
+    assert set(results) == {incident_id}
+    with Session(engine) as db, db.begin():
+        db.execute(text("SET LOCAL ROLE opspilot_app"))
+        db.execute(text("SELECT set_config('app.current_org_id', :org, true)"), {"org": str(org_a)})
+        assert len(db.scalars(select(Incident)).all()) == 1
+        assert len(db.scalars(select(IncidentEvent)).all()) == 51
+        assert len(db.scalars(select(IncidentHistory)).all()) == 1
     with Session(engine) as db, db.begin():
         db.execute(text("SET LOCAL ROLE opspilot_app"))
         db.execute(text("SELECT set_config('app.current_org_id', :org, true)"), {"org": str(org_b)})
         assert db.scalars(select(AnomalyEvent)).all() == []
+        assert db.scalars(select(Incident)).all() == []
         assert db.get(AnomalyMonitor, (org_a, service_a, 1)) is None
     with pytest.raises(IntegrityError), Session(engine) as db, db.begin():
         db.execute(text("SET LOCAL ROLE opspilot_app"))
@@ -154,6 +197,11 @@ class TestLivePostgreSQLRLSEnforcement:
             cfg.set_main_option("script_location", str(ALEMBIC_DIR))
 
             with sync_engine.begin() as conn:
+                conn.execute(
+                    text(
+                        "DROP TABLE IF EXISTS incident_notifications, incident_correlations, incident_comments, incident_history, incident_events, incidents, service_dependencies CASCADE"
+                    )
+                )
                 conn.execute(
                     text("DROP TABLE IF EXISTS anomaly_events, anomaly_models, anomaly_monitors")
                 )
