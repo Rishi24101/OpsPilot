@@ -1,0 +1,33 @@
+x-telemetry-version: &telemetry-version
+  TARGET_VERSION: ${TARGET_VERSION:-0.3.0}
+
+services:
+  user:
+    networks: [ingest]
+    environment:
+      <<: *telemetry-version
+      TARGET_OTLP_ENDPOINT: http://collector:4318
+      TARGET_OTLP_TOKEN: ${OTLP_USER_TOKEN:?Set the User OTLP token}
+  product:
+    networks: [ingest]
+    environment:
+      <<: *telemetry-version
+      TARGET_OTLP_ENDPOINT: http://collector:4319
+      TARGET_OTLP_TOKEN: ${OTLP_PRODUCT_TOKEN:?Set the Product OTLP token}
+  order:
+    networks: [ingest]
+    environment:
+      <<: *telemetry-version
+      TARGET_OTLP_ENDPOINT: http://collector:4320
+      TARGET_OTLP_TOKEN: ${OTLP_ORDER_TOKEN:?Set the Order OTLP token}
+  payment:
+    networks: [ingest]
+    environment:
+      <<: *telemetry-version
+      TARGET_OTLP_ENDPOINT: http://collector:4321
+      TARGET_OTLP_TOKEN: ${OTLP_PAYMENT_TOKEN:?Set the Payment OTLP token}
+
+networks:
+  ingest:
+    name: ${OBS_NETWORK_PREFIX:-opspilot-telemetry}-ingest
+    external: true

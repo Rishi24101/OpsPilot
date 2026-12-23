@@ -74,7 +74,7 @@ class TestAlembicConfigurationAndDiscovery:
         script = ScriptDirectory.from_config(cfg)
 
         heads = script.get_heads()
-        assert heads == ["0003"]
+        assert heads == ["0006"]
 
         rev1 = script.get_revision("0001")
         assert rev1 is not None
@@ -109,7 +109,23 @@ class TestAlembicConfigurationAndDiscovery:
     def test_env_py_registers_organizations_and_users_in_target_metadata(self) -> None:
         import app.models  # noqa: F401
 
-        assert set(Base.metadata.tables.keys()) == {"organizations", "users", "user_sessions"}
+        assert set(Base.metadata.tables.keys()) == {
+            "organizations",
+            "users",
+            "user_sessions",
+            "telemetry_services",
+            "telemetry_deployments",
+            "anomaly_events",
+            "anomaly_models",
+            "anomaly_monitors",
+            "service_dependencies",
+            "incidents",
+            "incident_events",
+            "incident_history",
+            "incident_comments",
+            "incident_correlations",
+            "incident_notifications",
+        }
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -175,7 +191,7 @@ class TestInitialMigrationSQLCompilation:
         cfg = _make_alembic_config(stdout_buffer=output)
 
         with redirect_stdout(output):
-            command.downgrade(cfg, "0003:base", sql=True)
+            command.downgrade(cfg, "0005:base", sql=True)
 
         sql = output.getvalue()
 
@@ -233,6 +249,11 @@ class TestLiveAlembicMigrationLifecycle:
 
             # Ensure clean starting slate in isolated test DB
             with engine.begin() as conn:
+                conn.execute(text("DROP TABLE IF EXISTS incident_notifications, incident_correlations, incident_comments, incident_history, incident_events, incidents, service_dependencies CASCADE"))
+                conn.execute(
+                    text("DROP TABLE IF EXISTS anomaly_events, anomaly_models, anomaly_monitors")
+                )
+                conn.execute(text("DROP TABLE IF EXISTS telemetry_deployments, telemetry_services"))
                 conn.execute(text("DROP TABLE IF EXISTS user_sessions"))
                 conn.execute(text("DROP TABLE IF EXISTS users CASCADE"))
                 conn.execute(text("DROP TABLE IF EXISTS organizations CASCADE"))
@@ -245,10 +266,27 @@ class TestLiveAlembicMigrationLifecycle:
             with engine.connect() as conn:
                 inspector = cast(PGInspector, inspect(conn))
                 tables = set(inspector.get_table_names())
-                assert {"organizations", "users", "user_sessions", "alembic_version"} <= tables
+                assert {
+                    "organizations",
+                    "users",
+                    "user_sessions",
+                    "telemetry_services",
+                    "telemetry_deployments",
+                    "anomaly_events",
+                    "anomaly_models",
+                    "anomaly_monitors",
+                    "service_dependencies",
+                    "incidents",
+                    "incident_events",
+                    "incident_history",
+                    "incident_comments",
+                    "incident_correlations",
+                    "incident_notifications",
+                    "alembic_version",
+                } <= tables
 
                 version = conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
-                assert version == "0003"
+                assert version == "0006"
 
                 enums = {e["name"]: e["labels"] for e in inspector.get_enums()}
                 assert enums.get("user_role") == ["ADMIN", "SRE_LEAD", "OPERATOR", "VIEWER"]

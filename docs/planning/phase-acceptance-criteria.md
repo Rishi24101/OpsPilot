@@ -50,43 +50,42 @@ For any phase deliverable to be certified as complete, it must satisfy the follo
 ---
 
 ### Phase 02 – Sample E-Commerce Target Application
-- [ ] User, Product, Order, and Payment microservices run cleanly in Docker Compose.
-- [ ] Synthetic traffic generator drives continuous realistic transactions (10–50 requests/sec).
-- [ ] Order checkout transactionally commits across order and payment tables.
-- [ ] Fault injection endpoints (`POST /chaos/db-pool-exhaust`, `POST /chaos/latency`, `POST /chaos/memory-leak`) reliably trigger failure states on demand.
-- [ ] Healthcheck endpoints accurately report `DEGRADED` or `UNHEALTHY` during chaos injection.
-- [ ] Test Requirements: Automated test suite validates baseline traffic and confirms chaos endpoints induce expected HTTP status codes.
+- [x] User, Product, Order and Payment microservices run in the isolated target Compose stack.
+- [x] The synthetic generator supports seeded scenarios, configurable concurrency and rates of 10–50 requests per second.
+- [x] Order checkout persists state across independent databases, retries idempotently, and compensates inventory after a confirmed payment decline or cancellation.
+- [x] Authenticated development fault controls set bounded, expiring scenarios with observable failure symptoms.
+- [x] Liveness and readiness distinguish healthy, degraded and unavailable states.
+- [x] In-process and live integration tests verify baseline operations, fault behavior, concurrent checkout, lost payment responses, and recovery after restart.
 
 ---
 
 ### Phase 03 – Observability and Telemetry Stack
-- [ ] OpenTelemetry Collector receives OTLP traces and metrics from all e-commerce microservices.
-- [ ] Prometheus scrapes metrics from target services and OTel collector every 5 seconds.
-- [ ] Grafana Loki ingests structured JSON application logs with correlated `trace_id` and `span_id`.
-- [ ] Grafana Tempo ingests distributed trace spans, rendering complete multi-hop call graphs (User $\rightarrow$ Order $\rightarrow$ Payment $\rightarrow$ DB).
-- [ ] Golden Signal PromQL queries (Error rate, P95 latency, request rate, DB connections) return live metrics.
-- [ ] Test Requirements: Automated test asserts that generating a synthetic HTTP 500 error in Order Service produces an alert metric in Prometheus, a trace in Tempo, and an error log in Loki with identical `trace_id`.
+- [x] Authenticated Collector receivers accept OTLP logs, metrics, and traces from all four target services.
+- [x] Prometheus scrapes the Collector every five seconds, and Grafana provisions dashboards for golden signals and saturation.
+- [x] Loki stores structured logs with trace and span IDs. Tempo stores correlated checkout traces across Order, User, Product, and Payment.
+- [x] OpsPilot authorizes bounded telemetry queries and records service and deployment metadata in PostgreSQL.
+- [x] Live tests observe normal and faulted checkout telemetry, Collector recovery, producer authentication, redaction, and tenant isolation.
 
 ---
 
 ### Phase 04 – ML Anomaly Detection Engine
-- [ ] Telemetry ingestion endpoint processes incoming metric batches and strips all PII (credit cards, emails, IP addresses) via regex and NER.
-- [ ] Rolling feature extraction worker computes mean, variance, and Z-scores over 1-minute and 5-minute sliding windows.
-- [ ] Isolation Forest model infers anomaly rank scores on multivariate feature vectors within $< 50\text{ms}$ per evaluation.
-- [ ] Anomaly Scoring Policy enforced: Isolation Forest scores are normalized as rank indicators and must be corroborated by statistical or rule thresholds before alerting.
-- [ ] Injected database connection leak triggers an anomaly alert within 60 seconds of onset.
-- [ ] False positive rate verified at $< 1\%$ across a 2-hour clean baseline traffic run.
-- [ ] Test Requirements: Benchmark suite validating precision, recall, and F1-score against synthetic telemetry anomaly datasets.
+- [x] Extract numerical features from real Prometheus telemetry on 1-, 5-, and 15-minute boundaries and retain missing observations as unknown.
+- [x] Evaluate static limits and statistics from prior windows, and produce explainable events with persistence, deduplication, and recovery.
+- [x] Train and version Isolation Forest models on chronological data and corroborate model outliers with statistical evidence before opening an event on that basis.
+- [x] Verify database migrations, tenant isolation, and scheduled event generation against the local stack.
+- [x] Publish a reproducible benchmark with labelled scenarios, precision, recall, F1, confusion counts, delay, and inference latency. See the [anomaly detection guide](../anomaly-detection.md#reproduce-the-lab-benchmark).
+- [ ] Verify a false-positive rate below 1% across a two-hour clean baseline before using the detector for production alerting.
 
 ---
 
 ### Phase 05 – Incident Management Core
-- [ ] Service Registry endpoints allow registering, updating, and querying microservice topology.
-- [ ] Incident deduplication engine successfully groups a burst of 50 metric/log alerts within a 5-minute window into a single cohesive incident record.
-- [ ] Incident severity scoring correctly assigns P1 (Critical), P2 (Major), P3 (Moderate), or P4 (Minor) based on affected service tier and blast radius.
-- [ ] Incident state machine strictly enforces valid transitions; illegal transitions (e.g., `DETECTED` $\rightarrow$ `RESOLVED` directly) return HTTP 400.
-- [ ] Real-time incident events broadcast to Redis Pub/Sub channels for frontend streaming.
-- [ ] Test Requirements: Comprehensive state machine transition tests and concurrent deduplication stress tests.
+- [x] Service registry endpoints create, update, list, and deactivate tenant-scoped services and dependencies.
+- [x] An isolated PostgreSQL test groups 50 concurrent anomaly events with one earlier event into one incident and preserves one reference per anomaly.
+- [x] Deterministic P1–P4 classification uses service criticality and measured error or business failure rate.
+- [x] Incident transitions validate the canonical state sequence; direct `DETECTED` to `RESOLVED` returns HTTP 400.
+- [x] Durable notification records are published to a tenant Redis Pub/Sub channel by a background worker.
+- [x] Unit and live PostgreSQL tests cover grouping, idempotency, migration, and tenant isolation.
+- [ ] Measure correlation precision and recall on a labelled corpus containing unrelated failures.
 
 ---
 

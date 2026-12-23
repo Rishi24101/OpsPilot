@@ -50,7 +50,23 @@ class TestModelMetadataAndSchema:
         assert "organizations" in Base.metadata.tables
         assert "users" in Base.metadata.tables
         # Ensure future-phase tables are not prematurely defined in Step 3
-        assert set(Base.metadata.tables.keys()) == {"organizations", "users", "user_sessions"}
+        assert set(Base.metadata.tables.keys()) == {
+            "organizations",
+            "users",
+            "user_sessions",
+            "telemetry_services",
+            "telemetry_deployments",
+            "anomaly_events",
+            "anomaly_models",
+            "anomaly_monitors",
+            "service_dependencies",
+            "incidents",
+            "incident_events",
+            "incident_history",
+            "incident_comments",
+            "incident_correlations",
+            "incident_notifications",
+        }
 
     def test_organization_table_columns_and_indexes(self) -> None:
         table = Base.metadata.tables["organizations"]

@@ -83,7 +83,23 @@ class TestDatabaseFoundationStructure:
         """Only core tenant/auth tables (organizations, users) exist before future phases."""
         import app.models  # noqa: F401
 
-        assert set(Base.metadata.tables.keys()) == {"organizations", "users", "user_sessions"}
+        assert set(Base.metadata.tables.keys()) == {
+            "organizations",
+            "users",
+            "user_sessions",
+            "telemetry_services",
+            "telemetry_deployments",
+            "anomaly_events",
+            "anomaly_models",
+            "anomaly_monitors",
+            "service_dependencies",
+            "incidents",
+            "incident_events",
+            "incident_history",
+            "incident_comments",
+            "incident_correlations",
+            "incident_notifications",
+        }
         assert hasattr(db_base, "Base")
         assert hasattr(db_base, "TimestampMixin")
 

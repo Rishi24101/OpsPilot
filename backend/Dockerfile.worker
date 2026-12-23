@@ -46,5 +46,5 @@ HEALTHCHECK \
 
 CMD ["celery", "-A", "app.workers.celery_app", "worker", \
      "--loglevel=info", \
-     "--queues=default,telemetry_ingest,anomaly_queue,investigation_high,investigation_default,remediation_exec", \
+     "--queues=default,telemetry_ingest,investigation_high,investigation_default,remediation_exec", \
      "--concurrency=2"]

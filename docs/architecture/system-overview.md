@@ -64,17 +64,17 @@ The OpsPilot platform is architected around eleven cohesive modules:
 A realistic, distributed multi-tier microservice workload serving as the observation target and failure-injection testbed:
 - **User Service:** Authentication, profile management, JWT validation.
 - **Product Catalog Service:** Search, inventory lookup, cached read queries.
-- **Order Service:** Transactional checkout, order state machine.
+- **Order Service:** Durable checkout workflow across independent databases, with retry and inventory compensation.
 - **Payment Service:** Third-party gateway simulation, circuit breaker, retry queues.
 - **Shared Infrastructure:** PostgreSQL relational database, Redis cache. (RabbitMQ is excluded from the initial implementation to minimize operational footprint).
-- **Fault Injection Harness:** Controlled chaos triggers (CPU saturation, memory leaks, connection pool starvation, downstream timeout injection, bad deployments/misconfigurations).
+- **Fault Injection Harness:** Authenticated, expiring development scenarios for bounded CPU and memory pressure, simulated timeouts and configuration regressions. See the [Phase 02 target guide](../target-app.md).
 
 ### Module 2: Observability and Telemetry Stack
 Unified telemetry extraction layer adhering to OpenTelemetry standards:
 - **Structured Application Logs:** JSON-formatted logs with embedded `trace_id`, `span_id`, `service_name`, and severity level shipped to Grafana Loki.
-- **Golden Signal Metrics:** Request rate, error rate, average/P95/P99 latency, CPU, memory, thread counts, and DB connection utilization scraped by Prometheus.
+- **Golden Signal Metrics:** Request rate, error rate, P50/P95/P99 latency, CPU, memory, and database pool utilization scraped by Prometheus.
 - **Distributed Traces:** OpenTelemetry SDK instrumentation propagating W3C Trace Context across HTTP boundaries, stored in Grafana Tempo.
-- **Deployment & Infra Events:** Kubernetes/Docker deployment events, configuration revisions, and autoscaling trigger records.
+- **Deployment Events:** Tenant-scoped startup events imported from Loki into PostgreSQL through Celery. See the [Phase 03 observability guide](../observability.md).
 
 ### Module 3: Data Ingestion and Normalization Pipeline
 High-throughput ingestion layer decoupling raw telemetry from internal processing:
@@ -89,7 +89,7 @@ Multi-layered detector avoiding single-point ML failure:
 - **Rule-Based Thresholds:** Deterministic triggers for hard statutory limits (e.g., HTTP 5xx rate > 5%, disk space < 10%).
 - **Statistical Z-Score / IQR Detectors:** Dynamic baselines accounting for rolling mean and variance, detecting step shifts.
 - **Isolation Forest Unsupervised Detection:** Multivariate feature vector analysis (latency, concurrency, error rates, CPU/memory) detecting complex multi-metric anomalies without labeled training data.
-- **Calibrated Scoring Policy:** Isolation Forest raw anomaly scores are normalized through min-max scaling; they are explicitly treated as *uncalibrated anomaly rank indicators* rather than posterior probabilities. Incidents require multi-signal corroboration.
+- **Anomaly Scoring Policy:** Isolation Forest scores rank abnormality and require statistical or rule evidence in the alert decision. See the [detector design and benchmark](../anomaly-detection.md).
 
 ### Module 5: Incident Management & Lifecycle
 Authoritative state machine orchestrating operational responses:

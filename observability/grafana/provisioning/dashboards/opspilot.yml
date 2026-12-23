@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: OpsPilot Target
+    folder: OpsPilot
+    type: file
+    allowUiUpdates: false
+    updateIntervalSeconds: 20
+    options:
+      path: /etc/grafana/opspilot-dashboards

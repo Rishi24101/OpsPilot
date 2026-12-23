@@ -7,12 +7,35 @@ for Alembic migration discovery in Step 4 without circular imports.
 
 from __future__ import annotations
 
+from app.models.anomaly import AnomalyEvent, AnomalyModel, AnomalyMonitor
+from app.models.incident import (
+    Incident,
+    IncidentComment,
+    IncidentCorrelation,
+    IncidentEvent,
+    IncidentHistory,
+    IncidentNotification,
+    ServiceDependency,
+)
 from app.models.organization import Organization
+from app.models.telemetry import TelemetryDeployment, TelemetryService
 from app.models.user import User, UserRole
 from app.models.user_session import UserSession
 
 __all__ = [
+    "AnomalyEvent",
+    "AnomalyModel",
+    "AnomalyMonitor",
+    "Incident",
+    "IncidentComment",
+    "IncidentCorrelation",
+    "IncidentEvent",
+    "IncidentHistory",
+    "IncidentNotification",
+    "ServiceDependency",
     "Organization",
+    "TelemetryDeployment",
+    "TelemetryService",
     "User",
     "UserRole",
     "UserSession",

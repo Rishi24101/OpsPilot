@@ -1,0 +1,73 @@
+{
+  "start": "2026-12-23T10:43:00+00:00",
+  "training_end": "2026-12-23T10:51:00+00:00",
+  "validation_end": "2026-12-23T10:54:00+00:00",
+  "end": "2026-12-23T11:03:00+00:00",
+  "seed": 401,
+  "scenarios": [
+    {
+      "id": "a2b1e9d6-2f96-4b4f-b5f4-587142fb394d",
+      "service": "order",
+      "category": "traffic_burst",
+      "start": "2026-12-23T10:55:04.987369+00:00",
+      "end": "2026-12-23T10:55:49.971022+00:00",
+      "expected_symptoms": "Higher request rate"
+    },
+    {
+      "id": "0b75c243-f639-4067-8acf-7abee546338d",
+      "service": "product",
+      "category": "elevated_latency",
+      "start": "2026-12-23T10:56:04.997647Z",
+      "end": "2026-12-23T10:56:49.987252+00:00",
+      "expected_symptoms": "Higher latency on business routes"
+    },
+    {
+      "id": "033c7782-fbc8-4a18-be4e-66e0df72316a",
+      "service": "order",
+      "category": "http_error_spike",
+      "start": "2026-12-23T10:57:05.016496Z",
+      "end": "2026-12-23T10:57:50.050141+00:00",
+      "expected_symptoms": "HTTP 500 on business routes"
+    },
+    {
+      "id": "3cfa8dd2-7f90-4b3a-bc33-1a1e5e9a481d",
+      "service": "user",
+      "category": "database_failure",
+      "start": "2026-12-23T10:58:05.003045Z",
+      "end": "2026-12-23T10:58:50.022224+00:00",
+      "expected_symptoms": "Simulated database timeout, HTTP 503, unavailable readiness"
+    },
+    {
+      "id": "50e48e22-0920-49f8-8767-c54d81596891",
+      "service": "payment",
+      "category": "payment_failure",
+      "start": "2026-12-23T10:59:05.024122Z",
+      "end": "2026-12-23T10:59:50.031924+00:00",
+      "expected_symptoms": "New simulated payments decline"
+    },
+    {
+      "id": "ccf90415-8de1-4db3-8a4e-7a009c320ae0",
+      "service": "product",
+      "category": "resource_pressure",
+      "start": "2026-12-23T11:00:04.996567Z",
+      "end": "2026-12-23T11:00:50.016824+00:00",
+      "expected_symptoms": "Bounded processing delay and degraded readiness"
+    },
+    {
+      "id": "49c50f56-715c-47a5-95b8-a5b7de4a3bc8",
+      "service": "order",
+      "category": "dependency_timeout",
+      "start": "2026-12-23T11:01:04.994521Z",
+      "end": "2026-12-23T11:01:49.997195+00:00",
+      "expected_symptoms": "Order dependency calls time out and retry with backoff"
+    },
+    {
+      "id": "ef0a0b76-ae89-4059-8db3-8d448be6cc5c",
+      "service": "order",
+      "category": "deployment_regression",
+      "start": "2026-12-23T11:02:05.019558Z",
+      "end": "2026-12-23T11:02:50.043863+00:00",
+      "expected_symptoms": "Write endpoints return HTTP 422 and readiness degrades"
+    }
+  ]
+}
