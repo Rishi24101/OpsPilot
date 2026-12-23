@@ -89,6 +89,9 @@ class TestDatabaseFoundationStructure:
             "user_sessions",
             "telemetry_services",
             "telemetry_deployments",
+            "anomaly_events",
+            "anomaly_models",
+            "anomaly_monitors",
         }
         assert hasattr(db_base, "Base")
         assert hasattr(db_base, "TimestampMixin")

@@ -1,0 +1,546 @@
+{
+  "aggregate": {
+    "combined": {
+      "f1": 0.4666666666666667,
+      "false_negative_rate": 0.125,
+      "false_positive_rate": 0.5357142857142857,
+      "fn": 1,
+      "fp": 15,
+      "precision": 0.3181818181818182,
+      "recall": 0.875,
+      "tn": 13,
+      "tp": 7,
+      "unknown": 0
+    },
+    "isolation_forest": {
+      "f1": 0.3157894736842105,
+      "false_negative_rate": 0.625,
+      "false_positive_rate": 0.2857142857142857,
+      "fn": 5,
+      "fp": 8,
+      "precision": 0.2727272727272727,
+      "recall": 0.375,
+      "tn": 20,
+      "tp": 3,
+      "unknown": 0
+    },
+    "rules": {
+      "f1": 0.5,
+      "false_negative_rate": 0.125,
+      "false_positive_rate": 0.4642857142857143,
+      "fn": 1,
+      "fp": 13,
+      "precision": 0.35,
+      "recall": 0.875,
+      "tn": 15,
+      "tp": 7,
+      "unknown": 0
+    },
+    "statistics": {
+      "f1": 0.5217391304347826,
+      "false_negative_rate": 0.25,
+      "false_positive_rate": 0.32142857142857145,
+      "fn": 2,
+      "fp": 9,
+      "precision": 0.4,
+      "recall": 0.75,
+      "tn": 19,
+      "tp": 6,
+      "unknown": 0
+    }
+  },
+  "services": {
+    "order": {
+      "methods": {
+        "combined": {
+          "f1": 0.6153846153846154,
+          "false_negative_rate": 0.0,
+          "false_positive_rate": 1.0,
+          "fn": 0,
+          "fp": 5,
+          "median_detection_delay_seconds": 54.9944915,
+          "per_scenario": [
+            {
+              "alerts": 1,
+              "category": "traffic_burst",
+              "delay_seconds": 55.012631,
+              "observations": 1
+            },
+            {
+              "alerts": 1,
+              "category": "http_error_spike",
+              "delay_seconds": 54.983504,
+              "observations": 1
+            },
+            {
+              "alerts": 1,
+              "category": "dependency_timeout",
+              "delay_seconds": 55.005479,
+              "observations": 1
+            },
+            {
+              "alerts": 1,
+              "category": "deployment_regression",
+              "delay_seconds": 54.980442,
+              "observations": 1
+            }
+          ],
+          "precision": 0.4444444444444444,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 4,
+          "unknown": 0
+        },
+        "isolation_forest": {
+          "f1": 0.8571428571428571,
+          "false_negative_rate": 0.25,
+          "false_positive_rate": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "median_detection_delay_seconds": 54.983504,
+          "per_scenario": [
+            {
+              "alerts": 1,
+              "category": "traffic_burst",
+              "delay_seconds": 55.012631,
+              "observations": 1
+            },
+            {
+              "alerts": 1,
+              "category": "http_error_spike",
+              "delay_seconds": 54.983504,
+              "observations": 1
+            },
+            {
+              "alerts": 0,
+              "category": "dependency_timeout",
+              "delay_seconds": null,
+              "observations": 1
+            },
+            {
+              "alerts": 1,
+              "category": "deployment_regression",
+              "delay_seconds": 54.980442,
+              "observations": 1
+            }
+          ],
+          "precision": 1.0,
+          "recall": 0.75,
+          "tn": 5,
+          "tp": 3,
+          "unknown": 0
+        },
+        "rules": {
+          "f1": 0.6153846153846154,
+          "false_negative_rate": 0.0,
+          "false_positive_rate": 1.0,
+          "fn": 0,
+          "fp": 5,
+          "median_detection_delay_seconds": 54.9944915,
+          "per_scenario": [
+            {
+              "alerts": 1,
+              "category": "traffic_burst",
+              "delay_seconds": 55.012631,
+              "observations": 1
+            },
+            {
+              "alerts": 1,
+              "category": "http_error_spike",
+              "delay_seconds": 54.983504,
+              "observations": 1
+            },
+            {
+              "alerts": 1,
+              "category": "dependency_timeout",
+              "delay_seconds": 55.005479,
+              "observations": 1
+            },
+            {
+              "alerts": 1,
+              "category": "deployment_regression",
+              "delay_seconds": 54.980442,
+              "observations": 1
+            }
+          ],
+          "precision": 0.4444444444444444,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 4,
+          "unknown": 0
+        },
+        "statistics": {
+          "f1": 0.6666666666666666,
+          "false_negative_rate": 0.25,
+          "false_positive_rate": 0.4,
+          "fn": 1,
+          "fp": 2,
+          "median_detection_delay_seconds": 55.005479,
+          "per_scenario": [
+            {
+              "alerts": 1,
+              "category": "traffic_burst",
+              "delay_seconds": 55.012631,
+              "observations": 1
+            },
+            {
+              "alerts": 1,
+              "category": "http_error_spike",
+              "delay_seconds": 54.983504,
+              "observations": 1
+            },
+            {
+              "alerts": 1,
+              "category": "dependency_timeout",
+              "delay_seconds": 55.005479,
+              "observations": 1
+            },
+            {
+              "alerts": 0,
+              "category": "deployment_regression",
+              "delay_seconds": null,
+              "observations": 1
+            }
+          ],
+          "precision": 0.6,
+          "recall": 0.75,
+          "tn": 3,
+          "tp": 3,
+          "unknown": 0
+        }
+      },
+      "model": {
+        "seed": 401,
+        "sklearn": "1.6.1",
+        "training_windows": 8
+      },
+      "p50_inference_ms": 0.0371,
+      "p95_inference_ms": 0.04606,
+      "persistence": 1,
+      "test_windows": 9,
+      "threshold": 0.5931981439800293,
+      "validation_windows": 3
+    },
+    "payment": {
+      "methods": {
+        "combined": {
+          "f1": 0.2,
+          "false_negative_rate": 0.0,
+          "false_positive_rate": 1.0,
+          "fn": 0,
+          "fp": 8,
+          "median_detection_delay_seconds": 54.975878,
+          "per_scenario": [
+            {
+              "alerts": 1,
+              "category": "payment_failure",
+              "delay_seconds": 54.975878,
+              "observations": 1
+            }
+          ],
+          "precision": 0.1111111111111111,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 1,
+          "unknown": 0
+        },
+        "isolation_forest": {
+          "f1": 0.0,
+          "false_negative_rate": 1.0,
+          "false_positive_rate": 0.25,
+          "fn": 1,
+          "fp": 2,
+          "median_detection_delay_seconds": null,
+          "per_scenario": [
+            {
+              "alerts": 0,
+              "category": "payment_failure",
+              "delay_seconds": null,
+              "observations": 1
+            }
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "tn": 6,
+          "tp": 0,
+          "unknown": 0
+        },
+        "rules": {
+          "f1": 0.2,
+          "false_negative_rate": 0.0,
+          "false_positive_rate": 1.0,
+          "fn": 0,
+          "fp": 8,
+          "median_detection_delay_seconds": 54.975878,
+          "per_scenario": [
+            {
+              "alerts": 1,
+              "category": "payment_failure",
+              "delay_seconds": 54.975878,
+              "observations": 1
+            }
+          ],
+          "precision": 0.1111111111111111,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 1,
+          "unknown": 0
+        },
+        "statistics": {
+          "f1": 0.3333333333333333,
+          "false_negative_rate": 0.0,
+          "false_positive_rate": 0.5,
+          "fn": 0,
+          "fp": 4,
+          "median_detection_delay_seconds": 54.975878,
+          "per_scenario": [
+            {
+              "alerts": 1,
+              "category": "payment_failure",
+              "delay_seconds": 54.975878,
+              "observations": 1
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "tn": 4,
+          "tp": 1,
+          "unknown": 0
+        }
+      },
+      "model": {
+        "seed": 401,
+        "sklearn": "1.6.1",
+        "training_windows": 8
+      },
+      "p50_inference_ms": 0.042,
+      "p95_inference_ms": 0.06642,
+      "persistence": 1,
+      "test_windows": 9,
+      "threshold": 0.5606921340831397,
+      "validation_windows": 3
+    },
+    "product": {
+      "methods": {
+        "combined": {
+          "f1": 0.5,
+          "false_negative_rate": 0.5,
+          "false_positive_rate": 0.14285714285714285,
+          "fn": 1,
+          "fp": 1,
+          "median_detection_delay_seconds": 55.002353,
+          "per_scenario": [
+            {
+              "alerts": 1,
+              "category": "elevated_latency",
+              "delay_seconds": 55.002353,
+              "observations": 1
+            },
+            {
+              "alerts": 0,
+              "category": "resource_pressure",
+              "delay_seconds": null,
+              "observations": 1
+            }
+          ],
+          "precision": 0.5,
+          "recall": 0.5,
+          "tn": 6,
+          "tp": 1,
+          "unknown": 0
+        },
+        "isolation_forest": {
+          "f1": 0.0,
+          "false_negative_rate": 1.0,
+          "false_positive_rate": 0.5714285714285714,
+          "fn": 2,
+          "fp": 4,
+          "median_detection_delay_seconds": null,
+          "per_scenario": [
+            {
+              "alerts": 0,
+              "category": "elevated_latency",
+              "delay_seconds": null,
+              "observations": 1
+            },
+            {
+              "alerts": 0,
+              "category": "resource_pressure",
+              "delay_seconds": null,
+              "observations": 1
+            }
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "tn": 3,
+          "tp": 0,
+          "unknown": 0
+        },
+        "rules": {
+          "f1": 0.6666666666666666,
+          "false_negative_rate": 0.5,
+          "false_positive_rate": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "median_detection_delay_seconds": 55.002353,
+          "per_scenario": [
+            {
+              "alerts": 1,
+              "category": "elevated_latency",
+              "delay_seconds": 55.002353,
+              "observations": 1
+            },
+            {
+              "alerts": 0,
+              "category": "resource_pressure",
+              "delay_seconds": null,
+              "observations": 1
+            }
+          ],
+          "precision": 1.0,
+          "recall": 0.5,
+          "tn": 7,
+          "tp": 1,
+          "unknown": 0
+        },
+        "statistics": {
+          "f1": 0.5,
+          "false_negative_rate": 0.5,
+          "false_positive_rate": 0.14285714285714285,
+          "fn": 1,
+          "fp": 1,
+          "median_detection_delay_seconds": 55.002353,
+          "per_scenario": [
+            {
+              "alerts": 1,
+              "category": "elevated_latency",
+              "delay_seconds": 55.002353,
+              "observations": 1
+            },
+            {
+              "alerts": 0,
+              "category": "resource_pressure",
+              "delay_seconds": null,
+              "observations": 1
+            }
+          ],
+          "precision": 0.5,
+          "recall": 0.5,
+          "tn": 6,
+          "tp": 1,
+          "unknown": 0
+        }
+      },
+      "model": {
+        "seed": 401,
+        "sklearn": "1.6.1",
+        "training_windows": 8
+      },
+      "p50_inference_ms": 0.0374,
+      "p95_inference_ms": 0.03882,
+      "persistence": 1,
+      "test_windows": 9,
+      "threshold": 0.5697416504245971,
+      "validation_windows": 3
+    },
+    "user": {
+      "methods": {
+        "combined": {
+          "f1": 0.6666666666666666,
+          "false_negative_rate": 0.0,
+          "false_positive_rate": 0.125,
+          "fn": 0,
+          "fp": 1,
+          "median_detection_delay_seconds": 54.996955,
+          "per_scenario": [
+            {
+              "alerts": 1,
+              "category": "database_failure",
+              "delay_seconds": 54.996955,
+              "observations": 1
+            }
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "tn": 7,
+          "tp": 1,
+          "unknown": 0
+        },
+        "isolation_forest": {
+          "f1": 0.0,
+          "false_negative_rate": 1.0,
+          "false_positive_rate": 0.25,
+          "fn": 1,
+          "fp": 2,
+          "median_detection_delay_seconds": null,
+          "per_scenario": [
+            {
+              "alerts": 0,
+              "category": "database_failure",
+              "delay_seconds": null,
+              "observations": 1
+            }
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "tn": 6,
+          "tp": 0,
+          "unknown": 0
+        },
+        "rules": {
+          "f1": 1.0,
+          "false_negative_rate": 0.0,
+          "false_positive_rate": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "median_detection_delay_seconds": 54.996955,
+          "per_scenario": [
+            {
+              "alerts": 1,
+              "category": "database_failure",
+              "delay_seconds": 54.996955,
+              "observations": 1
+            }
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 8,
+          "tp": 1,
+          "unknown": 0
+        },
+        "statistics": {
+          "f1": 0.5,
+          "false_negative_rate": 0.0,
+          "false_positive_rate": 0.25,
+          "fn": 0,
+          "fp": 2,
+          "median_detection_delay_seconds": 54.996955,
+          "per_scenario": [
+            {
+              "alerts": 1,
+              "category": "database_failure",
+              "delay_seconds": 54.996955,
+              "observations": 1
+            }
+          ],
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "tn": 6,
+          "tp": 1,
+          "unknown": 0
+        }
+      },
+      "model": {
+        "seed": 401,
+        "sklearn": "1.6.1",
+        "training_windows": 8
+      },
+      "p50_inference_ms": 0.0362,
+      "p95_inference_ms": 0.04842,
+      "persistence": 1,
+      "test_windows": 9,
+      "threshold": 0.6002783374659724,
+      "validation_windows": 3
+    }
+  }
+}

@@ -49,6 +49,9 @@ class Telemetry:
         )
         self.order_failures = instruments.create_counter("opspilot_order_failures")
         self.payment_failures = instruments.create_counter("opspilot_payment_failures")
+        self.timeouts = instruments.create_counter("opspilot_dependency_timeouts")
+        for counter in (self.order_failures, self.payment_failures, self.timeouts):
+            counter.add(0)
         self.active_requests = instruments.create_up_down_counter("opspilot_http_active_requests")
 
     @classmethod

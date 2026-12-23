@@ -30,7 +30,11 @@ def create_celery_app() -> Celery:
         "opspilot_workers",
         broker=settings.REDIS_URL,
         backend=settings.REDIS_URL,
-        include=["app.workers.tasks_demo", "app.workers.tasks_telemetry"],
+        include=[
+            "app.workers.tasks_demo",
+            "app.workers.tasks_telemetry",
+            "app.workers.tasks_anomaly",
+        ],
     )
 
     app.conf.update(
@@ -52,9 +56,17 @@ def create_celery_app() -> Celery:
         task_time_limit=120,
         # Queue topology (Phase 00 backend-architecture.md §2)
         task_default_queue="default",
+        beat_schedule={
+            "schedule-anomaly-detection": {
+                "task": "app.workers.tasks_anomaly.schedule_detection",
+                "schedule": 20.0,
+                "options": {"expires": 18},
+            },
+        },
         task_routes={
             "app.workers.tasks_demo.*": {"queue": "default"},
             "app.workers.tasks_telemetry.*": {"queue": "telemetry_ingest"},
+            "app.workers.tasks_anomaly.train_model": {"queue": "anomaly_training"},
             "app.workers.tasks_anomaly.*": {"queue": "anomaly_queue"},
             "app.workers.tasks_investigation.high_priority": {"queue": "investigation_high"},
             "app.workers.tasks_investigation.*": {"queue": "investigation_default"},

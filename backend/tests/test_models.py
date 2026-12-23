@@ -56,6 +56,9 @@ class TestModelMetadataAndSchema:
             "user_sessions",
             "telemetry_services",
             "telemetry_deployments",
+            "anomaly_events",
+            "anomaly_models",
+            "anomaly_monitors",
         }
 
     def test_organization_table_columns_and_indexes(self) -> None:

@@ -1,14 +1,14 @@
-# Phase 02 sample e-commerce target
+# Sample e-commerce target
 
-The sample application provides four FastAPI services backed by four isolated PostgreSQL 16 databases. It uses synthetic customer profiles, a seeded catalogue, integer USD cents and simulated payment decisions. The standalone target emits JSON request logs and propagates W3C trace context. The [Phase 03 guide](phase-03-observability.md) explains how to enable OTLP export and query the resulting telemetry.
+The sample application provides four FastAPI services backed by four isolated PostgreSQL 16 databases. It uses synthetic customer profiles, a seeded catalogue, integer USD cents and simulated payment decisions. The standalone target emits JSON request logs and propagates W3C trace context. The [Phase 03 guide](observability.md) explains how to enable OTLP export and query the resulting telemetry.
 
 ## Start the stack
 
 Copy `.env.example` to `.env` and set `TARGET_DB_PASSWORD` and `TARGET_INTERNAL_TOKEN` to separate random values. Leave `TARGET_FAULTS_ENABLED=false` for normal use. Set a separate random `TARGET_FAULT_TOKEN` and opt in with `TARGET_FAULTS_ENABLED=true` for fault scenarios in a disposable development stack.
 
 ```powershell
-docker compose -f docker-compose.phase02.yml up --build -d --wait
-docker compose -f docker-compose.phase02.yml ps
+docker compose -f docker-compose.target.yml up --build -d --wait
+docker compose -f docker-compose.target.yml ps
 ```
 
 | Service | Local OpenAPI UI | Operations |
@@ -134,7 +134,7 @@ Run live tests against a disposable Compose project. Export the same variables f
 ```dotenv
 TARGET_TEST_LIVE=1
 TARGET_TEST_COMPOSE_PROJECT=opspilot-phase02-check
-TARGET_TEST_ENV_FILE=tmp/phase02.env
+TARGET_TEST_ENV_FILE=tmp/target-verification.env
 TARGET_FAULTS_ENABLED=true
 TARGET_ORDER_TIMEOUT_SECONDS=12
 TARGET_HTTP_READ_TIMEOUT=0.3
@@ -143,7 +143,7 @@ TARGET_HTTP_READ_TIMEOUT=0.3
 Create the test env file with these stack settings and the database password, internal token and fault token. Include the tokens and any port overrides in the pytest process environment as well.
 
 ```powershell
-docker compose --env-file tmp/phase02.env -f docker-compose.phase02.yml -p opspilot-phase02-check up --build -d --wait
+docker compose --env-file tmp/target-verification.env -f docker-compose.target.yml -p opspilot-phase02-check up --build -d --wait
 python -m pytest target_app/tests/test_integration.py
 ```
 

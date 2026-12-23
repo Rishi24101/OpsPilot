@@ -1,0 +1,1370 @@
+{
+  "order": [
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:44:00Z",
+      "values": {
+        "cpu": 0.13583333333333333,
+        "database_utilization": 0.11458333333333333,
+        "error_rate": 0.0,
+        "mean_latency": 0.01158636037275902,
+        "memory_mib": 74.75423177083333,
+        "order_failure_rate": 0.09090413250186355,
+        "p95_latency": 0.05437500000000017,
+        "p99_latency": 0.11050000000000183,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.072450593603986,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:45:00Z",
+      "values": {
+        "cpu": 0.13091666666666665,
+        "database_utilization": 0.041666666666666664,
+        "error_rate": 0.0,
+        "mean_latency": 0.011622008470778513,
+        "memory_mib": 74.85579427083333,
+        "order_failure_rate": 0.09090413250186355,
+        "p95_latency": 0.0443939393939394,
+        "p99_latency": 0.09920000000000016,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.599694562114794,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:46:00Z",
+      "values": {
+        "cpu": 0.14858333333333332,
+        "database_utilization": 0.08333333333333333,
+        "error_rate": 0.0,
+        "mean_latency": 0.018586470012154684,
+        "memory_mib": 75.06380208333333,
+        "order_failure_rate": 0.23636363636363636,
+        "p95_latency": 0.053437500000000214,
+        "p99_latency": 0.22235714285714364,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.981818181818182,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:47:00Z",
+      "values": {
+        "cpu": 0.13733333333333334,
+        "database_utilization": 0.052083333333333336,
+        "error_rate": 0.0,
+        "mean_latency": 0.014575683259137646,
+        "memory_mib": 75.12272135416667,
+        "order_failure_rate": 0.2909090909090909,
+        "p95_latency": 0.048533653846153865,
+        "p99_latency": 0.09994444444444456,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.472727272727273,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:48:00Z",
+      "values": {
+        "cpu": 0.13441666666666666,
+        "database_utilization": 0.041666666666666664,
+        "error_rate": 0.0,
+        "mean_latency": 0.010927339843745028,
+        "memory_mib": 75.20182291666667,
+        "order_failure_rate": 0.2545454545454545,
+        "p95_latency": 0.04471428571428571,
+        "p99_latency": 0.07942857142857146,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.236363636363636,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:49:00Z",
+      "values": {
+        "cpu": 0.14033333333333334,
+        "database_utilization": 0.052083333333333336,
+        "error_rate": 0.0,
+        "mean_latency": 0.01548948707973763,
+        "memory_mib": 75.32161458333333,
+        "order_failure_rate": 0.2545593396003418,
+        "p95_latency": 0.04997499999999997,
+        "p99_latency": 0.1494999999999999,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.473025801407349,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:50:00Z",
+      "values": {
+        "cpu": 0.13191666666666668,
+        "database_utilization": 0.052083333333333336,
+        "error_rate": 0.0,
+        "mean_latency": 0.012432685224021576,
+        "memory_mib": 75.30208333333333,
+        "order_failure_rate": 0.14545454545454545,
+        "p95_latency": 0.04633333333333333,
+        "p99_latency": 0.1459999999999986,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.6,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:51:00Z",
+      "values": {
+        "cpu": 0.12375000000000001,
+        "database_utilization": 0.041666666666666664,
+        "error_rate": 0.0,
+        "mean_latency": 0.005933416736476639,
+        "memory_mib": 75.23567708333333,
+        "order_failure_rate": 0.14545454545454545,
+        "p95_latency": 0.020166666666666624,
+        "p99_latency": 0.04657142857142843,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.381818181818181,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:52:00Z",
+      "values": {
+        "cpu": 0.1185,
+        "database_utilization": 0.020833333333333332,
+        "error_rate": 0.0,
+        "mean_latency": 0.006096454069078193,
+        "memory_mib": 75.26236979166667,
+        "order_failure_rate": 0.12727272727272726,
+        "p95_latency": 0.02127027027027028,
+        "p99_latency": 0.049666666666666894,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.527272727272727,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:53:00Z",
+      "values": {
+        "cpu": 0.14941666666666667,
+        "database_utilization": 0.20833333333333334,
+        "error_rate": 0.06027128899410038,
+        "mean_latency": 0.1470332668864914,
+        "memory_mib": 75.4833984375,
+        "order_failure_rate": 0.16362743850335437,
+        "p95_latency": 0.9823306818124548,
+        "p99_latency": 4.160477963756355,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.765372743918488,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:54:00Z",
+      "values": {
+        "cpu": 0.12066666666666666,
+        "database_utilization": 0.03125,
+        "error_rate": 0.0,
+        "mean_latency": 0.011505278875003227,
+        "memory_mib": 75.68717447916667,
+        "order_failure_rate": 0.14544661200298167,
+        "p95_latency": 0.024686046511627906,
+        "p99_latency": 0.19119999999999876,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.381524644110321,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:55:00Z",
+      "values": {
+        "cpu": 0.12233333333333334,
+        "database_utilization": 0.03125,
+        "error_rate": 0.0,
+        "mean_latency": 0.0075744514106017595,
+        "memory_mib": 75.69075520833333,
+        "order_failure_rate": 0.23637223171751698,
+        "p95_latency": 0.023556603773584907,
+        "p99_latency": 0.07475000000000051,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.491108767591548,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:56:00Z",
+      "values": {
+        "cpu": 0.2540833333333333,
+        "database_utilization": 0.34375,
+        "error_rate": 0.0,
+        "mean_latency": 0.02731124631387312,
+        "memory_mib": 75.8193359375,
+        "order_failure_rate": 0.39999999999999997,
+        "p95_latency": 0.19291666666666663,
+        "p99_latency": 0.39291666666666686,
+        "payment_failure_rate": 0.0,
+        "request_rate": 14.018181818181818,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:57:00Z",
+      "values": {
+        "cpu": 0.12966666666666668,
+        "database_utilization": 0.3020833333333333,
+        "error_rate": 0.0,
+        "mean_latency": 0.006776435162796241,
+        "memory_mib": 75.77506510416667,
+        "order_failure_rate": 0.21817785131179435,
+        "p95_latency": 0.022358695652173896,
+        "p99_latency": 0.07990000000000005,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.472627770404174,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:58:00Z",
+      "values": {
+        "cpu": 0.059500000000000004,
+        "database_utilization": 0.0,
+        "error_rate": 0.8056009548062578,
+        "mean_latency": 0.0013790726210570457,
+        "memory_mib": 75.7265625,
+        "order_failure_rate": 0.03636363636363636,
+        "p95_latency": 0.023368602499999926,
+        "p99_latency": 0.9629387954545436,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.331114848484848,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:59:00Z",
+      "values": {
+        "cpu": 0.13175,
+        "database_utilization": 0.11458333333333333,
+        "error_rate": 0.0,
+        "mean_latency": 0.007843786582142393,
+        "memory_mib": 75.8388671875,
+        "order_failure_rate": 0.10909685982871793,
+        "p95_latency": 0.023636363636363608,
+        "p99_latency": 0.09499999999999995,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.0911867920068365,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:00:00Z",
+      "values": {
+        "cpu": 0.15708333333333332,
+        "database_utilization": 0.11458333333333333,
+        "error_rate": 0.0,
+        "mean_latency": 0.010749340999994108,
+        "memory_mib": 76.03059895833333,
+        "order_failure_rate": 4.2179517480864686,
+        "p95_latency": 0.046250000000000076,
+        "p99_latency": 0.21325000000000122,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.4178862971110675,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:01:00Z",
+      "values": {
+        "cpu": 0.12508333333333335,
+        "database_utilization": 0.03125,
+        "error_rate": 0.0,
+        "mean_latency": 0.008287598125409907,
+        "memory_mib": 75.96875,
+        "order_failure_rate": 0.18181818181818182,
+        "p95_latency": 0.023969999999999998,
+        "p99_latency": 0.06616666666666653,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.509090909090909,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:02:00Z",
+      "values": {
+        "cpu": 0.119,
+        "database_utilization": 0.041666666666666664,
+        "error_rate": 0.0,
+        "mean_latency": 0.011479582948548842,
+        "memory_mib": 75.94759114583333,
+        "order_failure_rate": 0.16362743850335437,
+        "p95_latency": 0.03104166666666653,
+        "p99_latency": 0.17225000000000013,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.654237041615913,
+        "timeout_rate": 8.9009912738569
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:03:00Z",
+      "values": {
+        "cpu": 0.10375000000000001,
+        "database_utilization": 0.08333333333333333,
+        "error_rate": 0.0,
+        "mean_latency": 0.003342408290654949,
+        "memory_mib": 75.90755208333333,
+        "order_failure_rate": 0.509090909090909,
+        "p95_latency": 0.008869923194444443,
+        "p99_latency": 0.07619923194444413,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.2801117171717165,
+        "timeout_rate": 0.0
+      }
+    }
+  ],
+  "payment": [
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:44:00Z",
+      "values": {
+        "cpu": 0.0285,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.008318012107150167,
+        "memory_mib": 73.19563802083333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.024249999999999966,
+        "p99_latency": 0.12399999999999897,
+        "payment_failure_rate": 0.09090413250186355,
+        "request_rate": 3.054378852062615,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:45:00Z",
+      "values": {
+        "cpu": 0.026833333333333334,
+        "database_utilization": 0.010416666666666666,
+        "error_rate": 0.0,
+        "mean_latency": 0.006158904310154259,
+        "memory_mib": 73.37044270833333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.009967592592592594,
+        "p99_latency": 0.05325000000000013,
+        "payment_failure_rate": 0.09090413250186355,
+        "request_rate": 3.3998145555696966,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:46:00Z",
+      "values": {
+        "cpu": 0.0305,
+        "database_utilization": 0.010416666666666666,
+        "error_rate": 0.0,
+        "mean_latency": 0.006882219699039003,
+        "memory_mib": 73.6015625,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.016937499999999963,
+        "p99_latency": 0.07425000000000004,
+        "payment_failure_rate": 0.23636363636363636,
+        "request_rate": 3.745454545454545,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:47:00Z",
+      "values": {
+        "cpu": 0.028999999999999998,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.006508964867731101,
+        "memory_mib": 73.8349609375,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.021324999999999976,
+        "p99_latency": 0.04324999999999998,
+        "payment_failure_rate": 0.2909090909090909,
+        "request_rate": 3.436363636363636,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:48:00Z",
+      "values": {
+        "cpu": 0.028666666666666663,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.007755762737428106,
+        "memory_mib": 73.8603515625,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.032321428571428536,
+        "p99_latency": 0.07762500000000008,
+        "payment_failure_rate": 0.2545454545454545,
+        "request_rate": 3.2545454545454544,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:49:00Z",
+      "values": {
+        "cpu": 0.028833333333333336,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.007718500058207989,
+        "memory_mib": 73.92024739583333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.027749999999999928,
+        "p99_latency": 0.08887500000000004,
+        "payment_failure_rate": 0.2545593396003418,
+        "request_rate": 3.436551084604615,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:50:00Z",
+      "values": {
+        "cpu": 0.02816666666666667,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.005850540196905181,
+        "memory_mib": 73.95052083333333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.011049999999999926,
+        "p99_latency": 0.04418749999999998,
+        "payment_failure_rate": 0.14545454545454545,
+        "request_rate": 3.509090909090909,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:51:00Z",
+      "values": {
+        "cpu": 0.0275,
+        "database_utilization": 0.010416666666666666,
+        "error_rate": 0.0,
+        "mean_latency": 0.005464633223342796,
+        "memory_mib": 73.97233072916667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.009858333333333332,
+        "p99_latency": 0.050749999999999816,
+        "payment_failure_rate": 0.14545454545454545,
+        "request_rate": 3.5818181818181816,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:52:00Z",
+      "values": {
+        "cpu": 0.026333333333333334,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.006126142210516598,
+        "memory_mib": 73.98763020833333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.01750000000000003,
+        "p99_latency": 0.07624999999999993,
+        "payment_failure_rate": 0.12727272727272726,
+        "request_rate": 3.4545454545454546,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:53:00Z",
+      "values": {
+        "cpu": 0.031166666666666665,
+        "database_utilization": 0.010416666666666666,
+        "error_rate": 0.0,
+        "mean_latency": 0.018146732596769945,
+        "memory_mib": 74.06315104166667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.07937499999999999,
+        "p99_latency": 0.38374999999999904,
+        "payment_failure_rate": 0.1818082650037271,
+        "request_rate": 3.381633729069324,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:54:00Z",
+      "values": {
+        "cpu": 0.026166666666666668,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.0058215489047691495,
+        "memory_mib": 74.05891927083333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.014250000000000002,
+        "p99_latency": 0.05274999999999992,
+        "payment_failure_rate": 0.16362743850335437,
+        "request_rate": 3.436176208570442,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:55:00Z",
+      "values": {
+        "cpu": 0.026833333333333334,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.006758663380941273,
+        "memory_mib": 74.029296875,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.023874999999999945,
+        "p99_latency": 0.07637499999999983,
+        "payment_failure_rate": 0.2545547110804029,
+        "request_rate": 3.436488599585439,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:56:00Z",
+      "values": {
+        "cpu": 0.04816666666666666,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.008305915551804845,
+        "memory_mib": 74.11393229166667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.019776785714285698,
+        "p99_latency": 0.08850000000000019,
+        "payment_failure_rate": 0.3818181818181818,
+        "request_rate": 7.545454545454545,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:57:00Z",
+      "values": {
+        "cpu": 0.0275,
+        "database_utilization": 0.020833333333333332,
+        "error_rate": 0.0,
+        "mean_latency": 0.007395886750000887,
+        "memory_mib": 74.11881510416667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.023249999999999982,
+        "p99_latency": 0.07650000000000003,
+        "payment_failure_rate": 0.21817785131179435,
+        "request_rate": 3.4181196705514445,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:58:00Z",
+      "values": {
+        "cpu": 0.009833333333333335,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.009240423684218513,
+        "memory_mib": 74.0419921875,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.04250000000000001,
+        "p99_latency": 0.08100000000000013,
+        "payment_failure_rate": 0.03636363636363636,
+        "request_rate": 0.6909090909090909,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:59:00Z",
+      "values": {
+        "cpu": 0.013333333333333334,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.007468110820901298,
+        "memory_mib": 74.0986328125,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.022750000000000013,
+        "p99_latency": 0.04162500000000009,
+        "payment_failure_rate": 0.10909685982871793,
+        "request_rate": 1.2182482680873503,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:00:00Z",
+      "values": {
+        "cpu": 0.035166666666666666,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.007416261636732385,
+        "memory_mib": 74.228515625,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.02462499999999992,
+        "p99_latency": 0.07958333333333341,
+        "payment_failure_rate": 3.7816119120775236,
+        "request_rate": 4.454302492591314,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:01:00Z",
+      "values": {
+        "cpu": 0.026333333333333334,
+        "database_utilization": 0.020833333333333332,
+        "error_rate": 0.0,
+        "mean_latency": 0.007422361658982323,
+        "memory_mib": 74.25944010416667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.026750000000000114,
+        "p99_latency": 0.07837499999999989,
+        "payment_failure_rate": 0.19999999999999998,
+        "request_rate": 3.1454545454545455,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:02:00Z",
+      "values": {
+        "cpu": 0.013166666666666667,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.008808986586700485,
+        "memory_mib": 74.2919921875,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.0390625,
+        "p99_latency": 0.08124999999999985,
+        "payment_failure_rate": 0.07272330600149084,
+        "request_rate": 1.3635619875279532,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:03:00Z",
+      "values": {
+        "cpu": 0.018333333333333333,
+        "database_utilization": 0.020833333333333332,
+        "error_rate": 0.0,
+        "mean_latency": 0.005864409673069286,
+        "memory_mib": 74.32747395833333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.014499999999999999,
+        "p99_latency": 0.024900000000000005,
+        "payment_failure_rate": 0.05454545454545454,
+        "request_rate": 1.8909090909090909,
+        "timeout_rate": 0.0
+      }
+    }
+  ],
+  "product": [
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:44:00Z",
+      "values": {
+        "cpu": 0.09966666666666667,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.007153771301785781,
+        "memory_mib": 75.35970052083333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.02442578124999998,
+        "p99_latency": 0.08570454545454521,
+        "payment_failure_rate": 0.0,
+        "request_rate": 13.253822518771704,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:45:00Z",
+      "values": {
+        "cpu": 0.09150000000000001,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.007421778564918371,
+        "memory_mib": 75.83658854166667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.022809523809523793,
+        "p99_latency": 0.08621052631578946,
+        "payment_failure_rate": 0.0,
+        "request_rate": 13.16291838626984,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:46:00Z",
+      "values": {
+        "cpu": 0.09475,
+        "database_utilization": 0.010416666666666666,
+        "error_rate": 0.0,
+        "mean_latency": 0.007432438287048885,
+        "memory_mib": 75.9501953125,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.023489864864864853,
+        "p99_latency": 0.07971874999999995,
+        "payment_failure_rate": 0.0,
+        "request_rate": 13.618181818181817,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:47:00Z",
+      "values": {
+        "cpu": 0.09533333333333333,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.00658542533109821,
+        "memory_mib": 75.9970703125,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.023289062499999978,
+        "p99_latency": 0.07335714285714282,
+        "payment_failure_rate": 0.0,
+        "request_rate": 13.563636363636363,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:48:00Z",
+      "values": {
+        "cpu": 0.09725,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.0077998257476099815,
+        "memory_mib": 76.16048177083333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.025486111111111077,
+        "p99_latency": 0.08889999999999997,
+        "payment_failure_rate": 0.0,
+        "request_rate": 13.327272727272726,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:49:00Z",
+      "values": {
+        "cpu": 0.09549999999999999,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.006726867946944408,
+        "memory_mib": 76.1552734375,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.022081818181818154,
+        "p99_latency": 0.0802142857142857,
+        "payment_failure_rate": 0.0,
+        "request_rate": 13.709838718475552,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:50:00Z",
+      "values": {
+        "cpu": 0.09158333333333334,
+        "database_utilization": 0.010416666666666666,
+        "error_rate": 0.0,
+        "mean_latency": 0.007386063696642563,
+        "memory_mib": 76.19140625,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.022762096774193552,
+        "p99_latency": 0.11178571428571615,
+        "payment_failure_rate": 0.0,
+        "request_rate": 13.545454545454545,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:51:00Z",
+      "values": {
+        "cpu": 0.0835,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.005843277090907017,
+        "memory_mib": 76.23079427083333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.01997674418604651,
+        "p99_latency": 0.07760000000000022,
+        "payment_failure_rate": 0.0,
+        "request_rate": 13.6,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:52:00Z",
+      "values": {
+        "cpu": 0.08383333333333333,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.0062016271240086665,
+        "memory_mib": 76.16471354166667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.02203,
+        "p99_latency": 0.0771000000000002,
+        "payment_failure_rate": 0.0,
+        "request_rate": 13.781818181818181,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:53:00Z",
+      "values": {
+        "cpu": 0.09708333333333334,
+        "database_utilization": 0.020833333333333332,
+        "error_rate": 0.0,
+        "mean_latency": 0.013014810221322205,
+        "memory_mib": 76.19368489583333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.03606481481481481,
+        "p99_latency": 0.16475000000000073,
+        "payment_failure_rate": 0.0,
+        "request_rate": 13.471992436776178,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:54:00Z",
+      "values": {
+        "cpu": 0.08275,
+        "database_utilization": 0.010416666666666666,
+        "error_rate": 0.0,
+        "mean_latency": 0.006106347584345492,
+        "memory_mib": 76.25651041666667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.022934931506849318,
+        "p99_latency": 0.06438888888888913,
+        "payment_failure_rate": 0.0,
+        "request_rate": 13.471992436776178,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:55:00Z",
+      "values": {
+        "cpu": 0.08366666666666667,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.005517739578379012,
+        "memory_mib": 76.3154296875,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.019599999999999992,
+        "p99_latency": 0.06300000000000022,
+        "payment_failure_rate": 0.0,
+        "request_rate": 13.455034728535582,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:56:00Z",
+      "values": {
+        "cpu": 0.1725,
+        "database_utilization": 0.010416666666666666,
+        "error_rate": 0.0,
+        "mean_latency": 0.01034395391762362,
+        "memory_mib": 76.54166666666667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.03322580645161285,
+        "p99_latency": 0.19016666666666654,
+        "payment_failure_rate": 0.0,
+        "request_rate": 31.563636363636363,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:57:00Z",
+      "values": {
+        "cpu": 0.09391666666666666,
+        "database_utilization": 0.010416666666666666,
+        "error_rate": 0.0,
+        "mean_latency": 0.3232061103674791,
+        "memory_mib": 76.5947265625,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.48446771378708553,
+        "p99_latency": 0.49724258289703316,
+        "payment_failure_rate": 0.0,
+        "request_rate": 13.308848930019455,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:58:00Z",
+      "values": {
+        "cpu": 0.057333333333333326,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.0034219043995462263,
+        "memory_mib": 76.64876302083333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.01009374999999996,
+        "p99_latency": 0.038499999999999965,
+        "payment_failure_rate": 0.0,
+        "request_rate": 7.963636363636363,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:59:00Z",
+      "values": {
+        "cpu": 0.061,
+        "database_utilization": 0.010416666666666666,
+        "error_rate": 0.0,
+        "mean_latency": 0.005330709615080534,
+        "memory_mib": 76.65625,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.02277142857142856,
+        "p99_latency": 0.06849999999999995,
+        "payment_failure_rate": 0.0,
+        "request_rate": 9.164136225612307,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:00:00Z",
+      "values": {
+        "cpu": 0.09783333333333333,
+        "database_utilization": 0.03125,
+        "error_rate": 0.0,
+        "mean_latency": 0.00740120565106215,
+        "memory_mib": 76.70279947916667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.022950704225352114,
+        "p99_latency": 0.09206250000000007,
+        "payment_failure_rate": 0.0,
+        "request_rate": 15.526425831318294,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:01:00Z",
+      "values": {
+        "cpu": 0.13258333333333333,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.012507627001392683,
+        "memory_mib": 76.7314453125,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.03866847826086951,
+        "p99_latency": 0.0891499999999997,
+        "payment_failure_rate": 0.0,
+        "request_rate": 13.036363636363635,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:02:00Z",
+      "values": {
+        "cpu": 0.06183333333333333,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.006761700989882265,
+        "memory_mib": 76.64778645833333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.02824999999999987,
+        "p99_latency": 0.09608333333333334,
+        "payment_failure_rate": 0.0,
+        "request_rate": 8.981328291184118,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:03:00Z",
+      "values": {
+        "cpu": 0.07358333333333333,
+        "database_utilization": 0.010416666666666666,
+        "error_rate": 0.0,
+        "mean_latency": 0.005015676015539302,
+        "memory_mib": 76.61295572916667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.018643749999999987,
+        "p99_latency": 0.0657857142857149,
+        "payment_failure_rate": 0.0,
+        "request_rate": 10.527272727272727,
+        "timeout_rate": 0.0
+      }
+    }
+  ],
+  "user": [
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:44:00Z",
+      "values": {
+        "cpu": 0.042166666666666665,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.00613876292857185,
+        "memory_mib": 73.765625,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.018884615384615337,
+        "p99_latency": 0.07233333333333267,
+        "payment_failure_rate": 0.0,
+        "request_rate": 4.83609984909914,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:45:00Z",
+      "values": {
+        "cpu": 0.041166666666666664,
+        "database_utilization": 0.041666666666666664,
+        "error_rate": 0.0,
+        "mean_latency": 0.008154727833895729,
+        "memory_mib": 74.05240885416667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.03656249999999995,
+        "p99_latency": 0.0674999999999998,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.363343817609949,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:46:00Z",
+      "values": {
+        "cpu": 0.044583333333333336,
+        "database_utilization": 0.010416666666666666,
+        "error_rate": 0.0,
+        "mean_latency": 0.007773804071199048,
+        "memory_mib": 74.30891927083333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.03706730769230764,
+        "p99_latency": 0.04895192307692308,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.618181818181817,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:47:00Z",
+      "values": {
+        "cpu": 0.042333333333333334,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.008399741572914997,
+        "memory_mib": 74.36490885416667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.0386,
+        "p99_latency": 0.05300000000000046,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.236363636363636,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:48:00Z",
+      "values": {
+        "cpu": 0.041833333333333333,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.008492590055744232,
+        "memory_mib": 74.42024739583333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.0408467741935484,
+        "p99_latency": 0.052166666666666646,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.218181818181818,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:49:00Z",
+      "values": {
+        "cpu": 0.0425,
+        "database_utilization": 0.010416666666666666,
+        "error_rate": 0.0,
+        "mean_latency": 0.007824313578949091,
+        "memory_mib": 74.42610677083333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.03994565217391307,
+        "p99_latency": 0.07150000000000009,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.182100841864102,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:50:00Z",
+      "values": {
+        "cpu": 0.0405,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.007031957771044226,
+        "memory_mib": 74.47102864583333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.03827380952380947,
+        "p99_latency": 0.07029999999999983,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.3999999999999995,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:51:00Z",
+      "values": {
+        "cpu": 0.038,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.004204512952378898,
+        "memory_mib": 74.4814453125,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.009472222222222219,
+        "p99_latency": 0.04812499999999986,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.727272727272727,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:52:00Z",
+      "values": {
+        "cpu": 0.03766666666666667,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.00504034255986176,
+        "memory_mib": 74.5595703125,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.01914285714285711,
+        "p99_latency": 0.0644999999999996,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.163636363636363,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:53:00Z",
+      "values": {
+        "cpu": 0.03783333333333334,
+        "database_utilization": 0.041666666666666664,
+        "error_rate": 0.003958410379342153,
+        "mean_latency": 0.025902032534777852,
+        "memory_mib": 74.53743489583333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.02801049748031408,
+        "p99_latency": 0.7023736323911061,
+        "payment_failure_rate": 0.0,
+        "request_rate": 4.800559955954326,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:54:00Z",
+      "values": {
+        "cpu": 0.037333333333333336,
+        "database_utilization": 0.010416666666666666,
+        "error_rate": 0.0,
+        "mean_latency": 0.005698233778872932,
+        "memory_mib": 74.65885416666667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.0214264705882353,
+        "p99_latency": 0.024991176470588246,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.508790429612931,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:55:00Z",
+      "values": {
+        "cpu": 0.034,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.004773320423206663,
+        "memory_mib": 74.63736979166667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.019539062499999982,
+        "p99_latency": 0.02558333333333298,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.327466453325575,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:56:00Z",
+      "values": {
+        "cpu": 0.06875,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.007088153958331338,
+        "memory_mib": 74.76302083333333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.02233802816901407,
+        "p99_latency": 0.04879999999999983,
+        "payment_failure_rate": 0.0,
+        "request_rate": 12.218181818181817,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:57:00Z",
+      "values": {
+        "cpu": 0.03816666666666667,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.00644075592858693,
+        "memory_mib": 74.81087239583333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.021400000000000002,
+        "p99_latency": 0.04460000000000014,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.599898183669388,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:58:00Z",
+      "values": {
+        "cpu": 0.025166666666666667,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.005278490480003105,
+        "memory_mib": 74.87727864583333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.009744897959183672,
+        "p99_latency": 0.04374999999999993,
+        "payment_failure_rate": 0.0,
+        "request_rate": 2.727272727272727,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T10:59:00Z",
+      "values": {
+        "cpu": 0.06033333333333333,
+        "database_utilization": 0.0,
+        "error_rate": 0.8626150827008926,
+        "mean_latency": 0.04943422577246217,
+        "memory_mib": 74.82389322916667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.09844231448677496,
+        "p99_latency": 0.24320141560779676,
+        "payment_failure_rate": 0.0,
+        "request_rate": 11.911445081471111,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:00:00Z",
+      "values": {
+        "cpu": 0.043333333333333335,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.004973404366192483,
+        "memory_mib": 75.10904947916667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.016187500000000007,
+        "p99_latency": 0.04031250000000007,
+        "payment_failure_rate": 0.0,
+        "request_rate": 6.454193407632312,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:01:00Z",
+      "values": {
+        "cpu": 0.0365,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.005839565598574978,
+        "memory_mib": 75.17024739583333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.02066935483870967,
+        "p99_latency": 0.04341666666666648,
+        "payment_failure_rate": 0.0,
+        "request_rate": 5.072727272727272,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:02:00Z",
+      "values": {
+        "cpu": 0.027333333333333334,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.008416835963151625,
+        "memory_mib": 75.15397135416667,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.02397058823529411,
+        "p99_latency": 0.05249999999999982,
+        "payment_failure_rate": 0.0,
+        "request_rate": 3.4543570350708146,
+        "timeout_rate": 0.0
+      }
+    },
+    {
+      "coverage": 1.0,
+      "end": "2026-12-23T11:03:00Z",
+      "values": {
+        "cpu": 0.029666666666666664,
+        "database_utilization": 0.0,
+        "error_rate": 0.0,
+        "mean_latency": 0.005351497780100744,
+        "memory_mib": 75.21223958333333,
+        "order_failure_rate": 0.0,
+        "p95_latency": 0.012718750000000001,
+        "p99_latency": 0.03862500000000002,
+        "payment_failure_rate": 0.0,
+        "request_rate": 3.4727272727272727,
+        "timeout_rate": 0.0
+      }
+    }
+  ]
+}

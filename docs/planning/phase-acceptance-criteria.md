@@ -69,13 +69,12 @@ For any phase deliverable to be certified as complete, it must satisfy the follo
 ---
 
 ### Phase 04 – ML Anomaly Detection Engine
-- [ ] Telemetry ingestion endpoint processes incoming metric batches and strips all PII (credit cards, emails, IP addresses) via regex and NER.
-- [ ] Rolling feature extraction worker computes mean, variance, and Z-scores over 1-minute and 5-minute sliding windows.
-- [ ] Isolation Forest model infers anomaly rank scores on multivariate feature vectors within $< 50\text{ms}$ per evaluation.
-- [ ] Anomaly Scoring Policy enforced: Isolation Forest scores are normalized as rank indicators and must be corroborated by statistical or rule thresholds before alerting.
-- [ ] Injected database connection leak triggers an anomaly alert within 60 seconds of onset.
-- [ ] False positive rate verified at $< 1\%$ across a 2-hour clean baseline traffic run.
-- [ ] Test Requirements: Benchmark suite validating precision, recall, and F1-score against synthetic telemetry anomaly datasets.
+- [x] Extract numerical features from real Prometheus telemetry on 1-, 5-, and 15-minute boundaries and retain missing observations as unknown.
+- [x] Evaluate static limits and statistics from prior windows, and produce explainable events with persistence, deduplication, and recovery.
+- [x] Train and version Isolation Forest models on chronological data and corroborate model outliers with statistical evidence before opening an event on that basis.
+- [x] Verify database migrations, tenant isolation, and scheduled event generation against the local stack.
+- [x] Publish a reproducible benchmark with labelled scenarios, precision, recall, F1, confusion counts, delay, and inference latency. See the [anomaly detection guide](../anomaly-detection.md#reproduce-the-lab-benchmark).
+- [ ] Verify a false-positive rate below 1% across a two-hour clean baseline before using the detector for production alerting.
 
 ---
 

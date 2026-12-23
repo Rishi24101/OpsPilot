@@ -124,7 +124,7 @@ def compose(*args: str) -> str:
         "--env-file",
         os.environ["TARGET_TEST_ENV_FILE"],
         "-f",
-        "docker-compose.phase02.yml",
+        "docker-compose.target.yml",
         "-p",
         project,
         *args,

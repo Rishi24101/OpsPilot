@@ -1,4 +1,4 @@
-# Phase 03 observability and telemetry
+# Observability and telemetry
 
 Phase 03 connects the four sample e-commerce services to the OpsPilot telemetry query API. The target emits logs, metrics, and traces through OpenTelemetry. PostgreSQL stores service identity and deployment metadata. Redis and Celery queue bounded imports of actual service startup events. Prometheus, Loki, and Tempo retain the raw signals.
 
@@ -10,9 +10,9 @@ Phase 03 connects the four sample e-commerce services to the OpsPilot telemetry 
 4. Start observability and connect the core and target.
 
 ```powershell
-docker compose -f docker-compose.phase03.yml up --build -d --wait
-docker compose -f docker-compose.yml -f docker-compose.phase03.core.yml up --build -d --wait
-docker compose -f docker-compose.phase02.yml -f docker-compose.phase03.target.yml up --build -d --wait
+docker compose -f docker-compose.observability.yml up --build -d --wait
+docker compose -f docker-compose.yml -f docker-compose.core-telemetry.yml up --build -d --wait
+docker compose -f docker-compose.target.yml -f docker-compose.target-telemetry.yml up --build -d --wait
 ```
 
 The base core and target files also run independently. The Phase 03 overlays join the relevant services to the named observability networks after the observability project creates them. Use a unique `OBS_NETWORK_PREFIX` for a second lab on the same Docker engine. Grafana binds to `127.0.0.1:3000`, with the initial user `admin`. Set `OBS_GRAFANA_PORT` for another local port. The databases and raw telemetry stores have no published host ports.
@@ -108,7 +108,7 @@ Use `rate(opspilot_http_requests_total[1m])` for throughput. The error ratio use
 
 ## Grafana and OpsPilot queries
 
-Grafana provisions Prometheus, Loki, and Tempo and installs **OpsPilot Target Golden Signals** and **OpsPilot Target Dependencies and Saturation**. Select one or more services in the dashboard. Generate normal traffic with the [Phase 02 traffic generator](phase-02-target-app.md#generate-traffic). In Loki Explore, open a log entry's **Trace ID** link to navigate to Tempo.
+Grafana provisions Prometheus, Loki, and Tempo and installs **OpsPilot Target Golden Signals** and **OpsPilot Target Dependencies and Saturation**. Select one or more services in the dashboard. Generate normal traffic with the [Phase 02 traffic generator](target-app.md#generate-traffic). In Loki Explore, open a log entry's **Trace ID** link to navigate to Tempo.
 
 Use the OpenAPI UI at `http://localhost:8000/api/v1/docs` or send a bearer access token in the request header. A user with service management permission can enroll `user`, `product`, `order`, and `payment` through `PUT /api/v1/telemetry/services/by-name/{name}`. Queries resolve the returned service UUID inside the caller's organization. A service outside the configured organization returns HTTP 404.
 
@@ -133,7 +133,7 @@ Install `backend/requirements-dev.txt` and `target_app/requirements.txt` into th
 
 | Symptom | Check |
 | --- | --- |
-| Collector rejects OTLP | Verify the service-specific port and token. Inspect `docker compose -f docker-compose.phase03.yml logs collector`. |
+| Collector rejects OTLP | Verify the service-specific port and token. Inspect `docker compose -f docker-compose.observability.yml logs collector`. |
 | Log entries arrive without a matching trace | Use the response trace ID and check Tempo after batching. Confirm the target uses the Phase 03 overlay. |
 | Grafana panels are empty | Generate traffic and allow two scrapes. Inspect datasource health and check that the chosen time range includes the requests. |
 | OpsPilot returns HTTP 404 for a service | Check the organization UUID configured in the core and Collector. Enroll the service and use the returned UUID with a token for the same organization. |

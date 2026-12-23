@@ -85,7 +85,7 @@ OpsPilot is engineered through eleven structured, milestone-driven phases. Each 
   2. Maintain independently versioned PostgreSQL databases and coordinate checkout with durable order state and idempotent operations.
   3. Generate seed-driven browsing, registration, checkout and status traffic at configurable rates and bursts.
   4. Inject expiring failures with strict limits for latency, CPU and memory consumption and simulated database and dependency timeouts.
-- **Deliverables:** Runnable target stack and [Phase 02 guide](../phase-02-target-app.md).
+- **Deliverables:** Runnable target stack and [Phase 02 guide](../target-app.md).
 - **Dependencies:** Phase 01.
 - **Acceptance Criteria:** Target application handles simulated user traffic; chaos trigger APIs reliably induce expected failure modes.
 - **Testing Requirements:** Integration tests for checkout flows; unit tests verifying chaos injection endpoints return expected error codes.
@@ -110,15 +110,15 @@ OpsPilot is engineered through eleven structured, milestone-driven phases. Each 
 ### Phase 04 – ML Anomaly Detection Engine
 - **Objective:** Build a hybrid anomaly detection pipeline combining deterministic rule-based thresholds, statistical rolling Z-score/IQR detectors, and unsupervised Isolation Forest models with uncalibrated anomaly scores.
 - **Key Tasks:**
-  1. Implement telemetry ingestion webhook in FastAPI with automated PII redaction (regex + NER).
-  2. Build feature engineering pipeline aggregating request count, 5xx error rate, P95 latency, CPU, and DB pool utilization over 1-minute and 5-minute rolling windows.
+  1. Reuse tenant-scoped numerical telemetry from Prometheus.
+  2. Build 1-, 5-, and 15-minute UTC-aligned feature windows for traffic, failures, latency, and resources.
   3. Implement statistical baseline detector (rolling mean, rolling standard deviation, Z-score thresholds).
   4. Train unsupervised Scikit-learn `IsolationForest` on non-anomalous baseline telemetry; implement inference worker in Celery.
-  5. Implement anomaly scoring policy (normalizing raw scores to $[0, 1]$ rank indicators; requiring multi-signal corroboration before alerting).
-- **Deliverables:** Anomaly detection service running in Celery, dispatching validated anomaly alerts.
+  5. Persist explainable anomaly episodes with corroboration, deduplication, cooldown, and recovery.
+- **Deliverables:** Celery detection, asynchronous training, tenant-scoped APIs, and a reproducible [anomaly benchmark](../anomaly-detection.md).
 - **Dependencies:** Phase 03.
-- **Acceptance Criteria:** Detector identifies injected DB connection leak and latency spikes within 60 seconds; zero false alarms on clean baseline traffic.
-- **Testing Requirements:** Unit tests on feature extractors and PII scrubbers; benchmark tests measuring detection precision and recall against synthetic telemetry datasets.
+- **Acceptance Criteria:** Live telemetry drives explainable anomaly events and the chronological holdout reports observed performance and limitations for each detector.
+- **Testing Requirements:** Feature and model unit tests, tenant isolation and event lifecycle tests, and end-to-end PostgreSQL, Prometheus, and Celery verification.
 
 ---
 

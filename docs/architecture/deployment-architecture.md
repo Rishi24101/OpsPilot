@@ -47,7 +47,7 @@ To prevent resource exhaustion on local developer machines, `docker-compose.yml`
 ### 2.1 Profile Startup Modes
 Developers can spin up only the components required for their immediate task:
 
-The sample commerce application is available through its [standalone Phase 02 Compose stack](../phase-02-target-app.md). The full profile combinations below describe the deployment roadmap.
+The sample commerce application is available through its [standalone Phase 02 Compose stack](../target-app.md). The full profile combinations below describe the deployment roadmap.
 
 ```bash
 # Mode 1: Core Platform Development (Backend, Database, Vectors, Frontend)

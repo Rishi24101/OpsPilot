@@ -332,13 +332,19 @@ async def dependency(
         except (DependencyError, httpx.RequestError) as exc:
             outcome = "error"
             span.set_status(StatusCode.ERROR)
+            code = (
+                exc.code
+                if isinstance(exc, DependencyError)
+                else (
+                    "dependency_timeout"
+                    if isinstance(exc, httpx.TimeoutException)
+                    else "dependency_unavailable"
+                )
+            )
+            if code == "dependency_timeout":
+                telemetry.timeouts.add(1, {"dependency": service})
             if isinstance(exc, DependencyError):
                 raise
-            code = (
-                "dependency_timeout"
-                if isinstance(exc, httpx.TimeoutException)
-                else "dependency_unavailable"
-            )
             raise DependencyError(code) from exc
         finally:
             telemetry.dependency_duration.record(

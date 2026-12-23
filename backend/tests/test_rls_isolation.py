@@ -14,14 +14,16 @@ Verifies:
 from __future__ import annotations
 
 import os
+from datetime import UTC, datetime, timedelta
 from unittest.mock import AsyncMock
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from alembic.config import Config
-from sqlalchemy import create_engine, text
+from sqlalchemy import Engine, create_engine, select, text
 from sqlalchemy.exc import IntegrityError, OperationalError, ProgrammingError
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import Session
 
 from alembic import command
 from app.core.config import get_settings
@@ -32,7 +34,68 @@ from app.db.session import (
     set_auth_lookup_context,
     set_tenant_context,
 )
+from app.models.anomaly import AnomalyEvent, AnomalyMonitor
+from app.models.telemetry import TelemetryService
+from app.schemas.anomaly import SIGNALS, DetectionConfig, FeatureWindow
+from app.workers.tasks_anomaly import apply_windows
 from tests.test_migrations import ALEMBIC_DIR, ALEMBIC_INI_PATH
+
+
+def verify_anomaly_isolation_and_lifecycle(engine: Engine, org_a: UUID, org_b: UUID) -> None:
+    service_a = uuid4()
+    config = DetectionConfig(enabled=True, persistence=1, recovery_windows=1, cooldown_windows=1)
+    start = datetime(2026, 1, 1, tzinfo=UTC)
+    with Session(engine) as db, db.begin():
+        db.execute(text("SET LOCAL ROLE opspilot_app"))
+        db.execute(text("SELECT set_config('app.current_org_id', :org, true)"), {"org": str(org_a)})
+        db.add(
+            TelemetryService(
+                id=service_a, organization_id=org_a, name="order", environment="development"
+            )
+        )
+        db.flush()
+        monitor = AnomalyMonitor(
+            organization_id=org_a,
+            service_id=service_a,
+            minutes=1,
+            config=config.model_dump(mode="json"),
+        )
+        db.add(monitor)
+        db.flush()
+        for index, rate in enumerate((0.1, 0.8, 0.0, 0.1), 1):
+            end = start + timedelta(minutes=index)
+            values = dict.fromkeys(SIGNALS, 0.01)
+            values["error_rate"] = rate
+            item = FeatureWindow(end=end, coverage=1, values=values)
+            assert apply_windows(db, monitor, None, [item], end) == 1
+            assert apply_windows(db, monitor, None, [item], end) == 0
+            db.flush()
+        events = db.scalars(select(AnomalyEvent).order_by(AnomalyEvent.window_end)).all()
+        assert len(events) == 2 and events[0].occurrences == 2
+        assert events[0].recovered_at == start + timedelta(minutes=3)
+        assert [entry["type"] for entry in events[0].evidence["transitions"]] == [
+            "new",
+            "changed_severity",
+            "recovered",
+        ]
+        assert events[1].transition == "repeated"
+    with Session(engine) as db, db.begin():
+        db.execute(text("SET LOCAL ROLE opspilot_app"))
+        db.execute(text("SELECT set_config('app.current_org_id', :org, true)"), {"org": str(org_b)})
+        assert db.scalars(select(AnomalyEvent)).all() == []
+        assert db.get(AnomalyMonitor, (org_a, service_a, 1)) is None
+    with pytest.raises(IntegrityError), Session(engine) as db, db.begin():
+        db.execute(text("SET LOCAL ROLE opspilot_app"))
+        db.execute(text("SELECT set_config('app.current_org_id', :org, true)"), {"org": str(org_b)})
+        db.add(
+            AnomalyMonitor(
+                organization_id=org_b,
+                service_id=service_a,
+                minutes=1,
+                config=config.model_dump(mode="json"),
+            )
+        )
+        db.flush()
 
 
 class TestAuthLookupAndTenantGuards:
@@ -91,6 +154,9 @@ class TestLivePostgreSQLRLSEnforcement:
             cfg.set_main_option("script_location", str(ALEMBIC_DIR))
 
             with sync_engine.begin() as conn:
+                conn.execute(
+                    text("DROP TABLE IF EXISTS anomaly_events, anomaly_models, anomaly_monitors")
+                )
                 conn.execute(text("DROP TABLE IF EXISTS telemetry_deployments, telemetry_services"))
                 conn.execute(text("DROP TABLE IF EXISTS user_sessions"))
                 conn.execute(text("DROP TABLE IF EXISTS users CASCADE"))
@@ -196,6 +262,7 @@ class TestLivePostgreSQLRLSEnforcement:
                                 ),
                                 {"org_id": org_b},
                             )
+                verify_anomaly_isolation_and_lifecycle(sync_engine, org_a, org_b)
             finally:
                 await async_engine.dispose()
                 command.downgrade(cfg, "base")

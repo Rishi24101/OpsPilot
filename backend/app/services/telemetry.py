@@ -114,7 +114,10 @@ def attributes(items: list[dict[str, Any]]) -> dict[str, Any]:
 def finite(value: object) -> float | None:
     if not isinstance(value, (str, int, float)):
         return None
-    number = float(value)
+    try:
+        number = float(value)
+    except (ValueError, OverflowError):
+        return None
     return number if math.isfinite(number) else None
 
 
@@ -122,6 +125,22 @@ class TelemetryStore:
     def __init__(self, client: httpx.AsyncClient, settings: Settings) -> None:
         self.client = client
         self.settings = settings
+
+    async def _prometheus_range(
+        self, expression: str, start: datetime, end: datetime, step: int
+    ) -> dict[str, Any]:
+        """Execute a code-owned expression. It is only called by typed template interfaces."""
+        return await self._json(
+            self.settings.TELEMETRY_PROMETHEUS_URL,
+            "/api/v1/query_range",
+            {
+                "query": expression,
+                "start": start.timestamp(),
+                "end": end.timestamp(),
+                "step": step,
+                "timeout": "3s",
+            },
+        )
 
     async def _json(
         self, base: str, path: str, params: dict[str, str | int | float], *, missing: bool = False
@@ -200,16 +219,8 @@ class TelemetryStore:
     ) -> MetricResult:
         organization_scope(service.organization_id, self.settings)
         step = max(5, math.ceil((window.end - window.start).total_seconds() / 240))
-        data = await self._json(
-            self.settings.TELEMETRY_PROMETHEUS_URL,
-            "/api/v1/query_range",
-            {
-                "query": expression(metric, selector(service)),
-                "start": window.start.timestamp(),
-                "end": window.end.timestamp(),
-                "step": step,
-                "timeout": "3s",
-            },
+        data = await self._prometheus_range(
+            expression(metric, selector(service)), window.start, window.end, step
         )
         series = [
             MetricSeries(
