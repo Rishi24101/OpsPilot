@@ -42,3 +42,6 @@ structlog==24.4.0
 numpy==2.2.6
 pandas==2.2.3
 scikit-learn==1.6.1
+
+# OpenAI provider preparation. LangChain, LangGraph and Qdrant packages arrive with RAG and agents.
+openai==1.68.2

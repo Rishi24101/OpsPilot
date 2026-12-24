@@ -30,11 +30,32 @@ from functools import lru_cache
 from typing import Literal
 from uuid import UUID
 
-from pydantic import AliasChoices, Field, field_validator, model_validator
+from pydantic import AliasChoices, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class Settings(BaseSettings):
+class ModelSettings(BaseSettings):
+    """Model policy can be validated independently of database configuration."""
+
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    OPENAI_API_KEY: SecretStr | None = Field(default=None, repr=False)
+    LLM_ROUTINE_MODEL: str = "gpt-4.1-mini"
+    LLM_COMPLEX_MODEL: str = "gpt-4.1"
+    EMBEDDING_MODEL: str = "text-embedding-3-small"
+    EMBEDDING_DIMENSIONS: int = Field(default=1536, ge=1, le=3072)
+    LLM_INPUT_TOKEN_BUDGET: int = Field(default=4096, ge=1, le=100000)
+    LLM_OUTPUT_TOKEN_BUDGET: int = Field(default=1024, ge=1, le=16384)
+    LLM_MAX_TOOL_CALLS: int = Field(default=4, ge=0, le=20)
+    LLM_TIMEOUT_SECONDS: float = Field(default=30, ge=1, le=120)
+    LLM_MAX_RETRIES: int = Field(default=2, ge=0, le=5)
+    EMBEDDING_CACHE_TTL_SECONDS: int = Field(default=86400, ge=60, le=2592000)
+    LLM_INPUT_USD_PER_MILLION: float = Field(default=0, ge=0)
+    LLM_OUTPUT_USD_PER_MILLION: float = Field(default=0, ge=0)
+    EMBEDDING_USD_PER_MILLION: float = Field(default=0, ge=0)
+
+
+class Settings(ModelSettings):
     """
     Application settings loaded from environment variables or .env.
 
