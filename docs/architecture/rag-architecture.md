@@ -173,6 +173,12 @@ The initial implementation deploys the clean, reliable dense retrieval pipeline 
 
 ## 6. Context Assembly & Grounding Protocol
 
+### Implemented Phase 06 pipeline
+
+`app.services.knowledge_base` parses Markdown headings, applies bounded overlapping word windows, redacts common secrets, and embeds each chunk through the central OpenAI provider. `app.repositories.knowledge` creates or validates the 1536-dimensional cosine collection, indexes the tenant and filter fields, and applies `organization_id` as a mandatory Qdrant pre-filter for search and replacement. The authenticated API derives organization identity from the current user; clients cannot choose a tenant. Each hit carries a deterministic chunk ID and source provenance. The context assembler emits citations for later agent phases. In-memory storage is injected only by tests.
+
+The initial release uses dense search only. It does not claim live Qdrant/OpenAI latency or relevance metrics until those services are available. Curated Markdown must be reviewed before ingestion because regex redaction cannot cover all sensitive material.
+
 When retrieved runbook chunks are injected into LLM prompts for the RCA and Remediation Recommendation Agents, each chunk is formatted with rigorous provenance tags:
 
 ```markdown

@@ -90,10 +90,10 @@ For any phase deliverable to be certified as complete, it must satisfy the follo
 ---
 
 ### Phase 06 – RAG Knowledge Base
-- [ ] Qdrant collection `opspilot_knowledge_base` initialized with single dense vector configuration (1536 dim, Cosine distance, matching `text-embedding-3-small`).
-- [ ] Ingestion pipeline parses operational runbooks, post-mortems, and rollback SOPs using Markdown header chunking.
-- [ ] Mandatory metadata filters (`organization_id`, `service_name`, `doc_type`) properly restrict vector search candidate pools for strict tenant isolation.
-- [ ] Simple dense cosine retrieval pipeline returns top-k matching chunks with complete source provenance attribution (`document_id`, `chunk_id`, `file_path`, `header_path`, `similarity_score`).
+- [x] Qdrant collection `opspilot_knowledge_base` initialized with single dense vector configuration (1536 dim, Cosine distance, matching `text-embedding-3-small`) in local SDK tests; live server verification pending.
+- [x] Ingestion pipeline parses operational runbooks, post-mortems, and rollback SOPs using Markdown header chunking.
+- [x] Mandatory metadata filters (`organization_id`, `service_name`, `doc_type`) restrict vector search candidate pools in local SDK tests; live server verification pending.
+- [x] Simple dense cosine retrieval pipeline returns top-k matching chunks with complete source provenance attribution (`document_id`, `chunk_id`, `file_path`, `header_path`, `similarity_score`) in local SDK tests.
 - [ ] Cross-encoder reranking and sparse BM25 hybrid search retained as optional future scope.
 - [ ] Test Requirements: Retrieval recall testing confirming that simulated incident symptom queries retrieve corresponding runbooks with $> 0.85$ top-3 recall and verify zero cross-tenant retrieval.
 

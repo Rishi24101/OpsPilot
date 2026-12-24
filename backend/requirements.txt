@@ -45,3 +45,4 @@ scikit-learn==1.6.1
 
 # OpenAI provider preparation. LangChain, LangGraph and Qdrant packages arrive with RAG and agents.
 openai==1.68.2
+qdrant-client==1.13.0

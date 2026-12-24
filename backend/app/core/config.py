@@ -110,6 +110,10 @@ class Settings(ModelSettings):
     # Redis (ADR-001: Redis 7 for cache, broker, pub/sub, and stream buffering)
     # -------------------------------------------------------------------------
     REDIS_URL: str = "redis://localhost:6379/0"
+    QDRANT_URL: str = "http://localhost:6333"
+    QDRANT_API_KEY: SecretStr | None = Field(default=None, repr=False)
+    QDRANT_COLLECTION: str = "opspilot_knowledge_base"
+    QDRANT_TIMEOUT_SECONDS: int = Field(default=10, ge=1, le=120)
 
     # A Phase 03 local Collector is provisioned for one trusted organization.
     TELEMETRY_ORGANIZATION_ID: UUID | None = None

@@ -40,6 +40,10 @@ x-runtime-environment: &runtime-environment
   LLM_INPUT_USD_PER_MILLION: ${LLM_INPUT_USD_PER_MILLION:-0}
   LLM_OUTPUT_USD_PER_MILLION: ${LLM_OUTPUT_USD_PER_MILLION:-0}
   EMBEDDING_USD_PER_MILLION: ${EMBEDDING_USD_PER_MILLION:-0}
+  QDRANT_URL: http://qdrant:6333
+  QDRANT_API_KEY: ${QDRANT_API_KEY:-}
+  QDRANT_COLLECTION: ${QDRANT_COLLECTION:-opspilot_knowledge_base}
+  QDRANT_TIMEOUT_SECONDS: ${QDRANT_TIMEOUT_SECONDS:-10}
 
 x-api-build: &api-build
   context: ./backend
@@ -91,6 +95,19 @@ services:
         limits:
           memory: 256M
           cpus: "0.50"
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${QDRANT_PORT:-6333}:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.75"
 
   migrate:
     build: *api-build
@@ -150,4 +167,6 @@ volumes:
   postgres_data:
     driver: local
   redis_data:
+    driver: local
+  qdrant_data:
     driver: local

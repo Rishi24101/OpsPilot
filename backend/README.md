@@ -2,6 +2,16 @@
 
 FastAPI modular monolith backend for OpsPilot (Python 3.11+, SQLAlchemy 2.x async with `asyncpg`, PostgreSQL 16, and Alembic migrations).
 
+## Operational knowledge (Phase 06)
+
+The `/api/v1/knowledge-base/documents` endpoint indexes curated Markdown for the authenticated user's organization. `POST /api/v1/knowledge-base/search` returns dense cosine matches with source file, section, document ID, chunk ID, and score. Organization filtering is always applied in Qdrant before similarity search. `service_name` and `doc_types` further narrow the candidates. Only ADMIN and SRE_LEAD can ingest; all existing roles can read.
+
+Set `OPENAI_API_KEY`, `QDRANT_URL`, and optionally `QDRANT_API_KEY` in the environment. The collection uses 1536-dimensional `text-embedding-3-small` vectors. Existing collections with different dimensions or distance fail closed. No sample data or mock service is selected by production wiring.
+
+For a reviewed repository document, run `python -m app.services.ingest_knowledge ../docs/runbooks/<filename>.md --organization-id <uuid> --document-id order-pool --doc-type runbook --service order-service --title "Order pool recovery"` from `backend`, replacing the placeholders with real values. The command reads only the file you name. Ingestion replaces prior chunks for that tenant and document ID. Documents must be reviewed before ingestion; the redactor masks common secrets and identifiers, but cannot guarantee removal of every sensitive detail.
+
+Network-free tests inject the in-memory store and a deterministic embedding fixture. Live PostgreSQL, Redis, Qdrant server, and OpenAI integration remain unverified while infrastructure is unavailable.
+
 ---
 
 ## 1. Local Backend Setup
