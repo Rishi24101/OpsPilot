@@ -1,0 +1,9 @@
+{
+  "title": "Fictional payment gateway incident",
+  "service": "payment",
+  "environment": "staging",
+  "category": "dependency failure",
+  "symptom": "Gateway timeouts caused pending authorizations and checkout HTTP 500 errors.",
+  "root_cause": "A fictional upstream gateway route failed after a configuration change.",
+  "verified_remediation": "Stop unsafe retries, reconcile pending authorizations by idempotency key, and restore the previous route."
+}

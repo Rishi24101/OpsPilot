@@ -19,7 +19,7 @@ from app.core.config import ModelSettings, Settings, get_settings
 
 EMAIL = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
-SECRET = re.compile(r"(?i)\b(?:bearer\s+\S+|(?:api[_-]?key|password|token|secret)\s*[:=]\s*\S+)")
+SECRET = re.compile(r"(?i)(?:\bbearer\s+\S+|\b(?:api[_-]?key|password|token|secret)[\"']?\s*[:=]\s*[\"']?[^\s,}\"']+|\bsk-[A-Za-z0-9_-]{16,})")
 CARD = re.compile(r"\b(?:\d[ -]*?){13,19}\b")
 
 
@@ -150,6 +150,44 @@ class OpenAIProvider:
             Usage(tokens, 0, tokens * self.settings.EMBEDDING_USD_PER_MILLION / 1_000_000),
         )
 
+    def embed_many(self, texts: list[str], *, organization_id: UUID) -> list[EmbeddingResult]:
+        """Batch uncached embeddings while retaining tenant-scoped content hashes."""
+        if not texts or len(texts) > 512:
+            raise ValueError("Embedding batch must contain 1 to 512 texts.")
+        values = [self._bounded(text, limit=min(self.settings.LLM_INPUT_TOKEN_BUDGET, 8192)) for text in texts]
+        model, dimensions = self.settings.EMBEDDING_MODEL, self.settings.EMBEDDING_DIMENSIONS
+        keys = [f"opspilot:embedding:{hashlib.sha256(f'{organization_id}:{model}:{dimensions}:{value}'.encode()).hexdigest()}" for value in values]
+        results: list[EmbeddingResult | None] = [None] * len(values)
+        misses: list[int] = []
+        for index, key in enumerate(keys):
+            cached = None
+            if self.cache is not None:
+                with suppress(RedisError):
+                    cached = self.cache.get(key)
+            try:
+                vector = json.loads(cached) if cached is not None else None
+                if isinstance(vector, list) and len(vector) == dimensions and all(isinstance(v, (int, float)) and math.isfinite(v) for v in vector):
+                    results[index] = EmbeddingResult(vector, model, Usage(0, 0, 0), cached=True)
+                    continue
+            except (TypeError, ValueError):
+                pass
+            misses.append(index)
+        for start in range(0, len(misses), 64):
+            positions = misses[start:start + 64]
+            response = self.client.embeddings.create(model=model, input=[values[index] for index in positions], dimensions=dimensions)
+            if len(response.data) != len(positions):
+                raise ValueError("Embedding batch response count mismatch.")
+            token_share = response.usage.prompt_tokens / len(positions) if response.usage else 0
+            for item in response.data:
+                position = positions[item.index]
+                if len(item.embedding) != dimensions:
+                    raise ValueError("Embedding dimensions do not match configuration.")
+                results[position] = EmbeddingResult(item.embedding, model, Usage(int(token_share), 0, token_share * self.settings.EMBEDDING_USD_PER_MILLION / 1_000_000))
+                if self.cache is not None:
+                    with suppress(RedisError):
+                        self.cache.setex(keys[position], self.settings.EMBEDDING_CACHE_TTL_SECONDS, json.dumps(item.embedding))
+        return [result for result in results if result is not None]
+
 
 class MockModelProvider:
     """Deterministic, network-free provider for automated tests."""
@@ -169,3 +207,6 @@ class MockModelProvider:
     def embed(self, text: str, *, organization_id: UUID) -> EmbeddingResult:
         self.requests.append(redact(text))
         return EmbeddingResult([0.0] * self.dimensions, "mock-embedding", Usage(0, 0, 0))
+
+    def embed_many(self, texts: list[str], *, organization_id: UUID) -> list[EmbeddingResult]:
+        return [self.embed(text, organization_id=organization_id) for text in texts]

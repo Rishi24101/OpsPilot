@@ -91,11 +91,11 @@ For any phase deliverable to be certified as complete, it must satisfy the follo
 
 ### Phase 06 – RAG Knowledge Base
 - [x] Qdrant collection `opspilot_knowledge_base` initialized with single dense vector configuration (1536 dim, Cosine distance, matching `text-embedding-3-small`) in local SDK tests; live server verification pending.
-- [x] Ingestion pipeline parses operational runbooks, post-mortems, and rollback SOPs using Markdown header chunking.
+- [x] Ingestion validates Markdown, TXT, JSON, YAML, and text PDF; tracks hashes, versions and indexing status in the catalog. PostgreSQL migration is compiled offline; live validation pending.
 - [x] Mandatory metadata filters (`organization_id`, `service_name`, `doc_type`) restrict vector search candidate pools in local SDK tests; live server verification pending.
-- [x] Simple dense cosine retrieval pipeline returns top-k matching chunks with complete source provenance attribution (`document_id`, `chunk_id`, `file_path`, `header_path`, `similarity_score`) in local SDK tests.
-- [ ] Cross-encoder reranking and sparse BM25 hybrid search retained as optional future scope.
-- [ ] Test Requirements: Retrieval recall testing confirming that simulated incident symptom queries retrieve corresponding runbooks with $> 0.85$ top-3 recall and verify zero cross-tenant retrieval.
+- [x] Hybrid dense/BM25 retrieval returns fused top-k chunks with source provenance; configurable reranking, thresholds, deduplication and context limits are tested offline.
+- [ ] Dedicated sparse index and cross-encoder reranker remain scaling options; the current bounded BM25 scan and score boost are implemented.
+- [x] Offline fixture recall test confirms simulated incident queries retrieve matching runbooks with $> 0.85$ top-3 recall and zero cross-tenant retrieval. Live relevance evaluation is pending.
 
 ---
 

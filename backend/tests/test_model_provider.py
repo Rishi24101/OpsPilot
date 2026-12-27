@@ -62,3 +62,21 @@ def test_budget_cost_and_cache_are_enforced() -> None:
         assert first.usage.estimated_usd == 0.000012
         assert second.cached
         client.embeddings.create.assert_called_once()
+
+
+def test_batch_embedding_uses_one_request_and_cached_entries() -> None:
+    client = MagicMock()
+    client.embeddings.create.return_value = SimpleNamespace(
+        data=[SimpleNamespace(index=0, embedding=[0.1, 0.2, 0.3]), SimpleNamespace(index=1, embedding=[0.4, 0.5, 0.6])],
+        usage=SimpleNamespace(prompt_tokens=8),
+    )
+    cache = MagicMock()
+    cache.get.side_effect = [None, None, b"[0.1, 0.2, 0.3]", b"[0.4, 0.5, 0.6]"]
+    with patch("app.services.model_provider.OpenAI", return_value=client):
+        provider = OpenAIProvider(settings(), cache)
+        org = uuid4()
+        first = provider.embed_many(["database", "payment"], organization_id=org)
+        second = provider.embed_many(["database", "payment"], organization_id=org)
+    assert [row.vector for row in first] == [[0.1, 0.2, 0.3], [0.4, 0.5, 0.6]]
+    assert all(row.cached for row in second)
+    client.embeddings.create.assert_called_once()

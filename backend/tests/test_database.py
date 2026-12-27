@@ -79,8 +79,8 @@ class TestDatabaseFoundationStructure:
         for symbol in expected:
             assert hasattr(db_pkg, symbol)
 
-    def test_base_metadata_registers_only_step3_core_tables(self) -> None:
-        """Only core tenant/auth tables (organizations, users) exist before future phases."""
+    def test_base_metadata_registers_current_tables(self) -> None:
+        """All implemented tenant tables are registered for migration discovery."""
         import app.models  # noqa: F401
 
         assert set(Base.metadata.tables.keys()) == {
@@ -99,6 +99,7 @@ class TestDatabaseFoundationStructure:
             "incident_comments",
             "incident_correlations",
             "incident_notifications",
+            "knowledge_records",
         }
         assert hasattr(db_base, "Base")
         assert hasattr(db_base, "TimestampMixin")

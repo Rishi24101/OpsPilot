@@ -74,7 +74,7 @@ class TestAlembicConfigurationAndDiscovery:
         script = ScriptDirectory.from_config(cfg)
 
         heads = script.get_heads()
-        assert heads == ["0006"]
+        assert heads == ["0007"]
 
         rev1 = script.get_revision("0001")
         assert rev1 is not None
@@ -125,6 +125,7 @@ class TestAlembicConfigurationAndDiscovery:
             "incident_comments",
             "incident_correlations",
             "incident_notifications",
+            "knowledge_records",
         }
 
 
@@ -286,7 +287,7 @@ class TestLiveAlembicMigrationLifecycle:
                 } <= tables
 
                 version = conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
-                assert version == "0006"
+                assert version == "0007"
 
                 enums = {e["name"]: e["labels"] for e in inspector.get_enums()}
                 assert enums.get("user_role") == ["ADMIN", "SRE_LEAD", "OPERATOR", "VIEWER"]

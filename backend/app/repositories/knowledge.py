@@ -60,6 +60,12 @@ class InMemoryKnowledgeStore:
         ]
         return sorted(hits, key=lambda hit: hit.similarity_score, reverse=True)[:limit]
 
+    def delete_document(self, organization_id: UUID, document_id: str) -> None:
+        self.rows = {key: row for key, row in self.rows.items() if not (row[0].organization_id == organization_id and row[0].document_id == document_id)}
+
+    def list_chunks(self, organization_id: UUID, *, limit: int = 1000) -> list[KnowledgeChunk]:
+        return [row[0] for row in self.rows.values() if row[0].organization_id == organization_id][:limit]
+
 
 class QdrantKnowledgeStore:
     """Dense cosine collection with mandatory server-side tenant pre-filtering."""
@@ -100,7 +106,7 @@ class QdrantKnowledgeStore:
                 or getattr(vectors, "distance", None) != models.Distance.COSINE
             ):
                 raise ValueError("Existing Qdrant collection has incompatible vector settings.")
-            for field in ("organization_id", "service_names", "doc_type", "document_id"):
+            for field in ("organization_id", "service_names", "doc_type", "document_id", "environment", "incident_category"):
                 if field not in (info.payload_schema or {}):
                     self.client.create_payload_index(
                         collection_name=self.collection,
@@ -117,7 +123,7 @@ class QdrantKnowledgeStore:
         service_name: str | None = None,
         doc_types: tuple[str, ...] = (),
     ) -> models.Filter:
-        must = [
+        must: list[models.Condition] = [
             models.FieldCondition(
                 key="organization_id", match=models.MatchValue(value=str(organization_id))
             )
@@ -152,13 +158,7 @@ class QdrantKnowledgeStore:
         ):
             raise ValueError("Document replacement has mismatched tenant or vector metadata.")
         self.ensure_collection()
-        self.client.delete(
-            collection_name=self.collection,
-            points_selector=models.FilterSelector(
-                filter=self._filter(organization_id, document_id=document_id)
-            ),
-            wait=True,
-        )
+        self.delete_document(organization_id, document_id)
         self.client.upsert(
             collection_name=self.collection,
             points=[
@@ -206,3 +206,35 @@ class QdrantKnowledgeStore:
             payload["service_names"] = tuple(payload["service_names"])
             hits.append(SearchHit(KnowledgeChunk(**payload), float(point.score)))
         return hits
+
+    def delete_document(self, organization_id: UUID, document_id: str) -> None:
+        self.ensure_collection()
+        self.client.delete(
+            collection_name=self.collection,
+            points_selector=models.FilterSelector(filter=self._filter(organization_id, document_id=document_id)),
+            wait=True,
+        )
+
+    def list_chunks(self, organization_id: UUID, *, limit: int = 1000) -> list[KnowledgeChunk]:
+        self.ensure_collection()
+        chunks: list[KnowledgeChunk] = []
+        offset = None
+        while len(chunks) < limit:
+            points, offset = self.client.scroll(
+                collection_name=self.collection,
+                scroll_filter=self._filter(organization_id),
+                limit=min(100, limit - len(chunks)),
+                offset=offset,
+                with_payload=True,
+                with_vectors=False,
+            )
+            for point in points:
+                payload = dict(point.payload or {})
+                if payload.get("organization_id") != str(organization_id):
+                    continue
+                payload["organization_id"] = organization_id
+                payload["service_names"] = tuple(payload["service_names"])
+                chunks.append(KnowledgeChunk(**payload))
+            if offset is None:
+                break
+        return chunks

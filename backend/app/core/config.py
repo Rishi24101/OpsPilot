@@ -114,6 +114,10 @@ class Settings(ModelSettings):
     QDRANT_API_KEY: SecretStr | None = Field(default=None, repr=False)
     QDRANT_COLLECTION: str = "opspilot_knowledge_base"
     QDRANT_TIMEOUT_SECONDS: int = Field(default=10, ge=1, le=120)
+    KNOWLEDGE_MAX_FILE_BYTES: int = Field(default=5242880, ge=1024, le=5242880)
+    KNOWLEDGE_CHUNK_WORDS: int = Field(default=512, ge=64, le=2048)
+    KNOWLEDGE_CHUNK_OVERLAP: int = Field(default=64, ge=0, le=512)
+    KNOWLEDGE_SEMANTIC_CHUNKING: bool = False
 
     # A Phase 03 local Collector is provisioned for one trusted organization.
     TELEMETRY_ORGANIZATION_ID: UUID | None = None

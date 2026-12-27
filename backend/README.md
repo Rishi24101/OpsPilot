@@ -4,7 +4,9 @@ FastAPI modular monolith backend for OpsPilot (Python 3.11+, SQLAlchemy 2.x asyn
 
 ## Operational knowledge (Phase 06)
 
-The `/api/v1/knowledge-base/documents` endpoint indexes curated Markdown for the authenticated user's organization. `POST /api/v1/knowledge-base/search` returns dense cosine matches with source file, section, document ID, chunk ID, and score. Organization filtering is always applied in Qdrant before similarity search. `service_name` and `doc_types` further narrow the candidates. Only ADMIN and SRE_LEAD can ingest; all existing roles can read.
+Authenticated knowledge endpoints accept Markdown, TXT, JSON, YAML and PDF files up to 5 MiB. `POST /api/v1/knowledge-base/documents` keeps the JSON Markdown contract; `POST /api/v1/knowledge-base/documents/upload` accepts raw file bytes and metadata query parameters. `GET /documents`, `GET /documents/{id}`, `GET /documents/{id}/status`, `DELETE /documents/{id}`, and `POST /documents/{id}/reindex` manage the versioned catalog. `POST /search` combines dense Qdrant and BM25 keyword results. `POST /incidents/{id}/search` builds a query from the authenticated tenant's incident and returns relevant knowledge plus resolved historical incidents. Paths in this paragraph are relative to `/api/v1/knowledge-base`. ADMIN and SRE_LEAD can write; existing knowledge-read roles can search and list.
+
+PostgreSQL stores redacted document content and version/index status. Qdrant stores redacted chunks and vectors. Production requires both; test fixtures inject in-memory adapters. See [RAG architecture](../docs/architecture/rag-architecture.md) for contracts, filters and limits. PostgreSQL and remote Qdrant have not been tested live without infrastructure.
 
 Set `OPENAI_API_KEY`, `QDRANT_URL`, and optionally `QDRANT_API_KEY` in the environment. The collection uses 1536-dimensional `text-embedding-3-small` vectors. Existing collections with different dimensions or distance fail closed. No sample data or mock service is selected by production wiring.
 
