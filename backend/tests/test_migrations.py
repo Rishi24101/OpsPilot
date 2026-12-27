@@ -74,7 +74,7 @@ class TestAlembicConfigurationAndDiscovery:
         script = ScriptDirectory.from_config(cfg)
 
         heads = script.get_heads()
-        assert heads == ["0008"]
+        assert heads == ["0009"]
 
         rev1 = script.get_revision("0001")
         assert rev1 is not None
@@ -127,6 +127,8 @@ class TestAlembicConfigurationAndDiscovery:
             "incident_notifications",
             "knowledge_records",
             "investigation_runs",
+            "remediation_plans",
+            "remediation_audit",
         }
 
 
@@ -251,7 +253,7 @@ class TestLiveAlembicMigrationLifecycle:
 
             # Ensure clean starting slate in isolated test DB
             with engine.begin() as conn:
-                conn.execute(text("DROP TABLE IF EXISTS investigation_runs, knowledge_records, incident_notifications, incident_correlations, incident_comments, incident_history, incident_events, incidents, service_dependencies CASCADE"))
+                conn.execute(text("DROP TABLE IF EXISTS remediation_audit, remediation_plans, investigation_runs, knowledge_records, incident_notifications, incident_correlations, incident_comments, incident_history, incident_events, incidents, service_dependencies CASCADE"))
                 conn.execute(
                     text("DROP TABLE IF EXISTS anomaly_events, anomaly_models, anomaly_monitors")
                 )
@@ -286,11 +288,13 @@ class TestLiveAlembicMigrationLifecycle:
                     "incident_notifications",
                     "knowledge_records",
                     "investigation_runs",
+                    "remediation_plans",
+                    "remediation_audit",
                     "alembic_version",
                 } <= tables
 
                 version = conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
-                assert version == "0008"
+                assert version == "0009"
 
                 enums = {e["name"]: e["labels"] for e in inspector.get_enums()}
                 assert enums.get("user_role") == ["ADMIN", "SRE_LEAD", "OPERATOR", "VIEWER"]

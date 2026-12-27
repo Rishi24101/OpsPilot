@@ -101,6 +101,8 @@ class TestDatabaseFoundationStructure:
             "incident_notifications",
             "knowledge_records",
             "investigation_runs",
+            "remediation_plans",
+            "remediation_audit",
         }
         assert hasattr(db_base, "Base")
         assert hasattr(db_base, "TimestampMixin")

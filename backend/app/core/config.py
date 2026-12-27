@@ -121,6 +121,9 @@ class Settings(ModelSettings):
     INVESTIGATION_MAX_CYCLES: int = Field(default=3, ge=1, le=5)
     INVESTIGATION_MAX_SECONDS: int = Field(default=85, ge=10, le=90)
     INVESTIGATION_TOOL_TIMEOUT_SECONDS: int = Field(default=12, ge=1, le=30)
+    SIMULATED_REMEDIATION_ENABLED: bool = False
+    REMEDIATION_EXECUTION_TIMEOUT_SECONDS: float = Field(default=10, ge=1, le=60)
+    REMEDIATION_APPROVAL_MINUTES: int = Field(default=30, ge=1, le=120)
 
     # A Phase 03 local Collector is provisioned for one trusted organization.
     TELEMETRY_ORGANIZATION_ID: UUID | None = None

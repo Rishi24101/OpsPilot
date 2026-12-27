@@ -131,8 +131,8 @@ To run the Phase 01 backend, copy `.env.example` to `.env`, fill in the database
 | **Phase 04** | [ML Anomaly Detection](docs/anomaly-detection.md) | Prometheus features, rolling statistics, Isolation Forest and anomaly episodes | Implemented |
 | **Phase 05** | [Incident Management](docs/incident-management.md) | Service registry, incident lifecycle, anomaly correlation, audit history and notifications | Implemented |
 | **Phase 06** | [RAG Knowledge Base](docs/architecture/rag-architecture.md) | Versioned multi-format ingestion, PostgreSQL catalog, Qdrant, hybrid retrieval, incident-aware search | Implemented; live PostgreSQL/Qdrant validation pending |
-| **Phase 07** | [LangGraph Investigation Engine](docs/architecture/agentic-workflow.md) | Parallel telemetry agents, RAG, evidence verification, progress API and cancellation | Implemented offline; live integration and Phase 08 approval gate pending |
-| **Phase 08** | Controlled Remediation | 100% HITL approval, plan hash verification, Docker sandbox, verify | Planned |
+| **Phase 07** | [LangGraph Investigation Engine](docs/architecture/agentic-workflow.md) | Parallel telemetry agents, RAG, evidence verification, progress API and cancellation | Implemented offline; live integration pending |
+| **Phase 08** | [Evidence-based RCA and Controlled Remediation](docs/architecture/remediation-safety.md) | Ranked hypotheses, topology analysis, human approval, allowlisted local simulation, audit and recovery checks | Implemented offline; live integrations pending |
 | **Phase 09** | React TypeScript Frontend | Single-Page Application, 12 SRE views, auditable timeline | Planned |
 | **Phase 10** | Testing, Security & Deploy | E2E integration, evaluation benchmarks, security audit, AWS assets | Planned |
 
@@ -148,7 +148,7 @@ OpsPilot enforces non-negotiable safety guardrails across all operational workfl
 - **No Arbitrary Code Execution:** Autonomous agents are strictly barred from generating or executing arbitrary shell commands, bash strings, raw Python, or raw SQL queries.
 - **100% Human Approval (HITL):** In Version 1.0, **ALL remediation actions require explicit human operator approval**. Autonomous production remediation is prohibited.
 - **Plan Hash Parameter Integrity:** Approvals are cryptographically bound to the SHA-256 hash of the normalized action type and parameters (`plan_hash`). Any parameter change invalidates the approval token.
-- **Strictly Typed Actions:** All automated remediations are strongly typed Pydantic classes with regex-validated parameters (`RestartPodAction`, `RollbackDeploymentAction`, `ScaleReplicasAction`, `FlushRedisCacheAction`).
-- **Ephemeral Sandbox Execution:** Actions run inside dedicated local Docker runner containers with dropped Linux capabilities (`CAP_DROP_ALL`), read-only root filesystems, zero host mounts, and strict 120-second timeouts.
-- **Deterministic Recovery Verification:** Incidents cannot be marked `RESOLVED` based on agent assumption; fresh telemetry must mathematically verify error rates $< 0.1\%$ and normalized latency over a 5-minute post-remediation window.
+- **Strictly Typed Actions:** The Phase 08 registry accepts five simulated operations with validated Pydantic parameters. Arbitrary commands and network targets are rejected.
+- **Local Simulation:** Phase 08 executes only process-local simulated actions when explicitly enabled in development or test. Production execution requires a separately configured adapter and remains disabled by default.
+- **Deterministic Recovery Verification:** Simulated plans compare pre/post error rate, latency, resource use and health. Missing or unhealthy signals cannot produce a completed plan. Real observation-window verification remains a production-adapter requirement.
 - **PII Scrubbing:** All raw logs and stack traces pass through regex and NER masking prior to storage or LLM prompt injection.

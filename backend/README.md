@@ -263,6 +263,8 @@ The stack starts PostgreSQL and Redis, runs `alembic upgrade head` in the one-sh
 
 ## 9. Running Tests
 
+Phase 08 RCA, approval, and remediation architecture is documented in [the remediation safety guide](../docs/architecture/remediation-safety.md). Migration `0009` adds plans and append-only audit records. `SIMULATED_REMEDIATION_ENABLED` defaults to false; even when enabled, it has no effect outside development and test. The production adapter fails closed until explicitly implemented and configured.
+
 ```powershell
 # From d:\OpsPilot\backend
 .\.venv\Scripts\python.exe -m pytest tests -v -rs --cov=app --cov-report=term-missing
