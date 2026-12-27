@@ -35,6 +35,7 @@ def create_celery_app() -> Celery:
             "app.workers.tasks_telemetry",
             "app.workers.tasks_anomaly",
             "app.workers.tasks_incident",
+            "app.workers.tasks_investigation",
         ],
     )
 

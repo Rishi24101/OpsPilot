@@ -131,7 +131,7 @@ To run the Phase 01 backend, copy `.env.example` to `.env`, fill in the database
 | **Phase 04** | [ML Anomaly Detection](docs/anomaly-detection.md) | Prometheus features, rolling statistics, Isolation Forest and anomaly episodes | Implemented |
 | **Phase 05** | [Incident Management](docs/incident-management.md) | Service registry, incident lifecycle, anomaly correlation, audit history and notifications | Implemented |
 | **Phase 06** | [RAG Knowledge Base](docs/architecture/rag-architecture.md) | Versioned multi-format ingestion, PostgreSQL catalog, Qdrant, hybrid retrieval, incident-aware search | Implemented; live PostgreSQL/Qdrant validation pending |
-| **Phase 07** | LangGraph Multi-Agent Engine| Supervisor, parallel telemetry fan-out, barrier join, RCA, SSE | Planned |
+| **Phase 07** | [LangGraph Investigation Engine](docs/architecture/agentic-workflow.md) | Parallel telemetry agents, RAG, evidence verification, progress API and cancellation | Implemented offline; live integration and Phase 08 approval gate pending |
 | **Phase 08** | Controlled Remediation | 100% HITL approval, plan hash verification, Docker sandbox, verify | Planned |
 | **Phase 09** | React TypeScript Frontend | Single-Page Application, 12 SRE views, auditable timeline | Planned |
 | **Phase 10** | Testing, Security & Deploy | E2E integration, evaluation benchmarks, security audit, AWS assets | Planned |

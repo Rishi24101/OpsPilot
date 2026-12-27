@@ -67,6 +67,7 @@ class TestModelMetadataAndSchema:
             "incident_correlations",
             "incident_notifications",
             "knowledge_records",
+            "investigation_runs",
         }
 
     def test_organization_table_columns_and_indexes(self) -> None:

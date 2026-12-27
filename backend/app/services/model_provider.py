@@ -12,6 +12,7 @@ from typing import Protocol
 from uuid import UUID
 
 from openai import OpenAI
+from pydantic import BaseModel
 from redis import Redis
 from redis.exceptions import RedisError
 
@@ -111,6 +112,26 @@ class OpenAIProvider:
         return ModelResult(
             response.choices[0].message.content or "", model, Usage(tokens_in, tokens_out, cost)
         )
+
+    def generate_structured(
+        self, prompt: str, schema: type[BaseModel], *, complex_case: bool = False
+    ) -> ModelResult:
+        """Ask OpenAI for a Pydantic response, then leave evidence checks to the caller."""
+        model = self.settings.LLM_COMPLEX_MODEL if complex_case else self.settings.LLM_ROUTINE_MODEL
+        response = self.client.beta.chat.completions.parse(
+            model=model,
+            messages=[{"role": "user", "content": self._bounded(prompt)}],
+            response_format=schema,
+            max_completion_tokens=self.settings.LLM_OUTPUT_TOKEN_BUDGET,
+            store=False,
+        )
+        parsed = response.choices[0].message.parsed
+        if parsed is None:
+            raise ValueError("Structured model response was empty or refused.")
+        tokens_in = response.usage.prompt_tokens if response.usage else 0
+        tokens_out = response.usage.completion_tokens if response.usage else 0
+        cost = (tokens_in * self.settings.LLM_INPUT_USD_PER_MILLION + tokens_out * self.settings.LLM_OUTPUT_USD_PER_MILLION) / 1_000_000
+        return ModelResult(parsed.model_dump_json(), model, Usage(tokens_in, tokens_out, cost))
 
     def embed(self, text: str, *, organization_id: UUID) -> EmbeddingResult:
         value = self._bounded(text, limit=min(self.settings.LLM_INPUT_TOKEN_BUDGET, 8192))

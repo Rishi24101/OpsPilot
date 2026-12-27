@@ -80,3 +80,23 @@ def test_batch_embedding_uses_one_request_and_cached_entries() -> None:
     assert [row.vector for row in first] == [[0.1, 0.2, 0.3], [0.4, 0.5, 0.6]]
     assert all(row.cached for row in second)
     client.embeddings.create.assert_called_once()
+
+
+def test_structured_model_output_tracks_usage_without_external_requests() -> None:
+    from pydantic import BaseModel
+
+    class Answer(BaseModel):
+        status: str
+
+    client = MagicMock()
+    client.beta.chat.completions.parse.return_value = SimpleNamespace(
+        choices=[SimpleNamespace(message=SimpleNamespace(parsed=Answer(status="INCONCLUSIVE")))],
+        usage=SimpleNamespace(prompt_tokens=12, completion_tokens=4),
+    )
+    with patch("app.services.model_provider.OpenAI", return_value=client):
+        provider = OpenAIProvider(settings(), MagicMock())
+        result = provider.generate_structured("Investigate token=secret123", Answer, complex_case=True)
+    assert result.model == settings().LLM_COMPLEX_MODEL
+    assert result.usage.input_tokens == 12
+    assert result.usage.estimated_usd == 0.00002
+    assert "secret123" not in str(client.beta.chat.completions.parse.call_args)

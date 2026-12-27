@@ -7,8 +7,8 @@ import asyncio
 from pathlib import Path
 from uuid import UUID
 
-from app.api.v1.endpoints.knowledge_base import get_knowledge_service
 from app.db.session import dispose_db_engine
+from app.dependencies.knowledge import get_knowledge_service
 from app.services.knowledge_base import DOC_TYPES
 from app.services.knowledge_processing import EXTENSIONS, MAX_DOCUMENT_BYTES
 

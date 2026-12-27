@@ -100,15 +100,17 @@ For any phase deliverable to be certified as complete, it must satisfy the follo
 ---
 
 ### Phase 07 – LangGraph Multi-Agent Investigation Engine
-- [ ] LangGraph `StateGraph` initializes with strongly-typed `InvestigationState` and `RedisSaver` checkpointer persistence.
-- [ ] Supervisor Agent routes execution to Triage Agent, which scopes time window and blast radius.
-- [ ] Log Analysis, Metric Analysis, and Trace Analysis Agents execute **in parallel** via independent async branches.
-- [ ] Explicit synchronization barrier node `sync_telemetry` joins parallel telemetry branches before routing to Deployment Analysis.
-- [ ] Root Cause Analysis (RCA) Agent synthesizes evidence, queries RAG knowledge base, and outputs distinct Observed Facts, Correlations, Hypotheses, and Epistemic Status (`PROVISIONAL`, `VERIFIED`, `INCONCLUSIVE`).
-- [ ] Conditional routing and retry policy: Iteration count bounded to $\le 3$; transitions to `INCONCLUSIVE` / `ESCALATED` upon timeout or missing evidence.
-- [ ] Zero arbitrary code execution: Agent prompts strictly produce validated Pydantic JSON schemas.
+- [x] LangGraph `StateGraph` initializes with strongly-typed `InvestigationState` and plain Redis 7 checkpoint persistence; live Redis verification pending.
+- [x] Supervisor routes execution to Triage, which scopes the time window and first-level service dependency blast radius.
+- [x] Log, Metric, and Trace Analysis execute in parallel via independent async branches in offline graph tests.
+- [x] Explicit `sync_telemetry` barrier joins parallel telemetry branches before Deployment Analysis.
+- [x] RCA synthesizes evidence, queries RAG, and outputs distinct Observed Facts, Correlations, Hypotheses, and epistemic status in offline tests.
+- [x] Knowledge retrieval agent returns cited Phase 06 chunks and resolved incident references; verifier rejects unknown IDs and unsupported numeric observations in offline tests.
+- [x] Authenticated API starts, lists, inspects and cancels runs, with durable evidence, findings, citations and usage fields. Live PostgreSQL/Celery/Redis validation remains pending.
+- [x] Conditional retries are bounded to three cycles and timeouts produce an `INCONCLUSIVE` report.
+- [x] Model output is validated against Pydantic schemas and cannot execute arbitrary code.
 - [ ] Checkpoint pause & resume: Graph pauses at `interrupt_before=["execute_remediation"]` and reliably resumes via `app.ainvoke(None, config=config)` after human approval.
-- [ ] Server-Sent Events (SSE) stream emits sanitized auditable timeline events (agent activity, tool calls, inputs, outputs, evidence, explanations); private LLM chain-of-thought tokens are strictly suppressed.
+- [x] SSE emits sanitized agent activity, tool query scopes, and evidence summaries with allowlisted fields; private reasoning is suppressed in offline tests.
 - [ ] Full automated investigation completes within 90 seconds.
 - [ ] Test Requirements: End-to-end multi-agent test against mock observability fixtures evaluating RCA accuracy, schema adherence, and interruption/resumption mechanics.
 

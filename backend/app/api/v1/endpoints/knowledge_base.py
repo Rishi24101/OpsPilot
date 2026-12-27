@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from functools import lru_cache
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -13,14 +12,14 @@ from sqlalchemy import select
 from app.core.config import get_settings
 from app.db.session import set_tenant_context
 from app.dependencies.auth import DbSession
+from app.dependencies.knowledge import get_knowledge_service
 from app.dependencies.rbac import Permission, require_permission
 from app.models.incident import Incident, IncidentEvent
 from app.models.telemetry import TelemetryService
 from app.models.user import User
-from app.repositories.knowledge import QdrantKnowledgeStore
-from app.repositories.knowledge_catalog import CatalogEntry, PostgresKnowledgeCatalog
+from app.repositories.knowledge_catalog import CatalogEntry
 from app.services.knowledge_base import KnowledgeService
-from app.services.model_provider import OpenAIProvider, redact
+from app.services.model_provider import redact
 
 router = APIRouter(prefix="/knowledge-base", tags=["Knowledge Base"])
 DocType = Literal["runbook", "post_mortem", "architecture", "rollback_sop", "troubleshooting", "incident_report"]
@@ -48,28 +47,6 @@ class SearchInput(BaseModel):
     similarity_threshold: float = Field(default=0, ge=0, le=1)
     rerank: bool = True
     context_chars: int = Field(default=12000, ge=500, le=50000)
-
-
-@lru_cache(maxsize=1)
-def get_knowledge_service() -> KnowledgeService:
-    """Production wiring fails if Qdrant or OpenAI is unavailable."""
-    settings = get_settings()
-    key = settings.QDRANT_API_KEY
-    return KnowledgeService(
-        QdrantKnowledgeStore(
-            url=settings.QDRANT_URL,
-            api_key=key.get_secret_value() if key else None,
-            collection=settings.QDRANT_COLLECTION,
-            dimensions=settings.EMBEDDING_DIMENSIONS,
-            timeout=settings.QDRANT_TIMEOUT_SECONDS,
-        ),
-        OpenAIProvider(settings),
-        dimensions=settings.EMBEDDING_DIMENSIONS,
-        catalog=PostgresKnowledgeCatalog(),
-        chunk_words=settings.KNOWLEDGE_CHUNK_WORDS,
-        chunk_overlap=settings.KNOWLEDGE_CHUNK_OVERLAP,
-        semantic_chunking=settings.KNOWLEDGE_SEMANTIC_CHUNKING,
-    )
 
 
 def _entry_view(entry: CatalogEntry) -> dict[str, object]:

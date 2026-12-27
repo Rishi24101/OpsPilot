@@ -1,5 +1,19 @@
 # OpsPilot – Multi-Agent Investigation Architecture (LangGraph)
 
+## Implemented investigation engine (December 2026)
+
+The runtime graph is `START → supervisor → triage → {log_analysis, metric_analysis, trace_analysis} → sync_telemetry → deployment_analysis → knowledge_retrieval → rca_synthesis → evidence_verification → completion → END`. An inconclusive report loops to supervisor up to `INVESTIGATION_MAX_CYCLES`. The graph has a recursion bound, per-tool timeout and overall deadline. The supervisor selects log and metric agents by default, adds trace and deployment agents for high severity or relevant symptoms, and broadens the second cycle. The parallel branches always join before synthesis, including when a source fails.
+
+`InvestigationState` carries tenant, incident and investigation IDs; service, environment and blast radius; time window; selected agents; observations; agent findings; redacted knowledge references; hypotheses and confidence; errors, status and execution audit. The worker persists each graph delta in `investigation_runs` under PostgreSQL row security, with a Redis 7 LangGraph checkpoint and a sanitized SSE activity stream. Cancellation changes the database status and stops the worker at the next graph step; a late completion cannot overwrite it.
+
+The restricted read-only tools query Loki error logs, Prometheus CPU/memory/request/error/latency/database/dependency signals, Phase 04 anomaly events, Tempo traces and spans, deployment records, incident details, service topology and resolved incidents. They use tenant-scoped service identifiers and bounded result counts. Missing deployment events are reported as missing evidence. The knowledge agent calls Phase 06 hybrid retrieval and keeps document IDs, chunk IDs, source references and historical incident IDs. Logs and retrieved documents are untrusted data; agents receive no shell, unrestricted network or remediation tool.
+
+The current Phase 03 telemetry identity schema accepts the sample `user`, `product`, `order`, and `payment` services in `development`. An incident for another service or environment yields explicit unavailable telemetry evidence; the investigation does not substitute development data. Extending Phase 03 service identity and collectors is required before claiming broader production telemetry coverage.
+
+OpenAI uses `LLM_COMPLEX_MODEL` for Pydantic structured RCA output, with `LLM_INPUT_TOKEN_BUDGET`, `LLM_OUTPUT_TOKEN_BUDGET`, `LLM_TIMEOUT_SECONDS`, `LLM_MAX_RETRIES` and configured cost rates. The model receives redacted, bounded observations and citations. The deterministic verifier rejects unknown IDs, unsupported numeric claims and uncorroborated verified root causes. Malformed or timed-out model output becomes `INCONCLUSIVE`. The recorded usage includes input/output tokens and estimated USD; the actual bill depends on configured rates.
+
+The authenticated API is `/api/v1/incidents/{incident_id}/investigations`: POST starts, GET lists, `GET /{run_id}` shows status/report/usage, `GET /{run_id}/evidence` shows observations and citations, `POST /{run_id}/cancel` cancels, and `GET /{run_id}/stream?ticket=...` streams sanitized activity. RBAC uses `INVESTIGATION_RUN` for start/cancel and `INVESTIGATION_READ` for viewing. The human remediation approval interrupt remains Phase 08 scope. Live PostgreSQL, Redis, Celery, Loki, Prometheus, Tempo, Qdrant and OpenAI integrations are deferred until those services are available; no Docker service was started for offline tests.
+
 **Document Version:** 1.1.0  
 **Status:** Approved Architectural Blueprint (Phase 00 - Reviewed & Corrected)  
 **Author:** OpsPilot Engineering Architecture Team  
@@ -85,6 +99,12 @@ OpsPilot orchestrates an autonomous, stateful investigation graph using **LangGr
 ---
 
 ## 2. Investigation Shared State (`InvestigationState`)
+
+### Implemented workflow notes
+
+Phase 07 uses a typed `InvestigationState` with append reducers for evidence, audit events, and errors. The three telemetry nodes fan out after triage and join at `sync_telemetry` before deployment correlation. A Redis 7 checkpoint saver uses ordinary hashes and sorted sets because the existing Redis image does not include RedisJSON or RediSearch. Checkpoint keys are scoped to organization, incident, and run. A separate PostgreSQL `investigation_runs` row stores the final structured RCA and sanitized audit timeline. The existing single use streaming ticket authorizes SSE; the stream sends only allowlisted audit fields.
+
+The graph currently ends after RCA. Phase 08 will add the remediation recommendation, approval interrupt, execution, and verification nodes. This keeps an incomplete approval gate from appearing to authorize actions. Git and Kubernetes enrichment remain pending until deployment metadata and cluster access are connected. Offline tests cover graph fan-out, Redis-compatible checkpointing, bounded retries, and RCA evidence validation; live infrastructure integration and the 90 second target remain unverified.
 
 All agents read from and append to a centralized, immutable, versioned state object:
 

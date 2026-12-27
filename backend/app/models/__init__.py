@@ -17,6 +17,7 @@ from app.models.incident import (
     IncidentNotification,
     ServiceDependency,
 )
+from app.models.investigation import InvestigationRun
 from app.models.knowledge import KnowledgeRecord
 from app.models.organization import Organization
 from app.models.telemetry import TelemetryDeployment, TelemetryService
@@ -33,6 +34,7 @@ __all__ = [
     "IncidentEvent",
     "IncidentHistory",
     "IncidentNotification",
+    "InvestigationRun",
     "KnowledgeRecord",
     "ServiceDependency",
     "Organization",

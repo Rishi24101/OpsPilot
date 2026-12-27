@@ -118,6 +118,9 @@ class Settings(ModelSettings):
     KNOWLEDGE_CHUNK_WORDS: int = Field(default=512, ge=64, le=2048)
     KNOWLEDGE_CHUNK_OVERLAP: int = Field(default=64, ge=0, le=512)
     KNOWLEDGE_SEMANTIC_CHUNKING: bool = False
+    INVESTIGATION_MAX_CYCLES: int = Field(default=3, ge=1, le=5)
+    INVESTIGATION_MAX_SECONDS: int = Field(default=85, ge=10, le=90)
+    INVESTIGATION_TOOL_TIMEOUT_SECONDS: int = Field(default=12, ge=1, le=30)
 
     # A Phase 03 local Collector is provisioned for one trusted organization.
     TELEMETRY_ORGANIZATION_ID: UUID | None = None
