@@ -133,7 +133,7 @@ To run the Phase 01 backend, copy `.env.example` to `.env`, fill in the database
 | **Phase 06** | [RAG Knowledge Base](docs/architecture/rag-architecture.md) | Versioned multi-format ingestion, PostgreSQL catalog, Qdrant, hybrid retrieval, incident-aware search | Implemented; live PostgreSQL/Qdrant validation pending |
 | **Phase 07** | [LangGraph Investigation Engine](docs/architecture/agentic-workflow.md) | Parallel telemetry agents, RAG, evidence verification, progress API and cancellation | Implemented offline; live integration pending |
 | **Phase 08** | [Evidence-based RCA and Controlled Remediation](docs/architecture/remediation-safety.md) | Ranked hypotheses, topology analysis, human approval, allowlisted local simulation, audit and recovery checks | Implemented offline; live integrations pending |
-| **Phase 09** | React TypeScript Frontend | Single-Page Application, 12 SRE views, auditable timeline | Planned |
+| **Phase 09** | [Enterprise AIOps Frontend](frontend/README.md) | React/Vite UI, typed API client, incident/RCA/remediation workflows, demo adapter and route protection | Implemented offline; live browser/API integration pending |
 | **Phase 10** | Testing, Security & Deploy | E2E integration, evaluation benchmarks, security audit, AWS assets | Planned |
 
 OpenAI model and embedding configuration is described in the [integration guide](docs/openai-integration.md).
