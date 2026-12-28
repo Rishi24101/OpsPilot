@@ -298,6 +298,37 @@ class TelemetryStore:
             truncated=len(spans) > 500,
         )
 
+    async def search_trace_ids(
+        self, service: ServiceIdentity, window: TimeWindow, *, limit: int = 5
+    ) -> list[str]:
+        """Discover tenant-scoped trace IDs with a code-owned TraceQL selector."""
+        organization_scope(service.organization_id, self.settings)
+        limit = max(1, min(limit, 20))
+        query = (
+            '{ resource."opspilot.org_id" = "'
+            f'{service.organization_id}" && resource.service.name = "{service.name}"'
+            ' && resource."deployment.environment.name" = "development" }'
+        )
+        response = await self._json(
+            self.settings.TELEMETRY_TEMPO_URL,
+            "/api/search",
+            {
+                "q": query,
+                "start": int(window.start.timestamp()),
+                "end": int(window.end.timestamp()),
+                "limit": limit,
+            },
+        )
+        candidates = response.get("traces", [])
+        if not isinstance(candidates, list):
+            raise ExternalServiceError("Tempo returned an unexpected search response.")
+        return [
+            trace_id
+            for row in candidates[:limit]
+            if isinstance(row, dict)
+            and (trace_id := bounded_id(row.get("traceID"), 16)) is not None
+        ]
+
     async def errors(self, service: ServiceIdentity, window: TimeWindow) -> ErrorSummary:
         logs = await self.logs(service, window, limit=MAX_LOGS, mode="errors")
         return ErrorSummary(

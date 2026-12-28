@@ -30,11 +30,32 @@ from functools import lru_cache
 from typing import Literal
 from uuid import UUID
 
-from pydantic import AliasChoices, Field, field_validator, model_validator
+from pydantic import AliasChoices, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class Settings(BaseSettings):
+class ModelSettings(BaseSettings):
+    """Model policy can be validated independently of database configuration."""
+
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    OPENAI_API_KEY: SecretStr | None = Field(default=None, repr=False)
+    LLM_ROUTINE_MODEL: str = "gpt-4.1-mini"
+    LLM_COMPLEX_MODEL: str = "gpt-4.1"
+    EMBEDDING_MODEL: str = "text-embedding-3-small"
+    EMBEDDING_DIMENSIONS: int = Field(default=1536, ge=1, le=3072)
+    LLM_INPUT_TOKEN_BUDGET: int = Field(default=4096, ge=1, le=100000)
+    LLM_OUTPUT_TOKEN_BUDGET: int = Field(default=1024, ge=1, le=16384)
+    LLM_MAX_TOOL_CALLS: int = Field(default=4, ge=0, le=20)
+    LLM_TIMEOUT_SECONDS: float = Field(default=30, ge=1, le=120)
+    LLM_MAX_RETRIES: int = Field(default=2, ge=0, le=5)
+    EMBEDDING_CACHE_TTL_SECONDS: int = Field(default=86400, ge=60, le=2592000)
+    LLM_INPUT_USD_PER_MILLION: float = Field(default=0, ge=0)
+    LLM_OUTPUT_USD_PER_MILLION: float = Field(default=0, ge=0)
+    EMBEDDING_USD_PER_MILLION: float = Field(default=0, ge=0)
+
+
+class Settings(ModelSettings):
     """
     Application settings loaded from environment variables or .env.
 
@@ -89,6 +110,20 @@ class Settings(BaseSettings):
     # Redis (ADR-001: Redis 7 for cache, broker, pub/sub, and stream buffering)
     # -------------------------------------------------------------------------
     REDIS_URL: str = "redis://localhost:6379/0"
+    QDRANT_URL: str = "http://localhost:6333"
+    QDRANT_API_KEY: SecretStr | None = Field(default=None, repr=False)
+    QDRANT_COLLECTION: str = "opspilot_knowledge_base"
+    QDRANT_TIMEOUT_SECONDS: int = Field(default=10, ge=1, le=120)
+    KNOWLEDGE_MAX_FILE_BYTES: int = Field(default=5242880, ge=1024, le=5242880)
+    KNOWLEDGE_CHUNK_WORDS: int = Field(default=512, ge=64, le=2048)
+    KNOWLEDGE_CHUNK_OVERLAP: int = Field(default=64, ge=0, le=512)
+    KNOWLEDGE_SEMANTIC_CHUNKING: bool = False
+    INVESTIGATION_MAX_CYCLES: int = Field(default=3, ge=1, le=5)
+    INVESTIGATION_MAX_SECONDS: int = Field(default=85, ge=10, le=90)
+    INVESTIGATION_TOOL_TIMEOUT_SECONDS: int = Field(default=12, ge=1, le=30)
+    SIMULATED_REMEDIATION_ENABLED: bool = False
+    REMEDIATION_EXECUTION_TIMEOUT_SECONDS: float = Field(default=10, ge=1, le=60)
+    REMEDIATION_APPROVAL_MINUTES: int = Field(default=30, ge=1, le=120)
 
     # A Phase 03 local Collector is provisioned for one trusted organization.
     TELEMETRY_ORGANIZATION_ID: UUID | None = None

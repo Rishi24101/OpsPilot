@@ -1,5 +1,17 @@
 # OpsPilot – RAG Knowledge Base Architecture
 
+## Implemented retrieval pipeline (December 2026)
+
+Curated Markdown, TXT, JSON, YAML, and text-based PDF documents are validated in memory (5 MiB file limit, 100 PDF pages, UTF-8 text and safe YAML parsing). The ingestion service computes SHA-256 over original bytes, rejects duplicate active content within a tenant, redacts secrets and personal identifiers, and writes a versioned record to PostgreSQL. The record tracks pending, indexed, indexing or failed status. A failed embedding or vector operation leaves a visible failed status for retry. Re-indexing uses the stored redacted text; deleting a document removes both vectors and catalog versions.
+
+Heading-aware splitting preserves section paths; large sections use bounded word windows with overlap. Optional semantic splitting uses adjacent sentence embedding similarity (`KNOWLEDGE_SEMANTIC_CHUNKING=true`) and is disabled by default because it adds API cost. Every Qdrant chunk retains organization, document and chunk IDs, title, source path and heading, document type, service names, environment, incident category, version and indexing timestamp. OpenAI `text-embedding-3-small` defaults to 1536 dimensions. Uncached embeddings are batched in groups of 64; Redis caches tenant/model/dimension/content-hash results. The OpenAI SDK handles bounded retries, rate limits and timeouts using the shared model settings.
+
+Search obtains tenant-filtered dense matches from Qdrant and computes BM25 over a bounded scan of up to 1000 tenant chunks. It combines ranked lists with reciprocal rank fusion (`k=60`), optionally boosts dense matches, applies document/service/environment/category filters, deduplicates identical text, and limits assembled context size. `similarity_threshold` filters dense candidate scores when positive. Scores returned by hybrid search are fused relevance scores. The scan bound keeps costs predictable but a larger catalog will need a dedicated sparse index. Qdrant local mode and in-memory adapters support tests without Docker; production wiring always selects PostgreSQL, Qdrant and OpenAI.
+
+The authenticated API prefix is `/api/v1/knowledge-base`. `POST /documents` accepts the existing Markdown JSON contract. `POST /documents/upload` accepts raw file bytes and query fields `document_id`, `filename`, `title`, `doc_type`, repeatable `service_name`, and optional `version`, `environment`, `incident_category`; it streams with a strict size cap and does not write a temporary file. `GET /documents` lists current versions; `GET /documents/{id}` supports optional `version`; `GET /documents/{id}/status` reports indexing; `DELETE /documents/{id}` removes all versions and vectors; `POST /documents/{id}/reindex` rebuilds current vectors; `POST /search` accepts query, filters, limit, threshold, rerank and context limit. `POST /incidents/{id}/search` derives a query from the incident description and anomaly explanations, and includes up to five resolved incidents for the same service. Authentication supplies the tenant; clients cannot choose one.
+
+Files in `docs/knowledge/` are fictional seed material for the sample `user`, `product`, `order`, and `payment` services. Index them explicitly with `python -m app.services.ingest_knowledge <file> --organization-id <UUID> --document-id <ID> --doc-type <TYPE> --service <NAME> --title <TITLE>`. They are never loaded automatically. Retrieved text is untrusted evidence and must not be treated as an instruction to execute. Live PostgreSQL migration, remote Qdrant and OpenAI availability have not been validated while Docker and external services are unavailable.
+
 **Document Version:** 1.1.0  
 **Status:** Approved Architectural Blueprint (Phase 00 - Reviewed & Corrected)  
 **Author:** OpsPilot Engineering Architecture Team  
@@ -69,8 +81,7 @@ A critical architectural failure mode in naive AI observability systems is dumpi
 |                      v                                       v                                        |
 |              [To: RCA Agent]                        [To: Remediation Agent]                          |
 |                                                                                                      |
-|  * Note: Hybrid BM25 Lexical Search & Cross-Encoder Reranking are architected as optional            |
-|    future improvements for Phase 06 enhancement.                                                     |
+|  * Current hybrid retrieval uses bounded BM25 and reciprocal rank fusion; cross-encoder is optional.  |
 +------------------------------------------------------------------------------------------------------+
 ```
 
@@ -163,15 +174,20 @@ search_results = await qdrant_client.search(
 
 ---
 
-## 5. Optional Future Enhancements (Phase 06 Scope)
+## 5. Future scaling options
 
-The initial implementation deploys the clean, reliable dense retrieval pipeline detailed above. The architecture is prepared to support two advanced retrieval enhancements in Phase 06:
-1. **Hybrid Search (Dense + Sparse BM25):** Integrating sparse keyword representations (via Qdrant sparse vectors or SPLADE) to optimize exact matching for obscure error codes and configuration keys.
-2. **Cross-Encoder Reranking:** Adding a lightweight cross-encoder reranker (`bge-reranker-large` or Cohere Rerank API) to re-score the top 10 search candidates down to the top 3 chunks.
+1. **Large-catalog sparse search:** Move bounded BM25 scanning to a dedicated sparse index when per-tenant catalogs exceed the configured scan limit.
+2. **Cross-encoder reranking:** Benchmark a separate reranker before adding another provider and cost surface.
 
 ---
 
 ## 6. Context Assembly & Grounding Protocol
+
+### Implemented Phase 06 pipeline
+
+`app.services.knowledge_processing` validates and parses documents. `app.services.knowledge_base` chunks, embeds and retrieves them. `app.repositories.knowledge` creates or validates the 1536-dimensional cosine collection, indexes tenant and filter fields, and applies `organization_id` as a mandatory Qdrant pre-filter. The authenticated API derives organization identity from the current user; clients cannot choose a tenant. Each hit carries a deterministic chunk ID and source provenance. In-memory storage is injected only by tests.
+
+The implementation uses dense plus bounded BM25 retrieval. It does not claim live Qdrant/OpenAI latency or relevance metrics until those services are available. Curated documents must be reviewed before ingestion because regex redaction cannot cover all sensitive material.
 
 When retrieved runbook chunks are injected into LLM prompts for the RCA and Remediation Recommendation Agents, each chunk is formatted with rigorous provenance tags:
 

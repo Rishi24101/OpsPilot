@@ -26,6 +26,24 @@ x-runtime-environment: &runtime-environment
   CORS_ORIGINS: '${CORS_ORIGINS:-["http://localhost:3000","http://localhost:5173"]}'
   CORS_ALLOW_CREDENTIALS: ${CORS_ALLOW_CREDENTIALS:-true}
   LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  LLM_ROUTINE_MODEL: ${LLM_ROUTINE_MODEL:-gpt-4.1-mini}
+  LLM_COMPLEX_MODEL: ${LLM_COMPLEX_MODEL:-gpt-4.1}
+  EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+  EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-1536}
+  LLM_INPUT_TOKEN_BUDGET: ${LLM_INPUT_TOKEN_BUDGET:-4096}
+  LLM_OUTPUT_TOKEN_BUDGET: ${LLM_OUTPUT_TOKEN_BUDGET:-1024}
+  LLM_MAX_TOOL_CALLS: ${LLM_MAX_TOOL_CALLS:-4}
+  LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-30}
+  LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-2}
+  EMBEDDING_CACHE_TTL_SECONDS: ${EMBEDDING_CACHE_TTL_SECONDS:-86400}
+  LLM_INPUT_USD_PER_MILLION: ${LLM_INPUT_USD_PER_MILLION:-0}
+  LLM_OUTPUT_USD_PER_MILLION: ${LLM_OUTPUT_USD_PER_MILLION:-0}
+  EMBEDDING_USD_PER_MILLION: ${EMBEDDING_USD_PER_MILLION:-0}
+  QDRANT_URL: http://qdrant:6333
+  QDRANT_API_KEY: ${QDRANT_API_KEY:-}
+  QDRANT_COLLECTION: ${QDRANT_COLLECTION:-opspilot_knowledge_base}
+  QDRANT_TIMEOUT_SECONDS: ${QDRANT_TIMEOUT_SECONDS:-10}
 
 x-api-build: &api-build
   context: ./backend
@@ -77,6 +95,19 @@ services:
         limits:
           memory: 256M
           cpus: "0.50"
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${QDRANT_PORT:-6333}:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.75"
 
   migrate:
     build: *api-build
@@ -136,4 +167,6 @@ volumes:
   postgres_data:
     driver: local
   redis_data:
+    driver: local
+  qdrant_data:
     driver: local

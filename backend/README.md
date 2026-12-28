@@ -2,6 +2,26 @@
 
 FastAPI modular monolith backend for OpsPilot (Python 3.11+, SQLAlchemy 2.x async with `asyncpg`, PostgreSQL 16, and Alembic migrations).
 
+## Operational knowledge (Phase 06)
+
+Authenticated knowledge endpoints accept Markdown, TXT, JSON, YAML and PDF files up to 5 MiB. `POST /api/v1/knowledge-base/documents` keeps the JSON Markdown contract; `POST /api/v1/knowledge-base/documents/upload` accepts raw file bytes and metadata query parameters. `GET /documents`, `GET /documents/{id}`, `GET /documents/{id}/status`, `DELETE /documents/{id}`, and `POST /documents/{id}/reindex` manage the versioned catalog. `POST /search` combines dense Qdrant and BM25 keyword results. `POST /incidents/{id}/search` builds a query from the authenticated tenant's incident and returns relevant knowledge plus resolved historical incidents. Paths in this paragraph are relative to `/api/v1/knowledge-base`. ADMIN and SRE_LEAD can write; existing knowledge-read roles can search and list.
+
+PostgreSQL stores redacted document content and version/index status. Qdrant stores redacted chunks and vectors. Production requires both; test fixtures inject in-memory adapters. See [RAG architecture](../docs/architecture/rag-architecture.md) for contracts, filters and limits. PostgreSQL and remote Qdrant have not been tested live without infrastructure.
+
+Set `OPENAI_API_KEY`, `QDRANT_URL`, and optionally `QDRANT_API_KEY` in the environment. The collection uses 1536-dimensional `text-embedding-3-small` vectors. Existing collections with different dimensions or distance fail closed. No sample data or mock service is selected by production wiring.
+
+For a reviewed repository document, run `python -m app.services.ingest_knowledge ../docs/knowledge/orders-database-runbook.md --organization-id <uuid> --document-id order-pool --doc-type runbook --service order --title "Order pool recovery"` from `backend`, replacing the tenant placeholder. The command reads only the file you name. Re-indexing replaces prior chunks for that tenant and document ID. Documents must be reviewed before ingestion; the redactor masks common secrets and identifiers, but cannot guarantee removal of every sensitive detail.
+
+Network-free tests inject the in-memory store and a deterministic embedding fixture. Live PostgreSQL, Redis, Qdrant server, and OpenAI integration remain unverified while infrastructure is unavailable.
+
+## Incident investigations (Phase 07)
+
+`POST /api/v1/incidents/{incident_id}/investigations` queues one active run per incident through Celery. `GET` on the same path lists runs; `GET /{run_id}` returns durable status, structured RCA, usage and activity; `GET /{run_id}/evidence` returns observations, findings and citations; `POST /{run_id}/cancel` requests cooperative cancellation. Those short paths are relative to the investigation collection. A single use streaming ticket from the existing auth endpoint opens `GET /{run_id}/stream?ticket=...`; the SSE stream emits allowlisted, redacted activity and terminal events. No model reasoning trace is streamed.
+
+The LangGraph workflow runs supervisor and triage nodes, queries Loki, Prometheus, and Tempo in parallel, joins the branches, checks deployment events, retrieves Phase 06 RAG and resolved incidents, synthesizes a typed RCA report, then verifies cited observations. The verifier rejects unknown evidence and fabricated measurements; `VERIFIED` requires two independent telemetry sources. Inconclusive cases retry up to `INVESTIGATION_MAX_CYCLES` and stop at `INVESTIGATION_MAX_SECONDS`. Inconclusive runs create an incident notification. A plain Redis 7 checkpoint adapter persists graph state without RedisJSON or RediSearch. PostgreSQL stores progress, evidence, findings, citations, model usage and the final report under RLS. Cancellation is checked between graph nodes.
+
+The deployment node currently correlates imported deployment events and versions. Git commit and Kubernetes rollout enrichment require connected source credentials and cluster data and are not claimed as verified. The human approval interrupt and remediation execution belong to Phase 08. Live Celery, PostgreSQL, Redis, Tempo, Loki, Prometheus, Qdrant, and OpenAI execution has not been tested while infrastructure is unavailable.
+
 ---
 
 ## 1. Local Backend Setup
@@ -242,6 +262,8 @@ The stack starts PostgreSQL and Redis, runs `alembic upgrade head` in the one-sh
 ---
 
 ## 9. Running Tests
+
+Phase 08 RCA, approval, and remediation architecture is documented in [the remediation safety guide](../docs/architecture/remediation-safety.md). Migration `0009` adds plans and append-only audit records. `SIMULATED_REMEDIATION_ENABLED` defaults to false; even when enabled, it has no effect outside development and test. The production adapter fails closed until explicitly implemented and configured.
 
 ```powershell
 # From d:\OpsPilot\backend

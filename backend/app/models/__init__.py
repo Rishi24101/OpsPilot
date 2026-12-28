@@ -17,7 +17,10 @@ from app.models.incident import (
     IncidentNotification,
     ServiceDependency,
 )
+from app.models.investigation import InvestigationRun
+from app.models.knowledge import KnowledgeRecord
 from app.models.organization import Organization
+from app.models.remediation import RemediationAuditRow, RemediationPlanRow
 from app.models.telemetry import TelemetryDeployment, TelemetryService
 from app.models.user import User, UserRole
 from app.models.user_session import UserSession
@@ -32,8 +35,12 @@ __all__ = [
     "IncidentEvent",
     "IncidentHistory",
     "IncidentNotification",
+    "InvestigationRun",
+    "KnowledgeRecord",
     "ServiceDependency",
     "Organization",
+    "RemediationAuditRow",
+    "RemediationPlanRow",
     "TelemetryDeployment",
     "TelemetryService",
     "User",

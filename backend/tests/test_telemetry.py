@@ -125,3 +125,22 @@ async def test_query_rejects_oversized_store_response(monkeypatch: pytest.Monkey
             await TelemetryStore(client, get_settings()).logs(
                 service, TimeWindow.recent(5), limit=10
             )
+
+
+async def test_tempo_search_uses_bounded_tenant_traceql(monkeypatch: pytest.MonkeyPatch) -> None:
+    service = identity()
+    monkeypatch.setenv("TELEMETRY_ORGANIZATION_ID", str(service.organization_id))
+    trace_id = uuid4().hex
+
+    def query(request: httpx.Request) -> httpx.Response:
+        expression = request.url.params["q"]
+        assert f'resource."opspilot.org_id" = "{service.organization_id}"' in expression
+        assert 'resource.service.name = "order"' in expression
+        assert request.url.params["limit"] == "5"
+        return httpx.Response(200, json={"traces": [{"traceID": trace_id}, {"traceID": "invalid"}]})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(query)) as client:
+        found = await TelemetryStore(client, get_settings()).search_trace_ids(
+            service, TimeWindow.recent(5)
+        )
+        assert found == [trace_id]

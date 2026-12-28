@@ -49,7 +49,7 @@ class TestModelMetadataAndSchema:
     def test_models_registered_on_base_metadata(self) -> None:
         assert "organizations" in Base.metadata.tables
         assert "users" in Base.metadata.tables
-        # Ensure future-phase tables are not prematurely defined in Step 3
+        # Ensure all implemented tables are discoverable by Alembic.
         assert set(Base.metadata.tables.keys()) == {
             "organizations",
             "users",
@@ -66,6 +66,10 @@ class TestModelMetadataAndSchema:
             "incident_comments",
             "incident_correlations",
             "incident_notifications",
+            "knowledge_records",
+            "investigation_runs",
+            "remediation_plans",
+            "remediation_audit",
         }
 
     def test_organization_table_columns_and_indexes(self) -> None:

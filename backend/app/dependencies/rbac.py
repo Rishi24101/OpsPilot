@@ -39,6 +39,8 @@ class Permission(StrEnum):
     INCIDENT_READ = "incident:read"
     INVESTIGATION_RUN = "investigation:run"
     INVESTIGATION_READ = "investigation:read"
+    KNOWLEDGE_READ = "knowledge:read"
+    KNOWLEDGE_WRITE = "knowledge:write"
     REMEDIATION_APPROVE = "remediation:approve"
     REMEDIATION_EXECUTE = "remediation:execute"
     REMEDIATION_REJECT = "remediation:reject"
@@ -56,6 +58,8 @@ ROLE_PERMISSIONS: dict[UserRole, frozenset[Permission]] = {
             Permission.INCIDENT_READ,
             Permission.INVESTIGATION_RUN,
             Permission.INVESTIGATION_READ,
+            Permission.KNOWLEDGE_READ,
+            Permission.KNOWLEDGE_WRITE,
             Permission.REMEDIATION_APPROVE,
             Permission.REMEDIATION_REJECT,
             Permission.AUDIT_READ,
@@ -69,6 +73,7 @@ ROLE_PERMISSIONS: dict[UserRole, frozenset[Permission]] = {
             Permission.INCIDENT_READ,
             Permission.INVESTIGATION_RUN,
             Permission.INVESTIGATION_READ,
+            Permission.KNOWLEDGE_READ,
             Permission.REMEDIATION_EXECUTE,
             Permission.REMEDIATION_REJECT,
         }
@@ -79,6 +84,7 @@ ROLE_PERMISSIONS: dict[UserRole, frozenset[Permission]] = {
             Permission.SERVICE_READ,
             Permission.INCIDENT_READ,
             Permission.INVESTIGATION_READ,
+            Permission.KNOWLEDGE_READ,
         }
     ),
 }
