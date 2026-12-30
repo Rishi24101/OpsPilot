@@ -10,6 +10,45 @@
 
 ---
 
+## No-Docker quick start
+
+The standalone demo runs the existing FastAPI backend and React frontend on Windows. It does not start Docker, PostgreSQL, Redis, Qdrant, Celery, or the sample commerce containers. Synthetic telemetry, knowledge and incidents live only in backend process memory.
+
+```powershell
+cd D:\OpsPilot
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Start-Demo.ps1
+```
+
+Open the UI at **http://127.0.0.1:5173** and API documentation at **http://127.0.0.1:8000/api/v1/docs**. The script uses an existing complete `.venv` on D, keeps temporary files and npm cache under `D:\OpsPilot\tmp`, and stops its backend process when the frontend exits. It does not install packages. If dependencies are absent, see [standalone setup](docs/standalone-demo.md) for safe installation commands and separate-terminal options.
+
+1. Sign in with any nonempty email and password, keeping the **SRE Lead** preview role. Open **Failure scenarios** and inject one of eight fictional failures.
+2. Open the created incident, inspect logs and metrics in Observability, then **Start investigation**. Review cited evidence and the provisional RCA.
+3. In Remediation, **Propose plan** and **Request approval**. Sign out, sign in as **Admin**, approve the plan with its hash and typed service confirmation, then execute the allowlisted simulated action.
+4. Inspect recovery verification, the resolved incident, audit history and downloadable report. The same user cannot approve their own proposal.
+
+```mermaid
+flowchart LR
+  F[Scenario injection] --> T[Correlated telemetry]
+  T --> A[Anomaly event]
+  A --> I[Incident]
+  I --> V[Evidence and knowledge retrieval]
+  V --> R[Ranked RCA]
+  R --> P[Allowlisted plan]
+  P --> H[Human approval]
+  H --> X[Simulated execution]
+  X --> C[Recovery check and report]
+```
+
+| Runtime | Storage and providers | Required configuration |
+| --- | --- | --- |
+| `demo` | Process-local incidents, telemetry, documents, deterministic investigation, simulated remediation | `APP_ENV=demo`; scripts set frontend `VITE_DATA_MODE=backend-demo` |
+| `development` | Configured PostgreSQL/Redis/Qdrant/observability; OpenAI only when configured | `DATABASE_URL`, `JWT_SECRET_KEY`; configure each integration used |
+| `production` | Real configured services; no mock fallback | `DATABASE_URL`, `JWT_SECRET_KEY`, `OPENAI_API_KEY`, `TELEMETRY_ORGANIZATION_ID`, explicit `REDIS_URL` and `QDRANT_URL` |
+
+The older browser-only fixture mode remains available with `VITE_DATA_MODE=demo`; it does not call the backend. `backend-demo` uses actual HTTP API workflows and displays the Demo Mode label. Restarting the backend clears all demo sessions, incidents, plans and uploaded documents. Simulation verifies fresh in-memory signals, not real infrastructure recovery. Live infrastructure integration remains unverified without those services.
+
+---
+
 ## 1. Executive Summary & Vision
 
 Modern cloud microservice architectures generate hundreds of thousands of logs, metrics, and distributed traces during operational outages. On-call Site Reliability Engineers (SREs) face alert fatigue, siloed telemetry tools, and high cognitive load, driving Mean Time to Resolution (MTTR) into hours and increasing the risk of rushed, destructive manual fixes.
@@ -134,7 +173,7 @@ To run the Phase 01 backend, copy `.env.example` to `.env`, fill in the database
 | **Phase 07** | [LangGraph Investigation Engine](docs/architecture/agentic-workflow.md) | Parallel telemetry agents, RAG, evidence verification, progress API and cancellation | Implemented offline; live integration pending |
 | **Phase 08** | [Evidence-based RCA and Controlled Remediation](docs/architecture/remediation-safety.md) | Ranked hypotheses, topology analysis, human approval, allowlisted local simulation, audit and recovery checks | Implemented offline; live integrations pending |
 | **Phase 09** | [Enterprise AIOps Frontend](frontend/README.md) | React/Vite UI, typed API client, incident/RCA/remediation workflows, demo adapter and route protection | Implemented offline; live browser/API integration pending |
-| **Phase 10** | Testing, Security & Deploy | E2E integration, evaluation benchmarks, security audit, AWS assets | Planned |
+| **Phase 10** | [Standalone Demo and End-to-End Integration](docs/standalone-demo.md) | No-Docker backend demo API, correlated failure scenarios, recovery workflow and Windows scripts | Implemented offline; live infrastructure validation pending |
 
 OpenAI model and embedding configuration is described in the [integration guide](docs/openai-integration.md).
 

@@ -1,4 +1,4 @@
-import { apiBase, demoMode, json, query, request } from './client'
+import { apiBase, backendDemoMode, fixtureMode, json, query, request } from './client'
 import { demo } from './demo'
 import type { Activity, Audit, Document, ErrorSummary, Incident, IncidentReport, Investigation, InvestigationEvidence, InvestigationSummary, Log, MetricName, MetricResult, Plan, RCA, SearchResult, Service, ServiceHealth, Session, Trace, User } from './types'
 
@@ -43,8 +43,8 @@ const planPath = (id: string, plan: string) => `${incidentPath(id)}/remediation/
 const telemetryPath = (service: string) => `/telemetry/services/${encodeURIComponent(service)}`
 const windowParams = (minutes: number) => query({ start: new Date(Date.now() - minutes * 60_000).toISOString(), end: new Date().toISOString() })
 
-export const api: Gateway = demoMode ? demo : {
-  login: (email, password) => request('/auth/login', json('POST', { email, password })),
+export const api: Gateway = fixtureMode ? demo : {
+  login: (email, password, role) => request('/auth/login', json('POST', backendDemoMode ? { email, password, role } : { email, password })),
   me: () => request('/auth/me'),
   services: () => request('/services'),
   dependencies: id => request(`/services/${id}/dependencies`),
@@ -98,4 +98,14 @@ export const api: Gateway = demoMode ? demo : {
       })
     }
   },
+}
+
+export type DemoScenario = { key: string; title: string; service: string; severity: string; cause: string }
+export async function demoScenarios(): Promise<DemoScenario[]> {
+  if (!backendDemoMode) throw new Error('Backend demo mode is not enabled.')
+  return request('/demo/scenarios')
+}
+export async function injectDemoScenario(key: string, idempotencyKey: string): Promise<{ incident_id: string; correlation_id: string }> {
+  if (!backendDemoMode) throw new Error('Backend demo mode is not enabled.')
+  return request(`/demo/scenarios/${encodeURIComponent(key)}/inject`, json('POST', { idempotency_key: idempotencyKey }))
 }

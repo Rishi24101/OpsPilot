@@ -27,6 +27,7 @@ ADR-011  Resource-aware local Docker Compose profiles.
 from __future__ import annotations
 
 from functools import lru_cache
+from secrets import token_urlsafe
 from typing import Literal
 from uuid import UUID
 
@@ -78,7 +79,7 @@ class Settings(ModelSettings):
     # -------------------------------------------------------------------------
     APP_NAME: str = "OpsPilot"
     APP_VERSION: str = "0.1.0"
-    APP_ENV: Literal["development", "test", "staging", "production"] = "development"
+    APP_ENV: Literal["demo", "development", "test", "staging", "production"] = "development"
     DEBUG: bool = Field(
         default=False,
         validation_alias=AliasChoices("OPSPILOT_DEBUG", "DEBUG"),
@@ -97,7 +98,7 @@ class Settings(ModelSettings):
     # TEST_DATABASE_URL isolates automated test runs from the dev database.
     # Alembic migrations use a synchronous URL derived via sync_database_url.
     # -------------------------------------------------------------------------
-    DATABASE_URL: str  # Required
+    DATABASE_URL: str | None = None  # Required outside standalone demo mode
     TEST_DATABASE_URL: str | None = None  # Optional; used in pytest
     MIGRATION_DATABASE_URL: str | None = None  # Optional schema-owner URL for Alembic
 
@@ -141,7 +142,7 @@ class Settings(ModelSettings):
     # ADR-010: HS256 exclusively. Asymmetric key support is Phase 10 scope.
     # Access tokens are short-lived (15 min default).
     # -------------------------------------------------------------------------
-    JWT_SECRET_KEY: str  # Required
+    JWT_SECRET_KEY: str = Field(default_factory=lambda: token_urlsafe(48))
     JWT_ALGORITHM: str = "HS256"
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=15, ge=1, le=60)
 
@@ -165,7 +166,7 @@ class Settings(ModelSettings):
 
     @field_validator("DATABASE_URL", mode="before")
     @classmethod
-    def _coerce_database_url(cls, value: object) -> str:
+    def _coerce_database_url(cls, value: object) -> str | None:
         """
         Ensure DATABASE_URL uses the asyncpg driver scheme required by
         SQLAlchemy's create_async_engine.
@@ -176,6 +177,8 @@ class Settings(ModelSettings):
 
         Rejects all other schemes (MySQL, SQLite, etc.).
         """
+        if value is None or value == "":
+            return None
         return cls._validate_postgres_async_url(value, field_name="DATABASE_URL")
 
     @field_validator("TEST_DATABASE_URL", "MIGRATION_DATABASE_URL", mode="before")
@@ -245,6 +248,10 @@ class Settings(ModelSettings):
         Generate a secure key with:
             python -c "import secrets; print(secrets.token_hex(32))"
         """
+        if self.APP_ENV != "demo" and not self.DATABASE_URL:
+            raise ValueError("DATABASE_URL is required outside standalone demo mode.")
+        if self.APP_ENV != "demo" and "JWT_SECRET_KEY" not in self.model_fields_set:
+            raise ValueError("JWT_SECRET_KEY is required outside standalone demo mode.")
         if self.APP_ENV == "production" and len(self.JWT_SECRET_KEY) < 32:
             raise ValueError(
                 "JWT_SECRET_KEY must be at least 32 characters in production. "
@@ -271,6 +278,22 @@ class Settings(ModelSettings):
         """True when running in production mode."""
         return self.APP_ENV == "production"
 
+    def validate_runtime_integrations(self) -> None:
+        """Fail at production startup before any external clients are initialized."""
+        if self.APP_ENV != "production":
+            return
+        missing = []
+        if self.OPENAI_API_KEY is None or not self.OPENAI_API_KEY.get_secret_value():
+            missing.append("OPENAI_API_KEY")
+        if self.TELEMETRY_ORGANIZATION_ID is None:
+            missing.append("TELEMETRY_ORGANIZATION_ID")
+        if "REDIS_URL" not in self.model_fields_set:
+            missing.append("REDIS_URL")
+        if "QDRANT_URL" not in self.model_fields_set:
+            missing.append("QDRANT_URL")
+        if missing:
+            raise ValueError("Production integrations require explicit configuration: " + ", ".join(missing))
+
     @property
     def async_database_url(self) -> str:
         """
@@ -280,6 +303,8 @@ class Settings(ModelSettings):
         """
         if self.is_test and self.TEST_DATABASE_URL is not None:
             return self.TEST_DATABASE_URL
+        if self.DATABASE_URL is None:
+            raise ValueError("DATABASE_URL is unavailable in standalone demo mode.")
         return self.DATABASE_URL
 
     @property
@@ -295,6 +320,8 @@ class Settings(ModelSettings):
             source_url = self.MIGRATION_DATABASE_URL
         else:
             source_url = self.DATABASE_URL
+        if source_url is None:
+            raise ValueError("DATABASE_URL is unavailable in standalone demo mode.")
         return source_url.replace("postgresql+asyncpg://", "postgresql://", 1)
 
 

@@ -2,6 +2,10 @@
 
 FastAPI modular monolith backend for OpsPilot (Python 3.11+, SQLAlchemy 2.x async with `asyncpg`, PostgreSQL 16, and Alembic migrations).
 
+## Standalone no-Docker demo (Phase 10)
+
+`APP_ENV=demo` selects a separate process-local API adapter with eight correlated failure scenarios and the Phase 08 RCA/remediation engines. It starts without PostgreSQL, Redis, Qdrant, Celery or OpenAI. Use `..\scripts\Start-Demo.ps1` from the repository root to start both API and frontend, or `..\scripts\Start-Backend.ps1 -Mode demo` for just the API. The normal development and production routers remain selected in other environments, with no automatic mock fallback. See [standalone demo guide](../docs/standalone-demo.md) for contracts and limitations.
+
 ## Operational knowledge (Phase 06)
 
 Authenticated knowledge endpoints accept Markdown, TXT, JSON, YAML and PDF files up to 5 MiB. `POST /api/v1/knowledge-base/documents` keeps the JSON Markdown contract; `POST /api/v1/knowledge-base/documents/upload` accepts raw file bytes and metadata query parameters. `GET /documents`, `GET /documents/{id}`, `GET /documents/{id}/status`, `DELETE /documents/{id}`, and `POST /documents/{id}/reindex` manage the versioned catalog. `POST /search` combines dense Qdrant and BM25 keyword results. `POST /incidents/{id}/search` builds a query from the authenticated tenant's incident and returns relevant knowledge plus resolved historical incidents. Paths in this paragraph are relative to `/api/v1/knowledge-base`. ADMIN and SRE_LEAD can write; existing knowledge-read roles can search and list.

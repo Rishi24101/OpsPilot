@@ -1,6 +1,8 @@
 import type { Session } from './types'
 
-export const demoMode = import.meta.env.VITE_DATA_MODE === 'demo'
+export const fixtureMode = import.meta.env.VITE_DATA_MODE === 'demo'
+export const backendDemoMode = import.meta.env.VITE_DATA_MODE === 'backend-demo'
+export const demoMode = fixtureMode || backendDemoMode
 export const apiBase = import.meta.env.VITE_API_BASE || '/api/v1'
 const KEY = 'opspilot.session'
 let unauthorized: (() => void) | null = null

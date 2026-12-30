@@ -116,7 +116,7 @@ async def liveness() -> HealthStatus:
     response_model=ReadinessStatus,
     summary="Kubernetes readiness probe",
     description=(
-        "Performs real dependency connectivity checks for PostgreSQL and Redis. "
+        "Checks PostgreSQL and Redis outside standalone demo mode. "
         "Returns HTTP 200 only when all required dependencies report 'ok'; "
         "returns HTTP 503 otherwise."
     ),
@@ -129,7 +129,7 @@ async def readiness(response: Response) -> ReadinessStatus:
     """Readiness probe executing live PostgreSQL and Redis connectivity checks."""
     settings = get_settings()
     deps = await _collect_dependency_statuses()
-    is_ready = bool(deps) and all(d.status == "ok" for d in deps)
+    is_ready = settings.APP_ENV == "demo" or (bool(deps) and all(d.status == "ok" for d in deps))
 
     if not is_ready:
         response.status_code = 503

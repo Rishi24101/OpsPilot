@@ -2,6 +2,12 @@
 
 React 18, TypeScript, Vite and Tailwind CSS SPA for incident operations. This folder is the Phase 09 implementation in the existing repository.
 
+## Standalone backend demo (Phase 10)
+
+Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Start-Demo.ps1` from the repository root. This starts the FastAPI in-memory demo at `http://127.0.0.1:8000` and this frontend at `http://127.0.0.1:5173`. The script sets `VITE_DATA_MODE=backend-demo`, so the UI uses real HTTP routes for scenario injection, telemetry, investigation, knowledge, RCA, approval, simulated execution, recovery and reports. The **Failure scenarios** page appears only in this mode. All data is fictional and disappears when the backend restarts. See [standalone demo guide](../docs/standalone-demo.md).
+
+`VITE_DATA_MODE=demo` remains the browser-only fixture mode. `VITE_DATA_MODE=api` remains the normal configured backend mode. Neither API mode silently uses fixtures. A visible Demo Mode label appears for both demo modes.
+
 ## Run without Docker
 
 Use Node 22. Copy `.env.example` to `.env.local` and set `VITE_DATA_MODE=demo` for fictional in-memory data. On Windows PowerShell, run `npm.cmd` if `npm.ps1` is blocked. To keep npm downloads on D, use:
@@ -43,6 +49,6 @@ npm.cmd run build
 npm.cmd run test:e2e
 ```
 
-For Playwright, start the demo server first in a separate terminal with `VITE_DATA_MODE=demo` and `npm.cmd run dev -- --host 127.0.0.1`; then run `npm.cmd run test:e2e` in another terminal. The browser suite uses the installed Microsoft Edge channel and writes artifacts under `D:\OpsPilot\tmp\frontend-playwright`.
+For browser-only fixture Playwright tests, start the frontend with `VITE_DATA_MODE=demo` and run `npm.cmd run test:e2e` in another terminal. For the full HTTP pipeline, start both servers with `scripts\Start-Demo.ps1` and run `npm.cmd run test:e2e:backend` from `frontend` in another terminal. Both suites use the installed Microsoft Edge channel and write artifacts under `D:\OpsPilot\tmp\frontend-playwright`.
 
-Vitest covers graph traversal, token refresh, incident search and approval confirmation. Playwright specs cover demo login, incident investigation/RCA, plan approval, knowledge search/upload, telemetry, topology and report viewing. Browser binaries are not downloaded by `npm ci`; run Playwright only after a browser is available, keeping `PLAYWRIGHT_BROWSERS_PATH` on D if installing one later.
+Vitest covers graph traversal, token refresh, incident search and approval confirmation. The browser fixture suite covers demo login, investigation/RCA, plan approval, knowledge search/upload, telemetry, topology and report viewing. The backend demo suite covers the full failure-to-recovery path through HTTP. Browser binaries are not downloaded by `npm ci`; run Playwright only after a browser is available, keeping `PLAYWRIGHT_BROWSERS_PATH` on D if installing one later.

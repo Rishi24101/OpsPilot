@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test primary.spec.ts",
+    "test:e2e:backend": "playwright test backend_demo.spec.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "5.62.16",

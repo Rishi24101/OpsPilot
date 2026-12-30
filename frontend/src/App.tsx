@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Activity, Bell, BookOpen, Boxes, ChartNoAxesCombined, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, FileText, LayoutDashboard, LogOut, Menu, Moon, Search, Settings, ShieldCheck, Sun, Workflow } from 'lucide-react'
 import { Link, NavLink, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { api } from './api/data'
-import { demoMode } from './api/client'
+import { backendDemoMode, demoMode } from './api/client'
 import { AuthProvider, Protected, useAuth } from './auth/AuthContext'
 import { Badge, Loading, time } from './components/ui'
 
@@ -20,6 +20,7 @@ const RemediationPage = lazy(() => import('./pages/RemediationPage').then(module
 const KnowledgePage = lazy(() => import('./pages/KnowledgePage').then(module => ({ default: module.KnowledgePage })))
 const ReportsPage = lazy(() => import('./pages/ReportsPage').then(module => ({ default: module.ReportsPage })))
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then(module => ({ default: module.SettingsPage })))
+const DemoScenariosPage = lazy(() => import('./pages/DemoScenariosPage').then(module => ({ default: module.DemoScenariosPage })))
 
 const nav = [
   { label: 'Overview', to: '/overview', icon: LayoutDashboard },
@@ -61,6 +62,7 @@ function Shell() {
       </div>
       <div className="sidebar-section">Workspace</div>
       <nav className="mt-2 flex-1 overflow-y-auto" aria-label="Workspace">
+        {backendDemoMode && <NavLink to="/demo" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} title="Failure scenarios"><Activity size={18}/><span className="hide-collapsed">Failure scenarios</span></NavLink>}
         {nav.map(item => <NavLink key={item.to} to={item.to} className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} title={item.label}><item.icon size={18} className="shrink-0"/><span className="hide-collapsed">{item.label}</span></NavLink>)}
         <div className="sidebar-section mt-4">Account</div>
         <NavLink to="/settings" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} title="Settings"><Settings size={18}/><span className="hide-collapsed">Settings</span></NavLink>
@@ -97,6 +99,7 @@ export function App() { return <AuthProvider><Suspense fallback={<Loading/>}><Ro
     <Route path="/investigations" element={<InvestigationIndexPage/>}/><Route path="/incidents/:id/investigation" element={<InvestigationPage/>}/>
     <Route path="/incidents/:id/rca" element={<RCAPage/>}/><Route path="/remediation" element={<RemediationPage/>}/>
     <Route path="/knowledge" element={<KnowledgePage/>}/><Route path="/reports" element={<ReportsPage/>}/><Route path="/settings" element={<SettingsPage/>}/>
+    {backendDemoMode && <Route path="/demo" element={<DemoScenariosPage/>}/>}
   </Route>
   <Route path="/" element={<Navigate to="/overview" replace/>}/><Route path="*" element={<NotFound/>}/>
 </Routes></Suspense></AuthProvider> }

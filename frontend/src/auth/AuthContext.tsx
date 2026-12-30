@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { api } from '../api/data'
-import { demoMode, getSession, saveSession, setUnauthorizedHandler } from '../api/client'
+import { fixtureMode, getSession, saveSession, setUnauthorizedHandler } from '../api/client'
 import type { Role, Session, User } from '../api/types'
 
 type AuthContextValue = { user: User | null; login: (email: string, password: string, role?: Role) => Promise<void>; logout: () => void; loading: boolean }
@@ -18,7 +18,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!session) return
     let active = true
-    api.me().then(value => { if (active) setUser(value) }).catch(() => { if (active && !demoMode) { saveSession(null); setSession(null); setUser(null) } }).finally(() => { if (active) setLoading(false) })
+    api.me().then(value => { if (active) setUser(value) }).catch(() => { if (active && !fixtureMode) { saveSession(null); setSession(null); setUser(null) } }).finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [session])
   const value = useMemo<AuthContextValue>(() => ({

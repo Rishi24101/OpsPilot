@@ -27,7 +27,6 @@ from app.api.v1.endpoints.health import (
     register_dependency_check,
 )
 from app.api.v1.endpoints.health import router as health_router
-from app.api.v1.router import api_v1_router
 from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging
@@ -46,6 +45,7 @@ logger = structlog.get_logger(__name__)
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     """FastAPI lifespan managing logging, DB pool, Redis client, and readiness checks."""
     settings = get_settings()
+    settings.validate_runtime_integrations()
 
     configure_logging(
         log_level=settings.LOG_LEVEL,
@@ -61,11 +61,11 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         api_prefix=settings.API_V1_PREFIX,
     )
 
-    init_db_engine(settings=settings)
-    init_redis_client(settings=settings)
-
-    register_dependency_check("postgresql", check_postgresql_health)
-    register_dependency_check("redis", check_redis_health)
+    if settings.APP_ENV != "demo":
+        init_db_engine(settings=settings)
+        init_redis_client(settings=settings)
+        register_dependency_check("postgresql", check_postgresql_health)
+        register_dependency_check("redis", check_redis_health)
 
     logger.info("OpsPilot API ready to serve requests")
 
@@ -111,7 +111,16 @@ def create_application() -> FastAPI:
     app.add_middleware(CorrelationIDMiddleware)
 
     app.include_router(health_router)
-    app.include_router(api_v1_router, prefix=settings.API_V1_PREFIX)
+    if settings.APP_ENV == "demo":
+        from app.demo.api import router as demo_router
+        from app.demo.runtime import DemoRuntime
+
+        app.state.demo_runtime = DemoRuntime()
+        app.include_router(demo_router, prefix=settings.API_V1_PREFIX)
+    else:
+        from app.api.v1.router import api_v1_router
+
+        app.include_router(api_v1_router, prefix=settings.API_V1_PREFIX)
 
     return app
 
