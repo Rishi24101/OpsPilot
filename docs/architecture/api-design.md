@@ -7,6 +7,8 @@
 
 ---
 
+> **Phase 11 implementation note:** The actual FastAPI route contracts remain the source of truth at `/api/v1/docs`. In explicit demo mode, `POST /api/v1/knowledge-base/documents/upload` accepts raw bytes with metadata in query parameters, requires SRE Lead or Admin, and returns HTTP 413 after more than 5 MiB. Caller-supplied `X-Request-ID` and `X-Correlation-ID` are limited to 128 safe characters; invalid IDs are replaced with generated IDs. The versioned evaluation runner is a local CLI, not an HTTP endpoint.
+
 ## 1. API Architecture Principles
 
 All OpsPilot public and internal endpoints conform to the following standards:

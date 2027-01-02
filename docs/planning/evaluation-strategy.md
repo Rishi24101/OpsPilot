@@ -7,6 +7,8 @@
 
 ---
 
+> **Implementation note (2027-01-02):** The tables below are historical design targets, not measured results. The no-Docker methodology, synthetic holdout cases, JSON/CSV outputs and actual limitations are in [the offline evaluation report](../evaluation/README.md). No live OpenAI or infrastructure benchmark has been run.
+
 ## 1. Evaluation Philosophy & Governance
 
 An autonomous SRE platform must be evaluated with scientific rigor across both statistical and deterministic dimensions. OpsPilot establishes a comprehensive evaluation framework covering eight key subsystems.

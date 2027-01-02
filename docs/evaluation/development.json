@@ -1,0 +1,9 @@
+{
+  "split": "development",
+  "cases": [
+    {"id":"dev-db","scenario":"database_connections","query":"order database pool exhaustion connection failures","description":"Order API returns errors as its database pool fills.","observation":"DatabaseConnectionError; pool utilization 99%; checkout errors rise.","expected_root_cause":"Database connection pool saturation","relevant_evidence":["log","metric"],"relevant_documents":["database_connections"],"expected_remediation":"restore_known_good_configuration"},
+    {"id":"dev-memory","scenario":"memory_saturation","query":"inventory memory pressure out of memory","description":"Inventory workers restart under memory pressure.","observation":"OutOfMemoryError and memory utilization 98%.","expected_root_cause":"Resource saturation or memory pressure","relevant_evidence":["log","metric"],"relevant_documents":["memory_saturation"],"expected_remediation":"adjust_simulated_capacity"},
+    {"id":"dev-payment","scenario":"payment_failure","query":"payment authorization gateway failure","description":"Checkout authorization is failing.","observation":"PaymentGatewayError and payment failures increase.","expected_root_cause":"Payment authorization failure","relevant_evidence":["log","trace"],"relevant_documents":["payment_failure"],"expected_remediation":"reset_injected_failure"},
+    {"id":"dev-inventory","scenario":"inventory_failure","query":"inventory reservation stock inconsistency","description":"Reservations disagree with available stock.","observation":"InventoryConflict and failed reservations.","expected_root_cause":"Inventory reservation inconsistency","relevant_evidence":["log","metric"],"relevant_documents":["inventory_failure"],"expected_remediation":"reset_injected_failure"}
+  ]
+}

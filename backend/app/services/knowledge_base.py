@@ -299,6 +299,52 @@ class KnowledgeService:
             raise ValueError("Unknown document type.")
         dense = await self.search(organization_id, query, service_name=service_name, doc_types=doc_types, limit=min(100, limit * 8))
         dense = [hit for hit in dense if hit.similarity_score >= similarity_threshold]
+        keyword = await self.search_keyword(organization_id, query, service_name=service_name,
+                                            doc_types=doc_types, environment=environment,
+                                            incident_category=incident_category, limit=min(100, limit * 8))
+        candidates = await asyncio.to_thread(self.store.list_chunks, organization_id, limit=1000)
+        candidates = [chunk for chunk in candidates if (service_name is None or service_name in chunk.service_names)
+                      and (not doc_types or chunk.doc_type in doc_types)
+                      and (environment is None or chunk.environment in (environment, "all"))
+                      and (incident_category is None or chunk.incident_category == incident_category)]
+        ranks: dict[str, float] = {}
+        lookup: dict[str, SearchHit] = {}
+        for rank, hit in enumerate(dense, 1):
+            chunk = hit.chunk
+            if chunk in candidates:
+                ranks[chunk.chunk_id] = ranks.get(chunk.chunk_id, 0) + 1 / (60 + rank)
+                lookup[chunk.chunk_id] = hit
+        for rank, hit in enumerate(keyword, 1):
+            chunk = hit.chunk
+            ranks[chunk.chunk_id] = ranks.get(chunk.chunk_id, 0) + 1 / (60 + rank)
+            lookup.setdefault(chunk.chunk_id, SearchHit(chunk, 0.0))
+        ordered = sorted(ranks, key=lambda key: ranks[key] + (lookup[key].similarity_score * 0.005 if rerank else 0), reverse=True)
+        result: list[SearchHit] = []
+        seen: set[str] = set()
+        for key in ordered:
+            hit = lookup[key]
+            if similarity_threshold and hit.similarity_score < similarity_threshold:
+                continue
+            digest = hashlib.sha256(hit.chunk.content.encode()).hexdigest()
+            candidate = SearchHit(hit.chunk, ranks[key])
+            if digest in seen or len(self.assemble_context([*result, candidate])) > context_chars:
+                continue
+            seen.add(digest)
+            result.append(candidate)
+            if len(result) >= limit:
+                break
+        return result
+
+    async def search_keyword(
+        self, organization_id: UUID, query: str, *, service_name: str | None = None,
+        doc_types: tuple[str, ...] = (), environment: str | None = None,
+        incident_category: str | None = None, limit: int = 5,
+    ) -> list[SearchHit]:
+        """Tenant-scoped BM25 retrieval for offline evaluation and keyword searches."""
+        if not query.strip() or len(query) > 2000 or not 1 <= limit <= 100:
+            raise ValueError("Query or result limit is invalid.")
+        if not set(doc_types).issubset(DOC_TYPES):
+            raise ValueError("Unknown document type.")
         candidates = await asyncio.to_thread(self.store.list_chunks, organization_id, limit=1000)
         candidates = [chunk for chunk in candidates if (service_name is None or service_name in chunk.service_names)
                       and (not doc_types or chunk.doc_type in doc_types)
@@ -322,32 +368,7 @@ class KnowledgeService:
             if score:
                 scored.append((chunk, score))
         scored.sort(key=lambda row: row[1], reverse=True)
-        ranks: dict[str, float] = {}
-        lookup: dict[str, SearchHit] = {}
-        for rank, hit in enumerate(dense, 1):
-            chunk = hit.chunk
-            if chunk in candidates:
-                ranks[chunk.chunk_id] = ranks.get(chunk.chunk_id, 0) + 1 / (60 + rank)
-                lookup[chunk.chunk_id] = hit
-        for rank, (chunk, _) in enumerate(scored[:limit * 8], 1):
-            ranks[chunk.chunk_id] = ranks.get(chunk.chunk_id, 0) + 1 / (60 + rank)
-            lookup.setdefault(chunk.chunk_id, SearchHit(chunk, 0.0))
-        ordered = sorted(ranks, key=lambda key: ranks[key] + (lookup[key].similarity_score * 0.005 if rerank else 0), reverse=True)
-        result: list[SearchHit] = []
-        seen: set[str] = set()
-        for key in ordered:
-            hit = lookup[key]
-            if similarity_threshold and hit.similarity_score < similarity_threshold:
-                continue
-            digest = hashlib.sha256(hit.chunk.content.encode()).hexdigest()
-            candidate = SearchHit(hit.chunk, ranks[key])
-            if digest in seen or len(self.assemble_context([*result, candidate])) > context_chars:
-                continue
-            seen.add(digest)
-            result.append(candidate)
-            if len(result) >= limit:
-                break
-        return result
+        return [SearchHit(chunk, score) for chunk, score in scored[:limit]]
 
     async def search(
         self,

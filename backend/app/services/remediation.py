@@ -322,10 +322,14 @@ class SimulatedActionProvider:
 def recommend_action(hypothesis: RankedHypothesis) -> tuple[ActionType, dict[str, Any], str, str]:
     """Map evidence categories to an allowlisted suggestion; runbooks are citations only."""
     text = hypothesis.description.lower()
+    if "database" in text and ("pool" in text or "connection" in text):
+        return ActionType.RESTORE_KNOWN_GOOD_CONFIGURATION, {"known_good_version": "v1"}, "Restore known-good simulated database pool settings", "Restore the prior simulated configuration snapshot"
     if "configuration" in text or "deployment" in text:
         return ActionType.RESTORE_KNOWN_GOOD_CONFIGURATION, {"known_good_version": "v1"}, "Restore known-good simulated configuration", "Restore the prior simulated configuration snapshot"
     if "capacity" in text or "resource" in text or "memory" in text:
         return ActionType.ADJUST_SIMULATED_CAPACITY, {"replicas": 2}, "Reduce simulated resource saturation", "Restore the previous simulated replica count"
+    if "inventory" in text and ("reservation" in text or "stock" in text):
+        return ActionType.RESET_INJECTED_FAILURE, {}, "Clear the simulated inventory conflict", "Restore the prior simulated failure state"
     if "feature" in text:
         return ActionType.DISABLE_SIMULATED_FAULTY_FEATURE, {"feature": "experimental_checkout"}, "Disable the simulated faulty feature", "Restore the previous feature state"
     if "dependency" in text or "payment" in text or "failure" in text:

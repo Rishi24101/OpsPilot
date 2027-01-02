@@ -411,13 +411,17 @@ async def upload(request: Request, actor: Actor, store: Store,
         raise HTTPException(422, "Unsupported document type.")
     if not filename.lower().endswith((".md", ".txt", ".yaml", ".yml", ".json", ".pdf")):
         raise HTTPException(422, "Unsupported file extension.")
-    content = await request.body()
-    if not content or len(content) > 5 * 1024 * 1024:
+    content = bytearray()
+    async for piece in request.stream():
+        content.extend(piece)
+        if len(content) > 5 * 1024 * 1024:
+            raise HTTPException(413, "Document must be between 1 byte and 5 MiB.")
+    if not content:
         raise HTTPException(413, "Document must be between 1 byte and 5 MiB.")
     if not service_name or any(name not in SERVICES for name in service_name):
         raise HTTPException(422, "Specify known service names.")
     try:
-        text, digest, _ = decode_document(filename, content)
+        text, digest, _ = decode_document(filename, bytes(content))
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
     if any(row["content_hash"] == digest and row["document_id"] != document_id for row in store.documents.values()):

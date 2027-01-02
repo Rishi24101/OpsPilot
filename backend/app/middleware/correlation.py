@@ -8,6 +8,7 @@ and emits structured request completion logs without logging sensitive headers.
 
 from __future__ import annotations
 
+import re
 import time
 from uuid import uuid4
 
@@ -18,6 +19,13 @@ from starlette.responses import Response
 from structlog.contextvars import bind_contextvars, clear_contextvars
 
 logger = structlog.get_logger(__name__)
+SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$")
+
+
+def safe_request_id(value: str | None) -> str:
+    """Keep caller supplied IDs useful without admitting log control characters or huge values."""
+    candidate = (value or "").strip()
+    return candidate if SAFE_ID.fullmatch(candidate) else str(uuid4())
 
 
 class CorrelationIDMiddleware(BaseHTTPMiddleware):
@@ -28,8 +36,9 @@ class CorrelationIDMiddleware(BaseHTTPMiddleware):
         request: Request,
         call_next: RequestResponseEndpoint,
     ) -> Response:
-        request_id = (request.headers.get("X-Request-ID") or "").strip() or str(uuid4())
-        correlation_id = (request.headers.get("X-Correlation-ID") or "").strip() or request_id
+        request_id = safe_request_id(request.headers.get("X-Request-ID"))
+        supplied_correlation = request.headers.get("X-Correlation-ID")
+        correlation_id = safe_request_id(supplied_correlation) if supplied_correlation else request_id
 
         request.state.request_id = request_id
         request.state.correlation_id = correlation_id

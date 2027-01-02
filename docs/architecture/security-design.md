@@ -7,6 +7,8 @@
 
 ---
 
+> **Implementation review (2027-01-02):** The local review covered authentication, role checks, tenant-scoped knowledge search, upload limits, LLM evidence handling, approval hashes and production configuration. Verified fixes bound caller-supplied request IDs before structured logging, stream demo uploads with a 5 MiB cap, and reject the example JWT placeholder in production. No live penetration test, network CORS review or deployed PostgreSQL RLS test was performed. The review does not certify the blueprint controls below as deployed.
+
 ## 1. Security Architecture Principles & Zero Trust Tenets
 
 OpsPilot operates at the intersection of production observability data and automated infrastructure remediation. Because of the critical blast radius of incident remediation, the system enforces a strict **Zero-Trust Security Architecture**:

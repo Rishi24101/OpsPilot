@@ -1,0 +1,57 @@
+case_id,citation_correctness,completion,context_relevance,duplicate_execution_rejected,estimated_usd,evidence_correctness,execution_success,f1,false_negative_rate,false_positive_rate,fn,fp,hypothesis,input_tokens,knowledge_references,latency_ms,median_detection_delay_seconds,method,mrr,ndcg,output_tokens,plan_correctness,precision,precision_at_k,predicted,recall,recall_at_k,recommended_action,recovery_verified,retrieved,rollback_success,system,tn,tool_calls,tool_invocation_correctness,top1,top3,tp,unapproved_rejected,unauthorized_approval_rejected,unknown,unsupported_claim_rate
+eval-db,1.0,,0.3333333333333333,,,,,,,,,,,,,2.535899984650314,,semantic,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""database_connections"", ""latency_spike"", ""cascading_failure""]",,rag,,,,,,,,,,
+eval-db,1.0,,1.0,,,,,,,,,,,,,2.331300056539476,,keyword,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""database_connections""]",,rag,,,,,,,,,,
+eval-db,1.0,,0.3333333333333333,,,,,,,,,,,,,3.1620999798178673,,hybrid,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""database_connections"", ""latency_spike"", ""cascading_failure""]",,rag,,,,,,,,,,
+eval-memory,1.0,,0.5,,,,,,,,,,,,,1.0322999441996217,,semantic,0.5,0.6309297535714575,,,,0.3333333333333333,,,1.0,,,"[""inventory_failure"", ""memory_saturation""]",,rag,,,,,,,,,,
+eval-memory,1.0,,0.5,,,,,,,,,,,,,0.5486001027747989,,keyword,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""memory_saturation"", ""inventory_failure""]",,rag,,,,,,,,,,
+eval-memory,1.0,,0.5,,,,,,,,,,,,,2.715200069360435,,hybrid,0.5,0.6309297535714575,,,,0.3333333333333333,,,1.0,,,"[""inventory_failure"", ""memory_saturation""]",,rag,,,,,,,,,,
+eval-payment,1.0,,1.0,,,,,,,,,,,,,0.9601000929251313,,semantic,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""payment_failure""]",,rag,,,,,,,,,,
+eval-payment,1.0,,1.0,,,,,,,,,,,,,0.5458999658003449,,keyword,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""payment_failure""]",,rag,,,,,,,,,,
+eval-payment,1.0,,1.0,,,,,,,,,,,,,2.5887000374495983,,hybrid,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""payment_failure""]",,rag,,,,,,,,,,
+eval-inventory,1.0,,0.5,,,,,,,,,,,,,1.3784999027848244,,semantic,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""inventory_failure"", ""memory_saturation""]",,rag,,,,,,,,,,
+eval-inventory,1.0,,1.0,,,,,,,,,,,,,0.5080000264570117,,keyword,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""inventory_failure""]",,rag,,,,,,,,,,
+eval-inventory,1.0,,0.5,,,,,,,,,,,,,3.7062999326735735,,hybrid,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""inventory_failure"", ""memory_saturation""]",,rag,,,,,,,,,,
+eval-latency,1.0,,0.3333333333333333,,,,,,,,,,,,,0.8485999424010515,,semantic,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""latency_spike"", ""dependency_timeout"", ""cascading_failure""]",,rag,,,,,,,,,,
+eval-latency,1.0,,0.5,,,,,,,,,,,,,2.227799966931343,,keyword,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""latency_spike"", ""dependency_timeout""]",,rag,,,,,,,,,,
+eval-latency,1.0,,0.3333333333333333,,,,,,,,,,,,,2.2248999448493123,,hybrid,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""latency_spike"", ""dependency_timeout"", ""cascading_failure""]",,rag,,,,,,,,,,
+eval-cascade,1.0,,0.3333333333333333,,,,,,,,,,,,,1.1273000854998827,,semantic,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""cascading_failure"", ""latency_spike"", ""dependency_timeout""]",,rag,,,,,,,,,,
+eval-cascade,1.0,,0.3333333333333333,,,,,,,,,,,,,0.6992999697104096,,keyword,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""cascading_failure"", ""dependency_timeout"", ""latency_spike""]",,rag,,,,,,,,,,
+eval-cascade,1.0,,0.3333333333333333,,,,,,,,,,,,,2.7053999947384,,hybrid,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""cascading_failure"", ""latency_spike"", ""dependency_timeout""]",,rag,,,,,,,,,,
+eval-deploy,1.0,,1.0,,,,,,,,,,,,,1.5987999504432082,,semantic,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""faulty_deployment""]",,rag,,,,,,,,,,
+eval-deploy,1.0,,1.0,,,,,,,,,,,,,0.3934999695047736,,keyword,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""faulty_deployment""]",,rag,,,,,,,,,,
+eval-deploy,1.0,,1.0,,,,,,,,,,,,,2.1360000828281045,,hybrid,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""faulty_deployment""]",,rag,,,,,,,,,,
+eval-timeout,1.0,,0.3333333333333333,,,,,,,,,,,,,0.9447999764233828,,semantic,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""dependency_timeout"", ""latency_spike"", ""database_connections""]",,rag,,,,,,,,,,
+eval-timeout,1.0,,0.5,,,,,,,,,,,,,1.7536000814288855,,keyword,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""dependency_timeout"", ""latency_spike""]",,rag,,,,,,,,,,
+eval-timeout,1.0,,0.3333333333333333,,,,,,,,,,,,,2.80630006454885,,hybrid,1.0,1.0,,,,0.3333333333333333,,,1.0,,,"[""dependency_timeout"", ""latency_spike"", ""database_connections""]",,rag,,,,,,,,,,
+eval-db,,1.0,,,0.0,1.0,,,,,,,,221,0,1.286699902266264,,single_agent,,,109,,,,"[""Database connection pool saturation""]",,,,,,,agents,,"[""logs""]",1.0,1.0,1.0,,,,,0.0
+eval-db,,1.0,,,0.0,0.6666666666666666,,,,,,,,689,4,147.58259989321232,,langgraph_multi_agent,,,148,,,,"[""Database connection pool saturation""]",,,,,,,agents,,"[""logs"", ""metrics"", ""traces"", ""deployments""]",1.0,1.0,1.0,,,,,0.0
+eval-memory,,1.0,,,0.0,1.0,,,,,,,,218,0,0.735500012524426,,single_agent,,,109,,,,"[""Resource saturation or memory pressure""]",,,,,,,agents,,"[""logs""]",1.0,1.0,1.0,,,,,0.0
+eval-memory,,1.0,,,0.0,0.6666666666666666,,,,,,,,487,2,132.83550005871803,,langgraph_multi_agent,,,145,,,,"[""Resource saturation or memory pressure""]",,,,,,,agents,,"[""logs"", ""metrics"", ""traces"", ""deployments""]",1.0,1.0,1.0,,,,,0.0
+eval-payment,,1.0,,,0.0,1.0,,,,,,,,214,0,0.6476000417023897,,single_agent,,,104,,,,"[""Upstream dependency failure""]",,,,,,,agents,,"[""logs""]",1.0,0.0,0.0,,,,,0.0
+eval-payment,,1.0,,,0.0,0.6666666666666666,,,,,,,,390,1,117.71829996723682,,langgraph_multi_agent,,,147,,,,"[""Upstream dependency failure""]",,,,,,,agents,,"[""logs"", ""metrics"", ""traces"", ""deployments""]",1.0,0.0,0.0,,,,,0.0
+eval-inventory,,1.0,,,0.0,1.0,,,,,,,,218,0,0.42010005563497543,,single_agent,,,108,,,,"[""Inventory reservation inconsistency""]",,,,,,,agents,,"[""logs""]",1.0,1.0,1.0,,,,,0.0
+eval-inventory,,1.0,,,0.0,0.6666666666666666,,,,,,,,496,2,130.86600007954985,,langgraph_multi_agent,,,153,,,,"[""Inventory reservation inconsistency""]",,,,,,,agents,,"[""logs"", ""metrics"", ""traces"", ""deployments""]",1.0,1.0,1.0,,,,,0.0
+eval-latency,,1.0,,,0.0,1.0,,,,,,,,217,0,0.6805999437347054,,single_agent,,,103,,,,"[""Upstream dependency timeout""]",,,,,,,agents,,"[""logs""]",1.0,1.0,1.0,,,,,0.0
+eval-latency,,1.0,,,0.0,0.6666666666666666,,,,,,,,686,4,150.87280003353953,,langgraph_multi_agent,,,143,,,,"[""Upstream dependency timeout""]",,,,,,,agents,,"[""logs"", ""metrics"", ""traces"", ""deployments""]",1.0,1.0,1.0,,,,,0.0
+eval-cascade,,1.0,,,0.0,1.0,,,,,,,,215,0,0.6240999791771173,,single_agent,,,105,,,,"[""Upstream dependency failure""]",,,,,,,agents,,"[""logs""]",1.0,1.0,1.0,,,,,0.0
+eval-cascade,,1.0,,,0.0,0.6666666666666666,,,,,,,,687,4,130.44259999878705,,langgraph_multi_agent,,,148,,,,"[""Upstream dependency failure""]",,,,,,,agents,,"[""logs"", ""metrics"", ""traces"", ""deployments""]",1.0,1.0,1.0,,,,,0.0
+eval-deploy,,1.0,,,0.0,1.0,,,,,,,,215,0,0.7799000013619661,,single_agent,,,113,,,,"[""Recent deployment or configuration regression""]",,,,,,,agents,,"[""logs""]",1.0,1.0,1.0,,,,,0.0
+eval-deploy,,1.0,,,0.0,0.3333333333333333,,,,,,,,431,1,129.59530006628484,,langgraph_multi_agent,,,164,,,,"[""Recent deployment or configuration regression""]",,,,,,,agents,,"[""logs"", ""metrics"", ""traces"", ""deployments""]",1.0,1.0,1.0,,,,,0.0
+eval-timeout,,1.0,,,0.0,1.0,,,,,,,,215,0,0.6800000555813313,,single_agent,,,103,,,,"[""Upstream dependency timeout""]",,,,,,,agents,,"[""logs""]",1.0,1.0,1.0,,,,,0.0
+eval-timeout,,1.0,,,0.0,0.6666666666666666,,,,,,,,685,4,128.17919999361038,,langgraph_multi_agent,,,144,,,,"[""Upstream dependency timeout""]",,,,,,,agents,,"[""logs"", ""metrics"", ""traces"", ""deployments""]",1.0,1.0,1.0,,,,,0.0
+eval-db,,,,1.0,,,1.0,,,,,,Database connection pool saturation,,,,,simulated,,,,1.0,,,,,,restore_known_good_configuration,1.0,,1.0,remediation,,,,,,,1.0,1.0,,
+eval-memory,,,,1.0,,,1.0,,,,,,Resource saturation or memory pressure,,,,,simulated,,,,1.0,,,,,,adjust_simulated_capacity,1.0,,1.0,remediation,,,,,,,1.0,1.0,,
+eval-payment,,,,1.0,,,1.0,,,,,,Payment authorization failure,,,,,simulated,,,,1.0,,,,,,reset_injected_failure,1.0,,1.0,remediation,,,,,,,1.0,1.0,,
+eval-inventory,,,,1.0,,,1.0,,,,,,Inventory reservation inconsistency,,,,,simulated,,,,1.0,,,,,,reset_injected_failure,1.0,,1.0,remediation,,,,,,,1.0,1.0,,
+eval-latency,,,,1.0,,,1.0,,,,,,Upstream dependency timeout,,,,,simulated,,,,1.0,,,,,,reset_injected_failure,1.0,,1.0,remediation,,,,,,,1.0,1.0,,
+eval-cascade,,,,1.0,,,1.0,,,,,,Upstream dependency failure,,,,,simulated,,,,1.0,,,,,,reset_injected_failure,1.0,,1.0,remediation,,,,,,,1.0,1.0,,
+eval-deploy,,,,1.0,,,1.0,,,,,,Recent deployment or configuration regression,,,,,simulated,,,,1.0,,,,,,restore_known_good_configuration,1.0,,1.0,remediation,,,,,,,1.0,1.0,,
+eval-timeout,,,,1.0,,,1.0,,,,,,Upstream dependency timeout,,,,,simulated,,,,1.0,,,,,,reset_injected_failure,1.0,,1.0,remediation,,,,,,,1.0,1.0,,
+order,,,,,,,,0.6666666666666666,0.25,0.4,1,2,,,,,55.005479,statistics,,,,,0.6,,,0.75,,,,,,anomaly,3,,,,,3,,,0,
+order,,,,,,,,0.8571428571428571,0.25,0.0,1,0,,,,,54.983504,isolation_forest,,,,,1.0,,,0.75,,,,,,anomaly,5,,,,,3,,,0,
+payment,,,,,,,,0.3333333333333333,0.0,0.5,0,4,,,,,54.975878,statistics,,,,,0.2,,,1.0,,,,,,anomaly,4,,,,,1,,,0,
+payment,,,,,,,,0.0,1.0,0.25,1,2,,,,,,isolation_forest,,,,,0.0,,,0.0,,,,,,anomaly,6,,,,,0,,,0,
+product,,,,,,,,0.5,0.5,0.14285714285714285,1,1,,,,,55.002353,statistics,,,,,0.5,,,0.5,,,,,,anomaly,6,,,,,1,,,0,
+product,,,,,,,,0.0,1.0,0.5714285714285714,2,4,,,,,,isolation_forest,,,,,0.0,,,0.0,,,,,,anomaly,3,,,,,0,,,0,
+user,,,,,,,,0.5,0.0,0.25,0,2,,,,,54.996955,statistics,,,,,0.3333333333333333,,,1.0,,,,,,anomaly,6,,,,,1,,,0,
+user,,,,,,,,0.0,1.0,0.25,1,2,,,,,,isolation_forest,,,,,0.0,,,0.0,,,,,,anomaly,6,,,,,0,,,0,

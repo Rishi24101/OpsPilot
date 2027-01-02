@@ -12,6 +12,8 @@
 
 ## No-Docker quick start
 
+Phase 11 adds a no-network [evaluation suite](docs/evaluation/README.md) with versioned synthetic incident cases, per-case CSV output and aggregate JSON. The suite compares semantic, BM25 and hybrid retrieval; a log-only baseline with the LangGraph workflow; statistical and Isolation Forest anomaly detection; and simulated remediation safety. The results are mock/local measurements, with live provider and infrastructure checks explicitly deferred.
+
 The standalone demo runs the existing FastAPI backend and React frontend on Windows. It does not start Docker, PostgreSQL, Redis, Qdrant, Celery, or the sample commerce containers. Synthetic telemetry, knowledge and incidents live only in backend process memory.
 
 ```powershell

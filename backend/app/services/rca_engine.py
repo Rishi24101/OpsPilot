@@ -158,7 +158,10 @@ def rank_investigation(
             candidates.append((f"reported-{index}", redact(hypothesis.description), supporters, contradictions))
     for key, description, keywords in PATTERNS:
         supporters = [item.evidence_id for item in evidence
-                      if not NEGATED_FAILURE.search(item.summary) and terms(item.summary) & set(keywords)]
+                      if not NEGATED_FAILURE.search(item.summary)
+                      and terms(item.summary) & set(keywords)
+                      and (key != "inventory" or terms(item.summary) & {"reservation", "stock"})
+                      and (key != "payment" or terms(item.summary) & {"authorization", "decline"})]
         if len(supporters) < 1:
             continue
         if any(len(terms(description) & terms(existing[1])) >= 2 for existing in candidates):

@@ -252,7 +252,10 @@ class Settings(ModelSettings):
             raise ValueError("DATABASE_URL is required outside standalone demo mode.")
         if self.APP_ENV != "demo" and "JWT_SECRET_KEY" not in self.model_fields_set:
             raise ValueError("JWT_SECRET_KEY is required outside standalone demo mode.")
-        if self.APP_ENV == "production" and len(self.JWT_SECRET_KEY) < 32:
+        if self.APP_ENV == "production" and (
+            len(self.JWT_SECRET_KEY) < 32
+            or "CHANGE_ME" in self.JWT_SECRET_KEY.upper()
+        ):
             raise ValueError(
                 "JWT_SECRET_KEY must be at least 32 characters in production. "
                 'Generate one with: python -c "import secrets; print(secrets.token_hex(32))"'
